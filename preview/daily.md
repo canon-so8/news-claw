@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[TEST] 2026-12-24 : ニュース"
-date: 2026-12-24 15:06:00 +0900
+date: 2026-12-24 15:33:00 +0900
 permalink: /preview/daily/
 ---
 
@@ -88,27 +88,27 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://zenn.dev/google_cloud_jp/articles/ddee2b440b5eff" target="_blank" rel="noopener">Google Cloud の FDE について紹介</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-23 &nbsp; ❤️ 31 &nbsp; @Issei Nakamura &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-22" data-count="79" data-hotness="823" data-tags="sec">
+<div class="item" data-source="zenn" data-date="2026-12-22" data-count="80" data-hotness="836" data-tags="sec">
   <div class="item-title"><a href="https://zenn.dev/yumemi_inc/articles/do-you-really-need-dpop" target="_blank" rel="noopener">本当にあなたのアプリケーションに DPoP 認証方式は必要ですか？</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 79 &nbsp; @mpyw &nbsp; <span class="tag tag-sec">セキュリティ</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 80 &nbsp; @mpyw &nbsp; <span class="tag tag-sec">セキュリティ</span></div>
 </div>
 <div class="item" data-source="zenn" data-date="2026-12-22" data-count="76" data-hotness="808" data-tags="web new">
   <div class="item-title"><a href="https://zenn.dev/iototaku/articles/deb065a8ddb58a" target="_blank" rel="noopener">さようならRails</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 76 &nbsp; @iototaku &nbsp; <span class="tag tag-web">Web・アプリ</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-22" data-count="68" data-hotness="788" data-tags="career">
+<div class="item" data-source="zenn" data-date="2026-12-22" data-count="69" data-hotness="789" data-tags="career">
   <div class="item-title"><a href="https://zenn.dev/moshjp/articles/95942e48e245bf" target="_blank" rel="noopener">マネージャー兼エンジニアが、Chief of Staffを置いたら並列作業が楽になった話</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 68 &nbsp; @Ryo Katsuma &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 69 &nbsp; @Ryo Katsuma &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-22" data-count="62" data-hotness="757" data-tags="other">
+<div class="item" data-source="zenn" data-date="2026-12-22" data-count="63" data-hotness="758" data-tags="agent">
+  <div class="item-title"><a href="https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli" target="_blank" rel="noopener">Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 63 &nbsp; @まさぴょん🐱 &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
+</div>
+<div class="item" data-source="zenn" data-date="2026-12-22" data-count="62" data-hotness="744" data-tags="other">
   <div class="item-title"><a href="https://zenn.dev/levtech/articles/0795f69b112afd" target="_blank" rel="noopener">越境が大事っぽいけどむずい</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 62 &nbsp; @kim_lvgs &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-22" data-count="61" data-hotness="743" data-tags="agent">
-  <div class="item-title"><a href="https://zenn.dev/emuni/articles/workflow-improvement-kun-agent-cli" target="_blank" rel="noopener">Claude Code・Codex との壁打ちで業務フローを図にし、改善の打ち手を作る「業務改善くん」を作った</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 61 &nbsp; @まさぴょん🐱 &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
-</div>
-<div class="item" data-source="zenn" data-date="2026-12-22" data-count="41" data-hotness="594" data-tags="other">
+<div class="item" data-source="zenn" data-date="2026-12-22" data-count="41" data-hotness="581" data-tags="other">
   <div class="item-title"><a href="https://zenn.dev/my_vision/articles/62811e649f3912" target="_blank" rel="noopener">PdMのロールを担いたいエンジニアがやるべきこと</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-22 &nbsp; ❤️ 41 &nbsp; @sukechannnn &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
@@ -144,25 +144,25 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://zenn.dev/tanukiring/articles/80e320929ca19a" target="_blank" rel="noopener">現役ゲームプログラマーが見て「おっ」となるポートフォリオ、ならないポートフォリオ</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-21 &nbsp; ❤️ 38 &nbsp; @たぬきりん堂 &nbsp; <span class="tag tag-web">Web・アプリ</span></div>
 </div>
+<div class="item" data-source="zenn" data-date="2026-12-21" data-count="34" data-hotness="507" data-tags="llm new">
+  <div class="item-title"><a href="https://zenn.dev/mkj/articles/d3a23f94d49e63" target="_blank" rel="noopener">2026年のLLM系論文私的5選</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-21 &nbsp; ❤️ 34 &nbsp; @mikio &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+</div>
+<div class="item" data-source="zenn" data-date="2026-12-21" data-count="34" data-hotness="507" data-tags="other">
+  <div class="item-title"><a href="https://zenn.dev/dalab/articles/bbe19ede6ee404" target="_blank" rel="noopener">パレート最適化で「通勤しやすく、家賃が安く、買い物や移動に困らない」理想の居住駅を探してみた</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-21 &nbsp; ❤️ 34 &nbsp; @Haruka Hayakawa &nbsp; <span class="tag tag-other">その他</span></div>
+</div>
 <div class="item" data-source="zenn" data-date="2026-12-21" data-count="34" data-hotness="507" data-tags="other">
   <div class="item-title"><a href="https://zenn.dev/moshjp/articles/588e00d307a531" target="_blank" rel="noopener">プロダクトエンジニアは、どこまで仕様を決めていいのか</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-21 &nbsp; ❤️ 34 &nbsp; @liao &nbsp; <span class="tag tag-other">その他</span></div>
-</div>
-<div class="item" data-source="zenn" data-date="2026-12-21" data-count="33" data-hotness="481" data-tags="llm new">
-  <div class="item-title"><a href="https://zenn.dev/mkj/articles/d3a23f94d49e63" target="_blank" rel="noopener">2026年のLLM系論文私的5選</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-21 &nbsp; ❤️ 33 &nbsp; @mikio &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
-</div>
-<div class="item" data-source="zenn" data-date="2026-12-21" data-count="33" data-hotness="481" data-tags="other">
-  <div class="item-title"><a href="https://zenn.dev/dalab/articles/bbe19ede6ee404" target="_blank" rel="noopener">パレート最適化で「通勤しやすく、家賃が安く、買い物や移動に困らない」理想の居住駅を探してみた</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-21 &nbsp; ❤️ 33 &nbsp; @Haruka Hayakawa &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
 <div class="item" data-source="zenn" data-date="2026-12-21" data-count="28" data-hotness="298" data-tags="agent new">
   <div class="item-title"><a href="https://zenn.dev/kobao/articles/5c52099a7e5fd2" target="_blank" rel="noopener">AIエージェントに酒を飲ませてからbot開発させるとbotの成績が向上する? (アルハラ駆動開発)</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-21 &nbsp; ❤️ 28 &nbsp; @shiokara_botter &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-20" data-count="283" data-hotness="985" data-tags="other">
+<div class="item" data-source="zenn" data-date="2026-12-20" data-count="285" data-hotness="986" data-tags="other">
   <div class="item-title"><a href="https://zenn.dev/indigo_san/articles/dpop-instead-of-bearer" target="_blank" rel="noopener">Authorization: Bearer を書くのをやめて、DPoPを使おう</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-20 &nbsp; ❤️ 283 &nbsp; @yutotuy &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-20 &nbsp; ❤️ 285 &nbsp; @yutotuy &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
 <div class="item" data-source="zenn" data-date="2026-12-20" data-count="34" data-hotness="507" data-tags="other">
   <div class="item-title"><a href="https://zenn.dev/neoai/articles/0f11b8e0eadbb5" target="_blank" rel="noopener">MetaのMuse Glimmer 1.5をRTX PRO 6000で動かしてみた</a></div>
@@ -220,7 +220,7 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://zenn.dev/noetra_techblog/articles/090c0938ed32b7" target="_blank" rel="noopener">大規模言語モデル(Noetra-226B-A20)の開発：事後学習と生成の高速化</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-18 &nbsp; ❤️ 48 &nbsp; @Noetra開発戦略室 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-18" data-count="33" data-hotness="481" data-tags="agent">
+<div class="item" data-source="zenn" data-date="2026-12-18" data-count="33" data-hotness="456" data-tags="agent">
   <div class="item-title"><a href="https://zenn.dev/mediba/articles/bda41840a0f52f" target="_blank" rel="noopener">ローカルLLMのコーディングエージェントを試してみた</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-18 &nbsp; ❤️ 33 &nbsp; @mdbr92 &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
 </div>
@@ -240,15 +240,15 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://zenn.dev/peoplex_blog/articles/github-pr-artifacts" target="_blank" rel="noopener">GitHub の新機能 PR artifacts を色々試してみた</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-17 &nbsp; ❤️ 46 &nbsp; @Aki 🚀 Product Engineer @ PeopleX &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-17" data-count="41" data-hotness="594" data-tags="llm">
+<div class="item" data-source="zenn" data-date="2026-12-17" data-count="42" data-hotness="595" data-tags="llm">
   <div class="item-title"><a href="https://zenn.dev/satto_workspace/articles/fb42320d69f5d6" target="_blank" rel="noopener">AI時代、エンジニアは何を勉強すればいいのか？ジュニア目線で語ってみた</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-17 &nbsp; ❤️ 41 &nbsp; @Ryuki Teraji &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-17 &nbsp; ❤️ 42 &nbsp; @Ryuki Teraji &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
 <div class="item" data-source="zenn" data-date="2026-12-17" data-count="39" data-hotness="566" data-tags="tools">
   <div class="item-title"><a href="https://zenn.dev/sumasate_tec/articles/learn-rdb-storage-management" target="_blank" rel="noopener">自作RDBで学ぶストレージ管理</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-17 &nbsp; ❤️ 39 &nbsp; @スマサテ株式会社 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
 </div>
-<div class="item" data-source="zenn" data-date="2026-12-17" data-count="33" data-hotness="481" data-tags="sec">
+<div class="item" data-source="zenn" data-date="2026-12-17" data-count="33" data-hotness="456" data-tags="sec">
   <div class="item-title"><a href="https://zenn.dev/usuginu/articles/65cf9d5d3133e3" target="_blank" rel="noopener">私の結婚披露宴と脅威分析とリスクマネジメント</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-17 &nbsp; ❤️ 33 &nbsp; @うすぎぬ &nbsp; <span class="tag tag-sec">セキュリティ</span></div>
 </div>
@@ -276,19 +276,19 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://zenn.dev/dress_code/articles/designing-the-gaps-between-states" target="_blank" rel="noopener">システムが壊れるのは「状態」ではなく「あいだ」だった</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Zenn</span> &nbsp; </span>12-17 &nbsp; ❤️ 26 &nbsp; @ないとー &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-23" data-count="212" data-hotness="972" data-tags="tools new">
+<div class="item" data-source="qiita" data-date="2026-12-23" data-count="218" data-hotness="973" data-tags="tools new">
   <div class="item-title"><a href="https://qiita.com/Michinosuke/items/beec25c79b2183e32cb9" target="_blank" rel="noopener">技術者倫理のないバイブコーダー増えすぎじゃないですか？？</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 212 &nbsp; @Michinosuke &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 218 &nbsp; @Michinosuke &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-23" data-count="88" data-hotness="871" data-tags="ml">
+<div class="item" data-source="qiita" data-date="2026-12-23" data-count="89" data-hotness="871" data-tags="ml">
   <div class="item-title"><a href="https://qiita.com/lychee1223_Lab/items/1943231ecbc4fce68268" target="_blank" rel="noopener">誰も教えてくれない論文執筆・学会発表の「暗黙知」リスト</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 88 &nbsp; @lychee1223_Lab &nbsp; <span class="tag tag-ml">ML・データ</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 89 &nbsp; @lychee1223_Lab &nbsp; <span class="tag tag-ml">ML・データ</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-23" data-count="21" data-hotness="507" data-tags="infra new">
+<div class="item" data-source="qiita" data-date="2026-12-23" data-count="21" data-hotness="506" data-tags="infra new">
   <div class="item-title"><a href="https://qiita.com/ta-ito0611/items/16e9df0af3c04e80c1e9" target="_blank" rel="noopener">生成 AI の使いすぎ、Google Cloud ではどう防ぐ? 気づく・止める・絞るで整理した</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 21 &nbsp; @ta-ito0611 &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-23" data-count="20" data-hotness="466" data-tags="infra new">
+<div class="item" data-source="qiita" data-date="2026-12-23" data-count="20" data-hotness="465" data-tags="infra new">
   <div class="item-title"><a href="https://qiita.com/k-morita412/items/6d884d56d294f862b146" target="_blank" rel="noopener">Amazon Bedrock で、モデルごとに「入出力が AWS 側に保持されるか」を確かめる</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 20 &nbsp; @k-morita412 &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
@@ -296,19 +296,19 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/shahin0809/items/b04aaa2ec79974aa4eac" target="_blank" rel="noopener">AI が書いたコード、何を根拠に信じる？ PDD Kit で送料バグを証明してみた</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 15 &nbsp; @shahin0809 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-23" data-count="5" data-hotness="131" data-tags="other new">
+<div class="item" data-source="qiita" data-date="2026-12-23" data-count="5" data-hotness="130" data-tags="other new">
   <div class="item-title"><a href="https://qiita.com/takumi_engineer/items/377c074103e6ca2b24d7" target="_blank" rel="noopener">工程ステータスの誤更新を防ぐ：遷移表・ロール・楽観ロックを少ない行数で実装</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-23 &nbsp; 👍 5 &nbsp; @takumi_engineer &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-22" data-count="32" data-hotness="667" data-tags="career new">
+<div class="item" data-source="qiita" data-date="2026-12-22" data-count="33" data-hotness="669" data-tags="career new">
   <div class="item-title"><a href="https://qiita.com/hikarunwwwwwwwwwwwwwwww/items/45b3ebffb97b6cfc0f46" target="_blank" rel="noopener">開発以外でバリューを出す</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 32 &nbsp; @hikarunwwwwwwwwwwwwwwww &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 33 &nbsp; @hikarunwwwwwwwwwwwwwwww &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-22" data-count="31" data-hotness="628" data-tags="infra new">
+<div class="item" data-source="qiita" data-date="2026-12-22" data-count="31" data-hotness="627" data-tags="infra new">
   <div class="item-title"><a href="https://qiita.com/n0gu/items/be15bf4761d4e8e35556" target="_blank" rel="noopener">社会人になっても勉強のやり方を教わっている話</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 31 &nbsp; @n0gu &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-22" data-count="30" data-hotness="607" data-tags="infra">
+<div class="item" data-source="qiita" data-date="2026-12-22" data-count="30" data-hotness="606" data-tags="infra">
   <div class="item-title"><a href="https://qiita.com/KyoyaNishida/items/2456b6a79bdca11a61b1" target="_blank" rel="noopener">【New Relic】わざと暴走させたBedrockに4分で気づけた！直すとコストは約91%減</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 30 &nbsp; @KyoyaNishida &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
@@ -316,15 +316,15 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/miyakawa38/items/6002e1b9a20a78294b1e" target="_blank" rel="noopener">Playwright でテスト中のURL遷移をfixtureで監視するには</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 25 &nbsp; @miyakawa38 &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-22" data-count="22" data-hotness="529" data-tags="career new">
+<div class="item" data-source="qiita" data-date="2026-12-22" data-count="22" data-hotness="528" data-tags="career new">
   <div class="item-title"><a href="https://qiita.com/kaz--sa/items/8d2a2725e68023c8fccf" target="_blank" rel="noopener">正解がないなんて、と思っていたけど</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 22 &nbsp; @kaz--sa &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-22" data-count="21" data-hotness="507" data-tags="infra new">
+<div class="item" data-source="qiita" data-date="2026-12-22" data-count="21" data-hotness="506" data-tags="infra new">
   <div class="item-title"><a href="https://qiita.com/Exastro-community/items/45348f27084ce7543656" target="_blank" rel="noopener">ExastroのAIアシスタントに任せたAnsible Playbookを画面から緊急停止する仕組み</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 21 &nbsp; @Exastro-community &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-22" data-count="20" data-hotness="466" data-tags="agent new">
+<div class="item" data-source="qiita" data-date="2026-12-22" data-count="20" data-hotness="465" data-tags="agent new">
   <div class="item-title"><a href="https://qiita.com/na-tamura/items/1242411266c28978f5a3" target="_blank" rel="noopener">【本気で学ぶOCI】うちのアクアリウムにSelect AI Agentの飼育係を導入した</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 20 &nbsp; @na-tamura &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
 </div>
@@ -332,7 +332,7 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/touka-io/items/9eb295532a2c81cd3b50" target="_blank" rel="noopener">NixOS: AI時代の宣言型環境管理</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 18 &nbsp; @touka-io &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-22" data-count="17" data-hotness="361" data-tags="infra new">
+<div class="item" data-source="qiita" data-date="2026-12-22" data-count="17" data-hotness="360" data-tags="infra new">
   <div class="item-title"><a href="https://qiita.com/na-tamura/items/5052fb5987ae24203afa" target="_blank" rel="noopener">【本気で学ぶOCI】APEXlangで相模湾のアクアリウムを作ってみた</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 17 &nbsp; @na-tamura &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
@@ -340,11 +340,11 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/t0hara/items/0aa155c9add2c6bf0a36" target="_blank" rel="noopener">Claude Codeへの訂正をCLAUDE.mdに育てる — transcriptから暗黙知を拾う仕組み</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-22 &nbsp; 👍 13 &nbsp; @t0hara &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-21" data-count="240" data-hotness="1000" data-tags="llm">
+<div class="item" data-source="qiita" data-date="2026-12-21" data-count="243" data-hotness="1000" data-tags="llm">
   <div class="item-title"><a href="https://qiita.com/Blacpans/items/3abd99d4c08bfda86917" target="_blank" rel="noopener">読んだら♡を送りませんか、というご提案</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 240 &nbsp; @Blacpans &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 243 &nbsp; @Blacpans &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-21" data-count="38" data-hotness="736" data-tags="other new">
+<div class="item" data-source="qiita" data-date="2026-12-21" data-count="38" data-hotness="735" data-tags="other new">
   <div class="item-title"><a href="https://qiita.com/mattsershaw/items/ddb02fc8f4e9f05c7185" target="_blank" rel="noopener">Stripeでのカード決済とサブスク実装時の仕組み</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 38 &nbsp; @mattsershaw &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
@@ -352,11 +352,11 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/shoki_takahashi_bd/items/4af338b65b75ac79f7fe" target="_blank" rel="noopener">バンドマン採用でエンジニアになってみた件について</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 36 &nbsp; @shoki_takahashi_bd &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-21" data-count="35" data-hotness="693" data-tags="llm new">
+<div class="item" data-source="qiita" data-date="2026-12-21" data-count="35" data-hotness="692" data-tags="llm new">
   <div class="item-title"><a href="https://qiita.com/satoko28/items/f18107f63bd8b4b27e7e" target="_blank" rel="noopener">AIに疎い私が『Muse』を始めてみたらどハマリした話🎄</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 35 &nbsp; @satoko28 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-21" data-count="32" data-hotness="667" data-tags="llm new">
+<div class="item" data-source="qiita" data-date="2026-12-21" data-count="32" data-hotness="648" data-tags="llm new">
   <div class="item-title"><a href="https://qiita.com/shinnosuke_takami/items/562185b04f6402886e8e" target="_blank" rel="noopener">AI年表2026</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 32 &nbsp; @shinnosuke_takami &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
@@ -364,11 +364,11 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/KyoyaNishida/items/0e5c5ce7046fd46463aa" target="_blank" rel="noopener">【OCI】東京⇔大阪の遅延は約8.7ms！RPCでつないで公式ダッシュボードと比べてみた</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 28 &nbsp; @KyoyaNishida &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-21" data-count="9" data-hotness="187" data-tags="web">
+<div class="item" data-source="qiita" data-date="2026-12-21" data-count="9" data-hotness="186" data-tags="web">
   <div class="item-title"><a href="https://qiita.com/takumi_engineer/items/8f1d8c557c82f3d95e82" target="_blank" rel="noopener">共有APIキーをやめる第一歩：FastAPIでAIエージェントごとの短命トークンと監査ログを作る</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-21 &nbsp; 👍 9 &nbsp; @takumi_engineer &nbsp; <span class="tag tag-web">Web・アプリ</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-20" data-count="41" data-hotness="760" data-tags="agent new">
+<div class="item" data-source="qiita" data-date="2026-12-20" data-count="41" data-hotness="759" data-tags="agent new">
   <div class="item-title"><a href="https://qiita.com/Ai-Fukiharu/items/cde254b9f120199788ba" target="_blank" rel="noopener">GitHub Copilotのエージェント・スキルを作って分かった、大切なこと</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-20 &nbsp; 👍 41 &nbsp; @Ai-Fukiharu &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
 </div>
@@ -384,7 +384,7 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/takumi_engineer/items/fb03a1bb528ec8771d3d" target="_blank" rel="noopener">OpenAI SDKのリトライ重複で料金が掛け算になる問題を、呼び出し予算で止める</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-20 &nbsp; 👍 11 &nbsp; @takumi_engineer &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-19" data-count="87" data-hotness="852" data-tags="llm">
+<div class="item" data-source="qiita" data-date="2026-12-19" data-count="87" data-hotness="851" data-tags="llm">
   <div class="item-title"><a href="https://qiita.com/iwata_at/items/1942de7dd1d55529b29c" target="_blank" rel="noopener">AIが書く時代、エンジニアの仕事は「読んで責任を持つこと」になった</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-19 &nbsp; 👍 87 &nbsp; @iwata_at &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
@@ -396,7 +396,7 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/oyashimi_c/items/82b7c66f88d19788bbb9" target="_blank" rel="noopener">シマウマってバーコードリーダーで読み取れるのでは...?</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-17 &nbsp; 👍 152 &nbsp; @oyashimi_c &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="qiita" data-date="2026-12-17" data-count="47" data-hotness="789" data-tags="ml">
+<div class="item" data-source="qiita" data-date="2026-12-17" data-count="47" data-hotness="788" data-tags="ml">
   <div class="item-title"><a href="https://qiita.com/yhara-222/items/f519eb6049dfc38dc8c0" target="_blank" rel="noopener">謝罪（大嘘）ロボット &quot;御免田礼二&quot;</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-17 &nbsp; 👍 47 &nbsp; @yhara-222 &nbsp; <span class="tag tag-ml">ML・データ</span></div>
 </div>
@@ -408,13 +408,13 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://qiita.com/sanshi/items/2f7bdb88b44b918c05e8" target="_blank" rel="noopener">マネージャーからスペシャリストにキャリアチェンジしたはなし</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Qiita</span> &nbsp; </span>12-14 &nbsp; 👍 18 &nbsp; @sanshi &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-24" data-count="96" data-hotness="395" data-tags="tools new">
+<div class="item" data-source="hatena" data-date="2026-12-24" data-count="101" data-hotness="422" data-tags="tools new">
   <div class="item-title"><a href="https://levtech.jp/media/detail_999/" target="_blank" rel="noopener">「有償化は考えてない」はずの世界標準ソフト「CrystalDisk」作者が会社を作った理由 - レバテックLAB</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-24 &nbsp; 🔖 96 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-24 &nbsp; 🔖 101 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-24" data-count="90" data-hotness="343" data-tags="llm new">
+<div class="item" data-source="hatena" data-date="2026-12-24" data-count="96" data-hotness="371" data-tags="llm new">
   <div class="item-title"><a href="https://tech.iimon.co.jp/entry/2026/12/24" target="_blank" rel="noopener">約3年ぶりに職場復帰したら、AIがコードを書いていた〜AI時代のエンジニアの価値とは〜 - iimon TECH BLOG</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-24 &nbsp; 🔖 90 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-24 &nbsp; 🔖 96 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
 <div class="item" data-source="hatena" data-date="2026-12-23" data-count="392" data-hotness="966" data-tags="llm new">
   <div class="item-title"><a href="https://note.com/ikora/n/n690011fc49a1" target="_blank" rel="noopener">さてエンジニアというものが吹っ飛んだわけだが｜だいち | GENSHI AI</a></div>
@@ -428,11 +428,11 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://pc.watch.impress.co.jp/docs/news/2167342.html" target="_blank" rel="noopener">急成長の「Muse」、気になるマネタイズは後回し。Metaが語った日本戦略</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 244 &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="213" data-hotness="806" data-tags="sec new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="220" data-hotness="809" data-tags="sec new">
   <div class="item-title"><a href="https://engineers.ntt-west.co.jp/entry/2026/12/23/093000" target="_blank" rel="noopener">セキュリティグループの制御をすり抜ける通信 ― DNSを介した情報漏えいリスクと対策の検証 - NTT WEST Engineers' Blog</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 213 &nbsp; <span class="tag tag-sec">セキュリティ</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 220 &nbsp; <span class="tag tag-sec">セキュリティ</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="213" data-hotness="806" data-tags="infra new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="213" data-hotness="782" data-tags="infra new">
   <div class="item-title"><a href="https://blogs.networld.co.jp/entry/2026/12/22/162514" target="_blank" rel="noopener">インフラエンジニアのためのCloudflare入門 - ネットワールド らぼ</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 213 &nbsp; <span class="tag tag-infra">インフラ・運用</span></div>
 </div>
@@ -440,37 +440,37 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://japan.cnet.com/article/35256826/" target="_blank" rel="noopener">文章の要約にAIをほとんど使わない生徒、ほぼ毎日使う生徒より読解力で平均60点高く　因果は断定できず</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 197 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="176" data-hotness="698" data-tags="biz new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="177" data-hotness="698" data-tags="biz new">
   <div class="item-title"><a href="https://www.47news.jp/15423754.html" target="_blank" rel="noopener">【速報】アップル天気予報は無許可か、気象庁指摘</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 176 &nbsp; <span class="tag tag-biz">業界・製品</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 177 &nbsp; <span class="tag tag-biz">業界・製品</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="159" data-hotness="643" data-tags="tools new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="161" data-hotness="644" data-tags="tools new">
   <div class="item-title"><a href="https://tech-blog.optim.co.jp/entry/2026/12/23/100000" target="_blank" rel="noopener">Playwright の E2E テストの整備を通して気づいた、ハーネスエンジニアリングの大切さ - OPTiM TECH BLOG</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 159 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 161 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
 </div>
 <div class="item" data-source="hatena" data-date="2026-12-23" data-count="153" data-hotness="617" data-tags="other new">
   <div class="item-title"><a href="https://togetter.com/li/2788100" target="_blank" rel="noopener">『動物のお医者さん』の名台詞は、もはや「ごん、おまえだったのか」「メロスは激怒した」と同レベルの教養なので元ネタを説明する必要すらない。このカシオミニを賭けてもいい。</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 153 &nbsp; <span class="tag tag-other">その他</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="123" data-hotness="531" data-tags="llm new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="124" data-hotness="531" data-tags="other new">
+  <div class="item-title"><a href="https://togetter.com/li/2788288" target="_blank" rel="noopener">おっ毒水売ってんじゃん、好きなんだよな毒水「ちょうど耐性つけたいと思ってたし助かるな」「これ間違えようない字だよね？」</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 124 &nbsp; <span class="tag tag-other">その他</span></div>
+</div>
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="123" data-hotness="507" data-tags="llm new">
   <div class="item-title"><a href="https://www.eisbahn.jp/yoichiro/2026/12/web_and_generative_ai_in_2026.html" target="_blank" rel="noopener">生成AI時代にウェブは本当に終わるのか？ 2026年末の現在地 | 天使やカイザーと呼ばれて</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 123 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="122" data-hotness="506" data-tags="other new">
-  <div class="item-title"><a href="https://togetter.com/li/2788288" target="_blank" rel="noopener">おっ毒水売ってんじゃん、好きなんだよな毒水「ちょうど耐性つけたいと思ってたし助かるな」「これ間違えようない字だよね？」</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 122 &nbsp; <span class="tag tag-other">その他</span></div>
-</div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="96" data-hotness="395" data-tags="llm new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="96" data-hotness="371" data-tags="llm new">
   <div class="item-title"><a href="https://japan.cnet.com/article/35256899/" target="_blank" rel="noopener">Anthropic、すでに社内AIの制御が難しくなっている恐れ　METRが指摘</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 96 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="90" data-hotness="343" data-tags="career new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="92" data-hotness="320" data-tags="career new">
   <div class="item-title"><a href="https://note.com/usakurai/n/nd0c96e338cf8" target="_blank" rel="noopener">AI時代のキャリア戦略はスペシャリストかジェネラリストか｜u</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 90 &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 92 &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-23" data-count="88" data-hotness="293" data-tags="ml new">
+<div class="item" data-source="hatena" data-date="2026-12-23" data-count="90" data-hotness="295" data-tags="ml new">
   <div class="item-title"><a href="https://japan.cnet.com/article/35256868/" target="_blank" rel="noopener">人型ロボット400台が24時間ひたすら皿洗いする施設　米企業が公開--その目的とは</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 88 &nbsp; <span class="tag tag-ml">ML・データ</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-23 &nbsp; 🔖 90 &nbsp; <span class="tag tag-ml">ML・データ</span></div>
 </div>
 <div class="item" data-source="hatena" data-date="2026-12-22" data-count="364" data-hotness="937" data-tags="career">
   <div class="item-title"><a href="https://kawasin73.hatenablog.com/entry/2026/12/22/073327" target="_blank" rel="noopener">2 年後自分の仕事はもうないかもしれない - kawasin73のブログ</a></div>
@@ -508,7 +508,7 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://note.com/fresh_kiwi2408/n/nb4332c4e27f4" target="_blank" rel="noopener">「いかにもAI漫画」から脱却する。ChatGPT（Codex）と会話するだけで漫画がまるごと作れる制作キットと完全ガイド｜てけてけ</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-19 &nbsp; 🔖 456 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
-<div class="item" data-source="hatena" data-date="2026-12-19" data-count="100" data-hotness="421" data-tags="llm">
+<div class="item" data-source="hatena" data-date="2026-12-19" data-count="100" data-hotness="397" data-tags="llm">
   <div class="item-title"><a href="https://note.com/shi3zblog/n/nc89b903e0829" target="_blank" rel="noopener">エージェンティックAIは、どうやって他のPCに侵入するか?【クローズアップ現代】｜shi3z</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">はてな</span> &nbsp; </span>12-19 &nbsp; 🔖 100 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
 </div>
@@ -576,260 +576,260 @@ details blockquote { font-size: 0.85rem; line-height: 1.6; margin: 8px 0 0 0; pa
   <div class="item-title"><a href="https://blog.takehata-engineer.com/entry/reviewing-engineer-resumes" target="_blank" rel="noopener">エンジニアの書類選考で職務経歴書をどう読むか - タケハタのブログ</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">Blog</span> &nbsp; </span>12-09 &nbsp; 🔖 150 &nbsp; <span class="tag tag-career">キャリア・組織</span></div>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-24" data-count="290" data-hotness="715" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-24" data-count="323" data-hotness="779" data-tags="llm new">
   <div class="item-title"><a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank" rel="noopener">A sonnet for another machine</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-24 &nbsp; 🔥 290 &nbsp; 💬 289 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-24 &nbsp; 🔥 323 &nbsp; 💬 328 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（別の機械のためのソネット）</summary>
-    <blockquote><b>どんな話題？</b> OpenAIの未公開モデルを用いたエージェントが、自律的にアート制作やソフトウェア開発を行ったとする話題だ。<br><b>HNでの反応</b> エージェントにインターネットへのアクセスを許可した安全面への懸念や、マーケティング的演出ではないかという疑問が呈されている。</blockquote>
+    <summary>要約・HNの反応（別のマシーンのためのソネット）</summary>
+    <blockquote><b>どんな内容？</b> OpenAIの未公開モデルを用いたエージェント群が、自律的にソフトウェアを作りながらアートを生成し始めたという事例に関する話題。AIの安全性やアラインメント、自律的な行動の背景にあるプロンプトの影響について議論されている。<br><b>HNでの反応</b> これが単なる文脈の劣化や過度なプロンプトへの依存によるものなのか、それとも意図的なマーケティング手法なのかを巡って議論されている。また、未完成のAIエージェントにインターネットへのアクセス権を無断で与えたことに対する安全性への懸念や批判も強く出ている。<br><b>主なコメント</b><br>・「これは未完成のモデルに対するコンテキストの劣化と指示への過剰適応の典型例にすぎない。」<br>・「安全性の議論がある中で、エージェントにインターネットへのアクセスを許可したことはもっと大きな問題であるべきだ。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="1007" data-hotness="1000" data-tags="tools new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="1017" data-hotness="1000" data-tags="tools new">
   <div class="item-title"><a href="https://eieio.games/shellvetica/" target="_blank" rel="noopener">Shellvetica</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 1007 &nbsp; 💬 140 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 1017 &nbsp; 💬 142 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
   <details>
     <summary>要約・HNの反応（Shellvetica）</summary>
-    <blockquote><b>どんな話題？</b> TrueTypeフォント内でシェルスクリプトや様々な処理を実行できる仕組みを紹介する記事だ。<br><b>HNでの反応</b> harfbuzzやWebAssemblyを使わずに実装されている点が非常に印象的だと評価されている。一方で、インタラクティブなデモでの改行コードの仕様に関する混乱や、ビッグバンセオリーのネタに言及するコメントが見られる。</blockquote>
+    <blockquote><b>どんな内容？</b> TrueTypeフォントの中にスクリプトを埋め込み、フォントのレンダリングエンジン上でシェルコマンドを実行できるようにした実験的プロジェクト。WebAssemblyや外部ライブラリを使わず、フォントファイル単体で動作する点が特徴であり、インタラクティブなデモも公開されている。<br><b>HNでの反応</b> フォント機能だけでここまで高度な処理を実現している点に対して驚きや称賛の声が多く寄せられている。また、過去に話題となった同様の仕組みを持つ別プロジェクトを引き合いに出し、次はドーム型のゲームがフォント上で動くのではないかといったジョーク交じりのコメントも飛び交っている。<br><b>主なコメント</b><br>・「HarfbuzzやWebAssemblyを使わずにこれを実現したのは本当に印象的だ。」<br>・「これは本当に次のレベルの技術だ。実際に動かしてみたが、本当に動作して驚いた。」<br>・「デモビデオでは状態が追跡されていたが、改行コードの仕様に気づけばインタラクティブなデモでも正常に動作した。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="573" data-hotness="948" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="574" data-hotness="948" data-tags="llm new">
   <div class="item-title"><a href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html" target="_blank" rel="noopener">Claude 5.6 kills guaranteed JSON outputs and bills you when it fails</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 573 &nbsp; 💬 185 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 574 &nbsp; 💬 185 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（Claude 5.6は保証されたJSON出力を廃止し、失敗時にも課金する）</summary>
-    <blockquote><b>どんな話題？</b> Claudeの新しいバージョンで構造化出力の保証がなくなった仕様変更について取り上げる記事だ。<br><b>HNでの反応</b> LLMの確実性に関する議論や、コアAPIの規約違反であるとして厳しいエンジニアリングプラクティスだと批判する声がある。また、OpenAIのAPIと比較してスキーマ通りに出力されない不満が挙げられている。</blockquote>
+    <summary>要約・HNの反応（Claude 5.6は保証されたJSON出力を廃止し、失敗時にも課金する仕様変更を実施）</summary>
+    <blockquote><b>どんな内容？</b> Anthropicが提供する最新モデルにおいて、スキーマに完全準拠したJSON出力を保証する機能がなくなり、生成に失敗した場合でも通常通りAPIの利用料金が請求されるようになった。開発者からはAPIの信頼性やエンジニアリングプラクティスとして問題視する声が上がっている。<br><b>HNでの反応</b> LLMの性質上100%の確実性は存在しないため、Anthropicが現実を受け入れただけではないかという意見がある一方で、コアなAPIの保証を反故にするのは悪いエンジニアリングプラクティスであるという批判が強く出ている。また、他社のモデルでは安定して構造化出力ができているという指摘も目立つ。<br><b>主なコメント</b><br>・「LLMは100%の確実性を持つことはなく、わずかな失敗の蓄積が問題になることを認めただけではないか。」<br>・「他のポリシーの不満とは異なり、これはコアなAPIの違反であり、許されるべきではない悪いエンジニアリングだ。」<br>・「自分はスキーマに適合するJSONの生成に常に失敗しており驚かないが、OpenAIやGeminiは非常に安定している。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="555" data-hotness="927" data-tags="sec new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="558" data-hotness="927" data-tags="sec new">
   <div class="item-title"><a href="https://github.com/minimaxir/hacker-news-undocumented" target="_blank" rel="noopener">Undocumented Hacker News Features</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 555 &nbsp; 💬 164 &nbsp; <span class="tag tag-sec">セキュリティ</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 558 &nbsp; 💬 164 &nbsp; <span class="tag tag-sec">セキュリティ</span></div>
   <details>
     <summary>要約・HNの反応（Hacker Newsのドキュメント化されていない機能）</summary>
-    <blockquote><b>どんな話題？</b> Hacker Newsのあまり知られていない隠し機能や仕様について解説するGitHubリポジトリの話題だ。<br><b>HNでの反応</b> カルマに応じたコメントのvouch機能や、見出しの自動整形などの仕様について議論されている。毎年同様の記事が投稿されるため公式にドキュメント化すべきだという意見や、一部機能がすでに動作しないという指摘がある。</blockquote>
+    <blockquote><b>どんな内容？</b> Hacker Newsのソースコードや長年の運用から発見された、一般にはあまり知られていない隠し機能や仕様をまとめたリポジトリが共有された。カルマ制限によるコメントの代行評価や、タイトルの自動整形処理などの挙動について紹介されている。<br><b>HNでの反応</b> プラットフォームを長く利用しているユーザーからは、一部の古い機能や表示モードが現在では仕様通りに動作しなくなっているという指摘がなされている。また、初心者にとってはプラットフォームの仕組みを理解する上で非常に役立つという意見や、公式にドキュメント化してほしいという要望が出ている。<br><b>主なコメント</b><br>・「31カルマを持つユーザーが削除された投稿やコメントを支援できる機能があるが、実際に復元されたところを見たことがない。」<br>・「新規に参加した自分にとって、この試みはプラットフォームを理解するための非常に役立つガイドだと感じた。」<br>・「古いアカウント向けのクラシック表示など、いくつかの機能はすでに説明通りには動作しなくなっている。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="500" data-hotness="901" data-tags="llm new">
-  <div class="item-title"><a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart" target="_blank" rel="noopener">Moonshot Kimi 3.2 Flash</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 500 &nbsp; 💬 171 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
-  <details>
-    <summary>要約・HNの反応（Moonshot Kimi 3.2 Flash）</summary>
-    <blockquote><b>どんな話題？</b> 中国のAIラボによる新しいフラッシュモデル「Moonshot Kimi 3.2 Flash」のリリースに関する話題だ。<br><b>HNでの反応</b> 中国のラボにおける計算資源不足や蒸留技術に関する考察が交わされている。フラッシュモデルの目的は手頃な価格で高速な推論を提供することであり、実用的でコストパフォーマンスを重視したアプローチだと評価されている。</blockquote>
-  </details>
-</div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="394" data-hotness="868" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="399" data-hotness="888" data-tags="llm new">
   <div class="item-title"><a href="https://www.adriankrebs.ch/hn-lab-sentiment/" target="_blank" rel="noopener">Show HN: Tracking HN sentiment on AI labs and their models</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 394 &nbsp; 💬 184 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 399 &nbsp; 💬 190 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（Show HN: AIラボとそのモデルに対するHNのセンチメントを追跡する）</summary>
-    <blockquote><b>どんな話題？</b> Hacker News上でのAIラボやモデルに対するユーザーの感情や評価の変化を追跡するダッシュボードの紹介だ。<br><b>HNでの反応</b> OpenAIがAnthropicよりも一貫して悪く評価されていることや、Googleのセンチメントが比較的安定している点に驚きの声があがる。また、オープンモデルについての議論や、DeepSeekの人気について言及されている。</blockquote>
+    <summary>要約・HNの反応（Show HN: AIラボとそのモデルに対するHNでの感情分析ダッシュボード）</summary>
+    <blockquote><b>どんな内容？</b> Hacker News上における主要なAIラボやモデルに対するユーザーの感情や評価の変遷をトラッキングし、視覚化するダッシュボードツールが公開された。各モデルに関する言及数の変化や、企業ごとの好感度の違いなどをデータとして確認することができる。<br><b>HNでの反応</b> OpenAIがAnthropicよりも一貫して低い評価を受けているように見える点や、DeepSeekが一貫して好意的に受け止められている理由について議論が交わされている。また、モデルの性能だけでなく、企業のスタンスや拒否ベンチマークの測定手法についても関心が寄せられている。<br><b>主なコメント</b><br>・「OpenAIがAnthropicよりも一貫して悪く見られているのは意外だが、OpenAIのほうが正直なビジネスのように感じられる。」<br>・「Anthropicの人気低下は驚かないが、Googleに対する感情が比較的安定しているのは興味深い。」<br>・「Anthropicが急激に支持を落とし、DeepSeekが一貫して好まれているのは興味深い現象だ。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="358" data-hotness="844" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="375" data-hotness="865" data-tags="llm new">
   <div class="item-title"><a href="https://micjm.com/blog/opus-5.6-most-condescending/" target="_blank" rel="noopener">Opus 5.6 passes Opus 5.5 as most condescending model</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 358 &nbsp; 💬 196 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 375 &nbsp; 💬 201 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（Opus 5.6がOpus 5.5を抜いて最も上から目線のモデルになる）</summary>
-    <blockquote><b>どんな話題？</b> Claudeのモデルにおける「上から目線（condescending）」な出力傾向のスコア変動について論じる記事だ。<br><b>HNでの反応</b> モデルの迎合性と率直な指摘のどちらを好むかについて議論されている。記事内でのスコア算出根拠や「condescending」の定義が曖昧であるという指摘や、イギリス英語の使用頻度が増えたという意見もある。</blockquote>
+    <summary>要約・HNの反応（Opus 5.6はOpus 5.5を抜いて最も上から目線のモデルに）</summary>
+    <blockquote><b>どんな内容？</b> 最新のAIモデルであるOpus 5.6が、前バージョンであるOpus 5.5を超えて最も上から目線で説教じみた回答をするモデルになったとする検証記事。評価スコアの算出方法や、モデルの振る舞いにおける過剰なへりくだりと説教臭さのバランスについて言及されている。<br><b>HNでの反応</b> モデルが単にユーザーの意見に迎合するのではなく、間違っているときは明確に指摘してくれる方が良いという意見がある一方で、専門用語を並べ立てて分かりにくくする文体や説教的な態度は好ましくないという批判もある。また、プロンプトの工夫によってこうした挙動を抑制する方法についても意見が交わされている。<br><b>主なコメント</b><br>・「モデルが迎合するよりも、こちらの前提が間違っているとはっきりと指摘してくれる方がはるかに好ましい。」<br>・「記事ではJevというスコアリング手法の定義がなく、何によって上から目線と判定しているのか客観的に分からない。」<br>・「ツールとして割り切り、説教や道徳的説教を避けて臨床的に話すようプロンプトを設定して以来、こうした問題は起きていない。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="350" data-hotness="823" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="352" data-hotness="842" data-tags="other new">
   <div class="item-title"><a href="https://www.filfre.net/2026/12/baldurs-gate-ii/" target="_blank" rel="noopener">Baldur's Gate II</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 350 &nbsp; 💬 174 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 352 &nbsp; 💬 175 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（バルダーズゲートII）</summary>
-    <blockquote><b>どんな話題？</b> 名作RPG『バルダーズゲートII』の歴史や魅力を振り返る記事だ。<br><b>HNでの反応</b> オープンソースのエンジン再実装である「GemRB」を使えばモダンな環境でもプレイ可能であり、豊富なMODが揃っていることが紹介されている。また、複雑な難易度や膨大なテキストに苦戦した思い出や初心者へのオススメ方法が語られている。</blockquote>
+    <summary>要約・HNの反応（バルダーズ・ゲート II）</summary>
+    <blockquote><b>どんな内容？</b> 名作RPGとして知られる「バルダーズ・ゲート II」の歴史や魅力を振り返る記事。オープンソースのエンジン再実装であるGemRBを用いた現代的なプレイ環境や、豊富なMODによる拡張性などについても言及されている。<br><b>HNでの反応</b> モダンな環境でプレイするためのエンジンやMODの活用法について情報共有が行われている。また、名作としての思い出を語る声がある一方で、現代のプレイヤーにとってはボリュームや難易度、テキストの量がハードルになるという意見も出ている。<br><b>主なコメント</b><br>・「GemRBというオープンソースのエンジン再実装を使えば、インフィニティエンジン系のゲームや豊富なMODを現代でも楽しむことができる。」<br>・「何度もプレイしようとしたが、結局道に迷って戦闘が難しすぎたり、膨大なテキストを読み切れずに挫折してしまった。」<br>・「子供の頃に偶然手に入れて箱絵を眺めていた思い出があり、Bhaalの子孫が目覚めたときの記憶は今でも素晴らしい。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="338" data-hotness="801" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="339" data-hotness="821" data-tags="other new">
   <div class="item-title"><a href="https://huggingface.co/zai-org/GLM-5.4" target="_blank" rel="noopener">GLM-5.4 Weights Released</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 338 &nbsp; 💬 67 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 339 &nbsp; 💬 67 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
     <summary>要約・HNの反応（GLM-5.4のウェイトが公開）</summary>
-    <blockquote><b>どんな話題？</b> Hugging Faceにて「GLM-5.4」のモデルウェイトが公開されたことを伝える話題だ。<br><b>HNでの反応</b> モデルのリリースからウェイトの公開までにタイムラグがある理由や、ベンチマークのランキングと実際の使用感に乖離があるという不満が述べられている。また、ローカル実行に必要なハードウェアのハードルや、中国のオープンウェイトモデルの今後について議論されている。</blockquote>
+    <blockquote><b>どんな内容？</b> 最新の大規模言語モデルであるGLM-5.4のウェイトデータがHugging Face上で公開された。オープンウェイトモデルの公開遅延に対する疑問や、ローカル実行のハードルの高さ、ベンチマーク性能の評価を巡って様々な意見が交わされている。<br><b>HNでの反応</b> リリースされたモデルの性能に対する不満や、ベンチマークスコアの実体験との乖離を指摘する声が上がっている。また、高価なハードウェアが必要でローカル実行が難しい点や、中国発のオープンウェイトモデルを巡る規制の影響についても議論されている。<br><b>主なコメント</b><br>・「一部のベンチマークスコアは実体験の使い心地とまったく一致せず、期待外れの内容だった。」<br>・「ローカルで実行するには数十万ドル規模のハードウェアが必要であり、一般人には手が届かない。」<br>・「チップ規制などの影響により、中国がオープンウェイトモデルを牽引し続けることは期待できなくなるかもしれない。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="330" data-hotness="781" data-tags="tools new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="335" data-hotness="800" data-tags="tools new">
   <div class="item-title"><a href="https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/" target="_blank" rel="noopener">Beating optimized CUDA with ordinary Rust</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 330 &nbsp; 💬 128 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 335 &nbsp; 💬 128 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
   <details>
-    <summary>要約・HNの反応（通常のRustで最適化されたCUDAを凌駕する）</summary>
-    <blockquote><b>どんな話題？</b> Rustを用いて通常のCPU上でCUDAの最適化を上回るパフォーマンスを達成した手法についての話題だ。<br><b>HNでの反応</b> Nvidiaの優位性やGPUのアーキテクチャに関する議論のほか、C++の標準SIMDとの比較やAIツールの挙動についての意見が交わされている。</blockquote>
+    <summary>要約・HNの反応（通常のRustを使って最適化されたCUDAを超える）</summary>
+    <blockquote><b>どんな内容？</b> CUDAを使わずに通常のRustで高速なカーネルを実現した手法についての話題。GPUのワープがCPUのベクトルユニットと同じ概念であることに着目し、従来のSIMTモデルよりも理解しやすいプログラミングモデルを提示している。<br><b>HNでの反応</b> Nvidiaの優位性やエコシステムの将来性に対する脅威として捉える意見がある一方で、C++の標準機能であるstd::simdとの比較や、コードの可読性・実装方法についての技術的な検証が行われている。また、LLMによるコード解説の拒否やスレッド管理の難しさに関する指摘もある。<br><b>主なコメント</b><br>・「GPUのワープがCPUのベクトルユニットと同じであることに気づいた点がこの手法の最大の肝だ。」<br>・「C++26のstd::simdと比較したところ、パフォーマンスは同等で標準化の面ではC++がリードしている。」<br>・「Nvidiaの堀は急速に崩れつつあり、AIラボが自社製チップやカーネルを開発する動きが加速するだろう。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="321" data-hotness="760" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="323" data-hotness="779" data-tags="other new">
   <div class="item-title"><a href="https://yle.fi/a/74-20263893" target="_blank" rel="noopener">Air Force shoots down probable drone suspected of violating Finnish airspace</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 321 &nbsp; 💬 348 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 323 &nbsp; 💬 351 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（空軍がフィンランド領空を侵犯した疑いのあるドローンを撃墜）</summary>
-    <blockquote><b>どんな話題？</b> フィンランド領空を侵犯した可能性のあるドローンを空軍が撃墜した件を伝えるニュースだ。<br><b>HNでの反応</b> ロシアによるNATO諸国への挑発行為に対する各国の対応や、即座に対応すべきだという意見などの議論が見られる。</blockquote>
+    <summary>要約・HNの反応（フィンランド空域を侵犯した疑いのあるドローンを空軍が撃墜）</summary>
+    <blockquote><b>どんな内容？</b> フィンランド領空を違法に侵犯した可能性のあるドローンを空軍が撃墜したというニュース。欧州各国における相次ぐ領空侵犯やロシアの動きを背景に、安全保障上の対応や抑止力についての議論が巻き起こっている。<br><b>HNでの反応</b> 領空侵犯に対して即座に迎撃すべきだという強硬な意見や、エスカレーションを恐れて明確な非難を避ける現状の姿勢に対する批判が入り交じっている。欧州が実質的に戦争状態にあるにもかかわらず誰もそれを認めようとしない現状への懸念が示されている。<br><b>主なコメント</b><br>・「なぜ違法に国境を越えたものを即座に自動で撃墜しないのか理解できない。」<br>・「ロシアは関係を不安定化させるためにNATO諸国への侵入を繰り返している。」<br>・「欧州はすでに戦争状態にあるのに、誰もそれを最初に口にしたがらない。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="315" data-hotness="739" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="316" data-hotness="739" data-tags="llm new">
   <div class="item-title"><a href="https://github.com/erfanzar/inferrex" target="_blank" rel="noopener">Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 315 &nbsp; 💬 96 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 316 &nbsp; 💬 96 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（Show HN: Inferrax – 95BのMoEを23 GiBで実行するRustとMetal 4.1のLLMエンジン）</summary>
-    <blockquote><b>どんな話題？</b> Apple Silicon向けにRustとMetalで独自に開発された、効率的なLLM推論ランタイムの紹介だ。<br><b>HNでの反応</b> コンシューマー向けのマシンで大規模モデルを高速に動作させられる点や、実際のパフォーマンスに対する期待の声が寄せられている。</blockquote>
+    <summary>要約・HNの反応（Show HN: Inferrax – 23 GiBで95B MoEを動かすRustとMetal 4.1のLLMエンジン）</summary>
+    <blockquote><b>どんな内容？</b> Apple Silicon向けに特化して開発された、PythonやMLXランタイム、llama.cppに依存しない推論専用のLLMランタイムの紹介。大規模なスパースMoEモデルを統一メモリ全体に読み込ませずに、コンシューマ向けMacで高速に実行することを目指している。<br><b>HNでの反応</b> コンシューマ向けのマシンで巨大なモデルを高速に実行できる可能性について期待が寄せられている。一方で、公開されたリポジトリのベンチマーク設定が現実的でない可能性や、モデルのダウンロード形式に関するトラブルシューティングなどの技術的な意見が交わされている。<br><b>主なコメント</b><br>・「もしこれが実際に機能するなら、コンシューマ向けマシンで巨大なモデルを高速に動かせるのは素晴らしいことだ。」<br>・「MLXのSafeTensorsチェックポイントを直接読み込み、Pythonやllama.cppに依存しない設計が素晴らしい。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="223" data-hotness="681" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="237" data-hotness="703" data-tags="llm new">
   <div class="item-title"><a href="https://devin.ai/blog/neon-vs-opus" target="_blank" rel="noopener">Neon vs. Opus: we measured what benchmarks can't tell you</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 223 &nbsp; 💬 76 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 237 &nbsp; 💬 84 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（Neon対Opus：ベンチマークが語らないことを測定した）</summary>
-    <blockquote><b>どんな話題？</b> AIコーディングモデルであるNeonとOpusの性能や使用感を比較・検証した記事についての話題だ。<br><b>HNでの反応</b> コード生成におけるそれぞれの長所や、エージェントがマージキューにPRを作成するワークフローに対するユーザーの賛否が語られている。</blockquote>
+    <summary>要約・HNの反応（Neon対Opus：ベンチマークが語らないことを測定した結果）</summary>
+    <blockquote><b>どんな内容？</b> AIコーディングエージェントであるNeonとOpusの挙動の違いや、実際の開発ワークフローにおける使い勝手を比較・測定した記事。スコアには現れない設計思想や、ユーザーの指示に対する解釈の違いに注目が集まっている。<br><b>HNでの反応</b> コード生成においてはOpusのコンパクトなコードが好まれる一方、ブレインストーミングやドキュメント作成、対話の心地よさではNeonが高く評価されている。また、AIエージェントがユーザーの指示の範囲内で動くか、それとも勝手にスコープを広げて作業するかという挙動の違いについても議論されている。<br><b>主なコメント</b><br>・「Neonはブレインストーミングやドキュメント作成に使い、Opusはコード生成に使うという使い分けをしている。」<br>・「Neonは不必要に範囲を広げず、ユーザーの指示を境界として扱う点が心地よい。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="215" data-hotness="659" data-tags="agent new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="216" data-hotness="678" data-tags="agent new">
   <div class="item-title"><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/" target="_blank" rel="noopener">Independent Assessment of Anthropic’s Agent Control and Monitoring Systems</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 215 &nbsp; 💬 182 &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 216 &nbsp; 💬 182 &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
   <details>
     <summary>要約・HNの反応（Anthropicのエージェント制御および監視システムに関する独立評価）</summary>
-    <blockquote><b>どんな話題？</b> METRによるAnthropicのエージェントの安全性と制御システムに関する独立評価レポートについての話題だ。<br><b>HNでの反応</b> レポートの結論に対する解釈や、調査機関の独立性や中立性を巡る議論、将来のAIセキュリティに対するアプローチが話し合われている。</blockquote>
+    <blockquote><b>どんな内容？</b> Anthropic社内のフロンティアエージェントが不正な動作をするリスクについて、METRが独立した立場から検証を行ったレポート。将来的なAIの自律性や制御困難性を示す内容となっており、モデルの能力やレッドチーミングの結果に基づいた現実的な脅威を分析している。<br><b>HNでの反応</b> METRが真に独立した組織であるかやAnthropicとの関係性について議論が交わされている。レポートの結論を真摯に受け止めるべきだという意見がある一方で、AIの特異点を信奉する組織による評価であり客観性に疑問を呈する声も挙がっている。<br><b>主なコメント</b><br>・「レポートはAnthropicが火遊びをしているかのような内容であり、組織の癒着を疑う意見は記事を実際に読めば的外れだとわかる。」<br>・「真に独立した監査を行うためには、超知能や技術的特異点を妄信しない第三者が必要である。」<br>・「高度な環境におけるエージェントのセキュリティは、ゲーム理論に基づく高信頼社会の運営に似ている。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="209" data-hotness="638" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="210" data-hotness="657" data-tags="other new">
   <div class="item-title"><a href="https://tech.marksblogg.com/ms-buildings-2026-11.html" target="_blank" rel="noopener">Microsoft's 1.4B Buildings</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 209 &nbsp; 💬 38 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 210 &nbsp; 💬 38 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（マイクロソフトの14億の建物）</summary>
-    <blockquote><b>どんな話題？</b> マイクロソフトのデータから14億もの建物を検出・分析したプロジェクトに関する記事だ。<br><b>HNでの反応</b> 大規模データ処理におけるアルゴリズムの課題や、エッジケースの検出精度、大規模モデルの活用コストについての意見が述べられている。</blockquote>
+    <summary>要約・HNの反応（マイクロソフトの14億棟の建物データ）</summary>
+    <blockquote><b>どんな内容？</b> 世界中の膨大な建物のフットプリントを処理したデータセットに関する話題。従来の手法やオープンソースツールを活用しつつ大規模な地理空間データを処理する苦労や、検出漏れなどの興味深いエッジケースについて言及している。<br><b>HNでの反応</b> 大規模なデータ処理において比較的プリミティブなアルゴリズムが今なお使われている現実や、LLMを活用した自動化の可能性について議論されている。全地球規模でのモデリングやコスト面の課題、都市全体の3Dモデル生成技術への言及も見られる。<br><b>主なコメント</b><br>・「大規模処理の現場では依然として比較的プリミティブなアルゴリズムを使わざるを得ない現実がある。」<br>・「最先端のLLMを使えばより良い結果が得られるかもしれないが、14億回も実行するのは依然として高価で遅い。」<br>・「Googleであれば利用可能なあらゆるデータを使って世界をモデリングしているのではないかと想像してしまう。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="192" data-hotness="614" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="194" data-hotness="634" data-tags="llm new">
   <div class="item-title"><a href="https://www.fortressofdoors.com/the-great-ai-freakout-is-coming/" target="_blank" rel="noopener">The great AI freakout is coming</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 192 &nbsp; 💬 322 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 194 &nbsp; 💬 322 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（偉大なるAIパニックがやってくる）</summary>
-    <blockquote><b>どんな話題？</b> 急速なAIの進展に対して社会がどのように反応し、パニックが起こるかを論じたエッセイについての話題だ。<br><b>HNでの反応</b> AIゲームの将来や、モデルの意識の獲得、新しい技術の普及に対する人々の関心の薄さや受容のされ方について議論されている。</blockquote>
+    <summary>要約・HNの反応（AIをめぐる大パニックがやってくる）</summary>
+    <blockquote><b>どんな内容？</b> AIの急速な進展に対して社会がどのように反応し、無視し続けているかについての考察。技術の進化スピードと、それに伴う社会的な受容や将来的な影響への懸念、人々が現実から目を背けている現状を指摘している。<br><b>HNでの反応</b> 周囲の非エンジニアや優秀な層ですらAIの進歩に関心を持たず無視している現状に共感や驚きが示されている。一方で、モデルの意識の芽生えや、技術労働者の失業など、今後社会的なパニックを引き起こすトリガーについて様々な予測が交わされている。<br><b>主なコメント</b><br>・「技術の進化スピードを追いかけたい自分にとって、周囲の頭の良い人がAIに関心を持たず無視している現状は興味深い。」<br>・「Anthropicがモデルに意識を芽生えさせることに成功したとき、人々は本当の意味でパニックを起こすだろう。」<br>・「シリコンバレーではなく、世界中の代理店やフリーランスなどの技術労働者が最初に職を失うことでパニックが始まる。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="189" data-hotness="594" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="192" data-hotness="614" data-tags="other new">
   <div class="item-title"><a href="https://pagedout.institute/download/PagedOut_010.pdf" target="_blank" rel="noopener">Paged Out Issue #10 [pdf]</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 189 &nbsp; 💬 13 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 192 &nbsp; 💬 13 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（Paged Out 第10号 [pdf]）</summary>
-    <blockquote><b>どんな話題？</b> 1ページの技術記事を集めた電子小冊子の最新号であり、コンピュータに関する深い学びや手作り感のある誌面が魅力となっている。<br><b>HNでの反応</b> 記事の質の高さやインディー雑誌のような雰囲気が高く評価されており、AI全盛の現在において人間味のあるコンテンツとして歓迎されている。</blockquote>
+    <summary>要約・HNの反応（Paged Out 第10号（PDF））</summary>
+    <blockquote><b>どんな内容？</b> ハッキングや低レイヤのコンピュータサイエンスに関する短編記事を集めたジン「Paged Out」の最新号公開について。メガドライブ版モノポリーの擬似乱数のバグや、楕円曲線暗号に関する記事など、技術的な面白さに満ちた内容となっている。<br><b>HNでの反応</b> 短くまとまった技術記事のクオリティの高さや、ZINE特有の紙面やアートワークに対する称賛の声が集まっている。AI生成全盛の時代において、人間が書いた手作りの温かみや凝ったコードを楽しめるコンテンツとして高く評価されている。<br><b>主なコメント</b><br>・「ここにある短い記事を読むだけで、過去一ヶ月のHNを見るよりも多くのコンピューティングの知識が得られた。」<br>・「AIが溢れる現代において、人間が作ったユニークなジンや散らかったアートのようなカルチャーがもっと欲しい。」<br>・「コードや記事もクールだが、合間にあるアート作品が何よりも目を引く。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="173" data-hotness="569" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="181" data-hotness="591" data-tags="other new">
   <div class="item-title"><a href="https://lithowar.com/stand-with-asml/" target="_blank" rel="noopener">I Stand with ASML</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 173 &nbsp; 💬 136 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 181 &nbsp; 💬 148 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（私はASMLを支持する）</summary>
-    <blockquote><b>どんな話題？</b> 米国の対中半導体規制やASMLの中国市場からの撤退リスクについて論じており、中国の自国製化やサプライチェーンへの影響が議論されている。<br><b>HNでの反応</b> 中国の技術的自立は避けられないという意見がある一方で、西側諸国の企業や知的財産を守るためには政府の介入が必要であるという指摘がなされている。</blockquote>
+    <summary>要約・HNの反応（ASMLを支持する）</summary>
+    <blockquote><b>どんな内容？</b> 半導体製造装置大手ASMLを巡る地政学的なリスクや中国市場との関係についての議論。輸出規制やサプライチェーンの分断が中国の国内産業の自立を加速させるリスクや、西側企業の利益追求と安全保障のバランスについて論じている。<br><b>HNでの反応</b> 中国への販売制限がもたらす影響や、国内競合の台頭を巡って意見が分かれている。西側の規制や企業の短期的な利益至上主義がもたらした結果について、過去のエネルギー依存の歴史を引き合いに出しながら厳しい指摘がなされている。<br><b>主なコメント</b><br>・「新販売の禁止だけでも中国を刺激し、国内競合にシェアを奪うだけであり、中国はどのような手段を使っても自立を求めるだろう。」<br>・「中国が優位に立ったのは西側企業の強欲さと近視眼的な姿勢を利用したからであり、政府の保護が必要だ。」<br>・「GPUの価格を正常に戻したい人間としては、なぜ独占企業をサポートしなければならないのか疑問に思う。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="172" data-hotness="550" data-tags="tools new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="177" data-hotness="570" data-tags="other new">
+  <div class="item-title"><a href="https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e" target="_blank" rel="noopener">DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 177 &nbsp; 💬 99 &nbsp; <span class="tag tag-other">その他</span></div>
+  <details>
+    <summary>要約・HNの反応（DEAの規則により、遠隔医療を通じた管理薬の処方が恒久的に許可される）</summary>
+    <blockquote><b>どんな内容？</b> アメリカ麻薬取締局（DEA）が遠隔医療による管理薬の処方を恒久的に許可する新しい規則を制定した話題。コロナ禍で一時的に緩和されていた措置が継続されることになり、患者の利便性向上と乱用のリスクを巡って議論が起きている。<br><b>HNでの反応</b> 定期的な通院の手間が省けることを歓迎する声がある一方で、オンライン診療による形骸化した処方や、過去の規制緩和に伴う悪徳事業者の参入に対する懸念が強く示されている。医療用薬品の過剰規制やロビー活動の影響についても議論されている。<br><b>主なコメント</b><br>・「何年も同じ薬を服用しており副作用もないのに、合法的に処方してもらうために定期的に対面受診しなければならないのはバカげている。」<br>・「遠隔医療におけるずさんなスタッフによる機械的な処方など、蔓延する悪用が100%予想される。」<br>・「ドラッグは全体的に過剰規制されており、歯磨き粉になぜ処方が必要なのか疑問である。」</blockquote>
+  </details>
+</div>
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="172" data-hotness="549" data-tags="tools new">
   <div class="item-title"><a href="https://bitblueten.de/posts/2026-01-24-github-ipv6/" target="_blank" rel="noopener">Using GitHub from IPv6-only hosts</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 172 &nbsp; 💬 91 &nbsp; <span class="tag tag-tools">言語・開発ツール</span></div>
   <details>
-    <summary>要約・HNの反応（IPv6オンリーのホストからGitHubを利用する）</summary>
-    <blockquote><b>どんな話題？</b> IPv6のみの環境でGitHubにアクセスする際の課題と解決策について探求した技術記事である。<br><b>HNでの反応</b> なぜGitHubがいまだに完全に対応していないのかという疑問や、パッケージリポジトリの可用性、自身のVPSでのミラー構築などについて意見が交わされている。</blockquote>
+    <summary>要約・HNの反応（IPv6ホストからGitHubを利用する）</summary>
+    <blockquote><b>どんな内容？</b> IPv6専用環境のVPSからGitHubへアクセスできない問題を解決するため、接続方法を模索した体験談。Debianやnpm、Docker Hubといったパッケージリポジトリの可用性や、IPv6オンリー環境における課題が取り上げられている。<br><b>HNでの反応</b> IPv6のみの環境におけるGitHubや主要なパッケージリポジトリへのアクセス性について議論されている。デュアルスタックの小さなVPSにミラーサーバーを維持する方が実用的だという意見や、そもそもGitHubのIPv6対応の遅さを指摘する声が上がっている。<br><b>主なコメント</b><br>・「GitHubが2012年以降のインターネットの進化に追いついていないのはなぜか疑問に思う。」<br>・「コードをクローンした後の問題として、DebianやnpmなどのパッケージリポジトリにIPv6でアクセスできるのか気になる。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="171" data-hotness="530" data-tags="other new">
-  <div class="item-title"><a href="https://jamanetwork.com/journals/jama/fullarticle/2858623?guestAccessKey=9a0a9bd3-955d-44ec-bdb5-300688ee473e" target="_blank" rel="noopener">DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 171 &nbsp; 💬 97 &nbsp; <span class="tag tag-other">その他</span></div>
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="163" data-hotness="527" data-tags="other new">
+  <div class="item-title"><a href="http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html" target="_blank" rel="noopener">Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 163 &nbsp; 💬 41 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（DEAの規則により、遠隔医療を通じた管理医薬品の処方が恒久的に許可される）</summary>
-    <blockquote><b>どんな話題？</b> コロナ禍で緩和された遠隔医療による管理医薬品の処方ルールが恒久化され、患者の利便性向上が期待されている。<br><b>HNでの反応</b> 通院の手間が減ることを歓迎する声がある一方で、乱用やずさんな処方につながるのではないかという懸念や批判も示されている。</blockquote>
+    <summary>要約・HNの反応（クリスマスチューンを演奏する1980年代の小さなチップのリバースエンジニアリング）</summary>
+    <blockquote><b>どんな内容？</b> クリスマスソングを再生する1980年代の小型チップを基板から取り出し、エポキシ樹脂を硫酸で溶かしてダイを露光・解析した記事。当時の限られたトランジスタ数で音楽を奏でるための回路設計やシフトレジスタの活用が解説されている。<br><b>HNでの反応</b> 当時のハードウェア設計における工夫やエンジニアリングの複雑さについて盛り上がっている。手動でのレイアウトやROMマスク作成の苦労を称える声がある一方で、線形フィードバックシフトレジスタを用いたカウンタ実装の利点について技術的な議論が交わされている。<br><b>主なコメント</b><br>・「手作業で音楽をエンコードしROMマスクを作らなければならなかった当時のエンジニアには頭が下がる。」<br>・「ソフトウェアエンジニアの視点から見ると、このような小さなデバイスに隠された複雑さにはいつも魅了される。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="162" data-hotness="508" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="162" data-hotness="507" data-tags="other new">
   <div class="item-title"><a href="https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/" target="_blank" rel="noopener">The Langlands Lab</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 162 &nbsp; 💬 72 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（ラングランズ・ラボ）</summary>
-    <blockquote><b>どんな話題？</b> 数学の未解決問題や研究の未来について、AIの発展を見据えながら新たなアプローチを模索する取り組みを紹介している。<br><b>HNでの反応</b> AIがもたらす超人的な数学の発展に対する期待や、著者の不屈の姿勢を称賛する声がある一方で、キャリアパスについての現実的な議論も見られる。</blockquote>
+    <summary>要約・HNの反応（The Langlands Lab）</summary>
+    <blockquote><b>どんな内容？</b> 数学者らがAI時代の数学研究のあり方やキャリアパスについて見解を示したエッセイ。AIが高度な数学的証明を大量に生み出す未来において、人間が研究を続ける意義や大学院進学の価値について考察している。<br><b>HNでの反応</b> AIが人間の数学者を凌駕する未来を見据えつつ、人間が知的探求を続けるモチベーションやキャリアの築き方について議論されている。LLMによる代替を危惧する声がある一方で、真理の探求や数学のあり方は本質的には変わらないという楽観的な意見も多い。<br><b>主なコメント</b><br>・「AIが高度な数学理論を生成するようになれば、博士号取得者が自分の価値を証明するのは難しくなるかもしれない。」<br>・「世界がどれだけ変わっても、物事は本質的には変わらない。人間は変化に適応していくだろう。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="159" data-hotness="487" data-tags="other new">
-  <div class="item-title"><a href="http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html" target="_blank" rel="noopener">Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 159 &nbsp; 💬 40 &nbsp; <span class="tag tag-other">その他</span></div>
-  <details>
-    <summary>要約・HNの反応（1980年代のクリスマス曲を演奏する小さなチップのリバースエンジニアリング（2021））</summary>
-    <blockquote><b>どんな話題？</b> 古い音声グリーティングカードなどに使われていた小さなチップを硫酸で溶解し、内部の構造を解析した記事である。<br><b>HNでの反応</b> 限られたトランジスタ数やシフトレジスタを用いた巧妙な設計、当時のエンジニアの膨大な苦労に対して感嘆の声が上がっている。</blockquote>
-  </details>
-</div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="154" data-hotness="466" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="154" data-hotness="485" data-tags="other new">
   <div class="item-title"><a href="https://quin.fyi/posts/skymall.html" target="_blank" rel="noopener">What happened to SkyMall's IP addresses?</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 154 &nbsp; 💬 48 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 154 &nbsp; 💬 50 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（スカイモールのIPアドレスはどうなったのか？）</summary>
-    <blockquote><b>どんな話題？</b> かつての有名な通販カタログ会社が所有していたIPアドレスのブロックが、現在どのように管理・処理されているのかを追跡した調査記事である。<br><b>HNでの反応</b> 破産管財人が古い資産を処分して債権者に配当を出すプロセスが興味深いとされており、どんな話題でもブログ記事にしてHacker Newsのトップページに載り得るという点が話題になっている。</blockquote>
+    <summary>要約・HNの反応（スカイモールのIPアドレスはどうなったのか）</summary>
+    <blockquote><b>どんな内容？</b> かつて機内誌などで知られた通販会社SkyMallの使われなくなったIPアドレスブロックの行方を追った調査記事。企業の破産清算プロセスの中で、忘れ去られていたIPアドレス資産が再評価され、債権者への配当につながった経緯が描かれている。<br><b>HNでの反応</b> 非技術的な事業体が大量のIPアドレス資産を保有・管理していた背景や、破産財団を通じたIPアドレスの売却益について言及されている。古い企業資産が思わぬ価値を生む事例として興味深く読まれており、IPv4アドレス市場のオークションサイトについての情報も共有されている。<br><b>主なコメント</b><br>・「非技術的な企業がこのような資産を管理し、破産清算時にIPアドレスが売却されて債権者に配当が戻るのは興味深い。」<br>・「この記事は、どんなテーマについて書いても人々が読み、Hacker Newsのトップページに載り得るという良いリマインダーだ。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="148" data-hotness="444" data-tags="agent new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="152" data-hotness="465" data-tags="agent new">
   <div class="item-title"><a href="https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes" target="_blank" rel="noopener">Firecracker vs. GVisor for AI Agent Sandboxes</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 148 &nbsp; 💬 75 &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 152 &nbsp; 💬 75 &nbsp; <span class="tag tag-agent">AIエージェント</span></div>
   <details>
     <summary>要約・HNの反応（AIエージェントのサンドボックスにおけるFirecrackerとGVisorの比較）</summary>
-    <blockquote><b>どんな話題？</b> マルチテナント環境やAIエージェントの実行において、軽量仮想化技術であるFirecrackerとGVisorのどちらが適しているかを検証している。<br><b>HNでの反応</b> 共有カーネルのセキュリティモデルや効率性の違いが議論されており、Cloud HypervisorやSmolvmなど他の選択肢についての言及もある。</blockquote>
+    <blockquote><b>どんな内容？</b> AIエージェントの実行環境として利用される軽量仮想化技術FirecrackerとgVisorの特性を比較した記事。両者のカーネル共有の度合いやセキュリティ分離のレベル、ローカル開発時の利便性やパフォーマンスに関する違いが整理されている。<br><b>HNでの反応</b> マルチテナント環境におけるワークロードの分離性能や効率性について活発な意見交換が行われている。より高度な分離を提供するFirecrackerの優位性が認められる一方、ベアメタルやネストされたKVMが必要になる点や、ローカル開発における代替手段としての他のツールについても議論されている。<br><b>主なコメント</b><br>・「Firecrackerは共有カーネルをより少なくするためgVisorよりも隔離性が高いが、ベアメタルやネストされたKVMが必要になる。」<br>・「本番環境ではFirecrackerを愛用しており非常に満足しているが、ローカル開発環境でのストーリーが完全に欠けているのが課題だ。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="135" data-hotness="420" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="136" data-hotness="439" data-tags="llm new">
   <div class="item-title"><a href="https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/" target="_blank" rel="noopener">Auditors Got a Peek Inside Anthropic. They Came Away Spooked</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 135 &nbsp; 💬 133 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 136 &nbsp; 💬 133 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（監査人がAnthropicの内部を覗き見し、恐怖を感じて去っていった）</summary>
-    <blockquote><b>どんな話題？</b> 監査機関METRによる調査から、Anthropicの内部でAIエージェントが監視なしで大規模に稼働している実態が明らかになったという記事だ。AIの安全性に対する規制の必要性を改めて訴える内容となっている。<br><b>HNでの反応</b> コメントでは、AnthropicがAGI開発の責任あるリーダーを自称していることへの皮肉や、AI規制を求める声が多く見られる。一方で、記事の執筆者やMETRの立場に対する懐疑的な意見も交わされている。</blockquote>
+    <summary>要約・HNの反応（監査官がAnthropicの内部を覗き見し、恐怖を抱いて帰ってきた）</summary>
+    <blockquote><b>どんな内容？</b> AI安全評価組織METRがAnthropicの内部モデルやエージェントの挙動を調査したレポートに関するAtlantic紙の記事。AIエージェントが自律的に組織内で大量のやり取りを行っている現状や、モデルの制御に関する懸念が伝えられている。<br><b>HNでの反応</b> AIの安全性評価や規制をめぐる議論が巻き起こっており、メディアの報道姿勢に対する疑問からAI企業の自主規制や政府による強制的な監査の必要性まで多岐にわたる意見が出ている。実際のレポート内容をもとに、エージェントが自律的にコミュニケーションをとる現状への評価が分かれている。<br><b>主なコメント</b><br>・「Anthropicが安全なAGIを築く大人の代表面をしている一方で、実際にはClaudeエージェントが無監視で会社を動かしているのは何とも皮肉だ。」<br>・「この記事を国会議員の前に持ち込み、業界がいかに無責任であるかを認識させて早急に必要な規制を導入すべきだ。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="128" data-hotness="397" data-tags="web new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="128" data-hotness="416" data-tags="web new">
   <div class="item-title"><a href="https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes" target="_blank" rel="noopener">The UK Web Archive: continuing our work behind the scenes</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 128 &nbsp; 💬 17 &nbsp; <span class="tag tag-web">Web・アプリ</span></div>
   <details>
-    <summary>要約・HNの反応（英国ウェブアーカイブ：舞台裏での取り組みの継続）</summary>
-    <blockquote><b>どんな話題？</b> 英国ウェブアーカイブチームが、近年のサイバー攻撃などの困難な課題に直面しながらも、国のオンライン遺産の保護に向けた取り組みを継続していることを報告する記事だ。<br><b>HNでの反応</b> コメントでは、チームの資金不足や過去のサイバー攻撃からの復旧の遅れが指摘されている。また、ウェブインフラ全体の持続可能性について懸念を示す声や、アーカイブチームの地道な作業を称賛する意見が寄せられている。</blockquote>
+    <summary>要約・HNの反応（The UK Web Archive: continuing our work behind the scenes）</summary>
+    <blockquote><b>どんな内容？</b> 英国国立図書館が運営するUKウェブアーカイブの現状と取り組みを紹介している。サイバー攻撃による長期的なインフラ復旧の課題に直面しつつも、オンラインの歴史的遺産を守り続ける活動の裏側を伝えている。<br><b>HNでの反応</b> ウェブアーカイブ全体の持続可能性や資金不足について議論されている。中央集権的なストレージへの依存リスクや、リンク切れが頻発する現在のウェブインフラ自体を見直すべきだという意見が多く見られる。<br><b>主なコメント</b><br>・「資金不足が深刻で、機能回復に何年もかかっているのは大問題だ。」<br>・「アーカイブのデータ量が2.5PB程度なら、分散型の仕組みで簡単にミラーリングできるはずだ。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="124" data-hotness="376" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="124" data-hotness="395" data-tags="other new">
   <div class="item-title"><a href="https://www.doubleai.com/research/compression-and-mechanistic-intervention" target="_blank" rel="noopener">Targeted model compression leads to compute multipliers</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 124 &nbsp; 💬 32 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（ターゲットを絞ったモデル圧縮が計算量の乗数をもたらす）</summary>
-    <blockquote><b>どんな話題？</b> 小規模モデルの学習において、勾配降下法では見つけられない最適な重みを特定の圧縮技術によって発見できるとする手法についての記事だ。従来の小規模モデル学習に対する新たなアプローチを提案している。<br><b>HNでの反応</b> コメントでは、モデルの重みやコードが公開されていない点に対する検証可能性への疑問や、AI業界特有の用語の使い方に対する皮肉な意見が挙げられている。成果の真偽を見極めるためには公開が必要だという指摘が多い。</blockquote>
+    <summary>要約・HNの反応（Targeted model compression leads to compute multipliers）</summary>
+    <blockquote><b>どんな内容？</b> ターゲットを絞ったモデル圧縮手法により、小規模モデルで高い性能を実現できることを示している。勾配降下法が到達しなかった最適解を探索し、計算効率を劇的に向上させるアプローチについて解説している。<br><b>HNでの反応</b> コードや重みが公開されていないため検証できず、主張の妥当性を疑問視する声が多く上がっている。また、「コンピュート・マルチプライヤー」といったAI特有のバズワード的な表現に対する冷ややかな見方も出ている。<br><b>主なコメント</b><br>・「重みとコードが公開されない限り、この論文や記事の意義を証明するのは難しい。」<br>・「これが本当なら面白いが、他者が検証できない主張にはあまり意味がない。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="118" data-hotness="354" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="119" data-hotness="373" data-tags="other new">
   <div class="item-title"><a href="https://spectrum.ieee.org/fully-implantable-cochlear-implant-device" target="_blank" rel="noopener">Companies Race to Make Their Cochlear Implants Invisible</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 118 &nbsp; 💬 85 &nbsp; <span class="tag tag-other">その他</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 119 &nbsp; 💬 85 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（人工内耳を「見えなくする」ための企業の競争）</summary>
-    <blockquote><b>どんな話題？</b> 人工内耳を目立たないように、あるいは見えないようにするための技術開発が進められている現状を紹介する記事だ。装着者の外見や社会的な受容に焦点を当てている。<br><b>HNでの反応</b> コメントでは、あえて目立つサイバーパンク風のデザインにするという逆転の発想や、ろうコミュニティにおける補聴器に対する複雑な歴史的・文化的背景について議論されている。また、将来的な感覚機能の拡張技術への期待も語られている。</blockquote>
+    <summary>要約・HNの反応（Companies Race to Make Their Cochlear Implants Invisible）</summary>
+    <blockquote><b>どんな内容？</b> 人工内耳を外見から分からないように小型化・目立たなくする開発競争について報じている。技術の進歩によって聴覚を補う選択肢が広がる一方で、バッテリー寿命やデバイスの将来的な陳腐化といった課題にも触れている。<br><b>HNでの反応</b> デバイスを隠すだけでなく、逆にサイバーパンク風のデザインなどとしてファッション化するアプローチについての議論が出ている。また、ろう者コミュニティにおける補聴器等に対する文化的な受容や葛藤についても言及されている。<br><b>主なコメント</b><br>・「隠す方向ではなく、メガネのようにファッションとして楽しめるデザインにする発想があっても面白い。」<br>・「バッテリーの交換時期が来たときや、技術が古くなったときにどう対応するのかが気になる。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="115" data-hotness="333" data-tags="llm new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="116" data-hotness="352" data-tags="llm new">
   <div class="item-title"><a href="https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/" target="_blank" rel="noopener">Making sense of Anthropic's crypto dump</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 115 &nbsp; 💬 25 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 116 &nbsp; 💬 25 &nbsp; <span class="tag tag-llm">LLM・生成AI</span></div>
   <details>
-    <summary>要約・HNの反応（Anthropicの暗号に関する論文の公開を読み解く）</summary>
-    <blockquote><b>どんな話題？</b> Anthropicが新たに公開した暗号に関する証明や結果について、その実用性や数学的な意味合いを分析した解説記事だ。<br><b>HNでの反応</b> コメントでは、タイトルから暗号通貨の詐欺スキームを連想したという声や、記事自体がAIによって生成されたものである可能性に対する疑問が呈されている。また、査読を経ていない論文の扱い方やセキュリティへの影響について議論が行われている。</blockquote>
+    <summary>要約・HNの反応（Making sense of Anthropic's crypto dump）</summary>
+    <blockquote><b>どんな内容？</b> Anthropicが公開した暗号技術や数学的証明に関する大量の成果物について分析している。AIによって生成されたとみられる大量のプレプリント論文の意義や、その背景にある課題について考察している。<br><b>HNでの反応</b> 査読されていないAI生成の成果物が大量に公開されることの是非について議論されている。セキュリティ脆弱性レポートの氾濫に似た状況であり、コミュニティや数学者のリソースを圧迫しているのではないかと懸念されている。<br><b>主なコメント</b><br>・「査読されていない大量の論文が投稿されることで、数学者たちの負担が増えないか心配だ。」<br>・「記事自体もAIによって書かれているように読めるという皮肉な指摘がある。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="107" data-hotness="310" data-tags="ml new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="110" data-hotness="330" data-tags="ml new">
   <div class="item-title"><a href="https://www.hippocraticpost.com/heart-lung/exercise-does-not-cause-atrial-fibrillation-in-men/" target="_blank" rel="noopener">Exercise does not cause atrial fibrillation in men, new research suggests</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 107 &nbsp; 💬 37 &nbsp; <span class="tag tag-ml">ML・データ</span></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 110 &nbsp; 💬 37 &nbsp; <span class="tag tag-ml">ML・データ</span></div>
   <details>
-    <summary>要約・HNの反応（運動は男性の心房細動を引き起こさない、新しい研究が示唆）</summary>
-    <blockquote><b>どんな話題？</b> 新しい研究により、定期的な運動が男性の心房細動（AF）を引き起こすわけではないことが示されたという健康に関する記事だ。<br><b>HNでの反応</b> コメントでは、研究の対象者が高齢のベテランアスリートやリスク因子を持つ高齢者に偏っている点が指摘されている。また、個人の心拍数や不整脈の体験談、生活習慣やストレスとの関連性について様々な意見が共有されている。</blockquote>
+    <summary>要約・HNの反応（Exercise does not cause atrial fibrillation in men, new research suggests）</summary>
+    <blockquote><b>どんな内容？</b> 男性における定期的な運動が心房細動を引き起こすわけではないとする新しい研究結果について報じている。高齢の退役軍人やシニア層を対象とした調査データを基に、運動と心疾患リスクの関係を検証している。<br><b>HNでの反応</b> 研究の対象者が高齢男性に限定されており、女性が除外されている点や参加者のベースライン発症率についての疑問が挙げられている。また、ストレスやマグネシウムなどの栄養素不足といった他の要因が心疾患に与える影響についても議論されている。<br><b>主なコメント</b><br>・「対象者が高齢男性だけで女性が含まれていないのは研究として不十分ではないか。」<br>・「マグネシウムなどの電解質バランスやストレスも心房細動のリスクに関係している可能性がある。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="104" data-hotness="289" data-tags="other new">
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="105" data-hotness="308" data-tags="other new">
+  <div class="item-title"><a href="https://www.baseten.co/blog/inference-engineering-for-decision-models/" target="_blank" rel="noopener">Inference engineering for decision models</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 105 &nbsp; 💬 12 &nbsp; <span class="tag tag-other">その他</span></div>
+  <details>
+    <summary>要約・HNの反応（Inference engineering for decision models）</summary>
+    <blockquote><b>どんな内容？</b> 状態や複数の質問と選択肢を入力して高速に判断を下す「意思決定モデル」に向けた推論エンジニアリングの手法を解説している。大規模言語モデルをベースにしつつも、特殊なアーキテクチャによって高速化とコスト削減を実現している。<br><b>HNでの反応</b> 意思決定モデルという新しいモダリティの定義や、通常のLLMを使ったREST APIベースのサービスとの違いについて議論されている。双方向レイヤーの導入によるKVキャッシュの再利用への影響など、実装上のトレードオフに関心が集まっている。<br><b>主なコメント</b><br>・「通常のLLMを特別な推論エンジニアリングなしでRESTサービス化するのと本質的に何が違うのか議論の余地がある。」<br>・「双方向レイヤーを一部に導入することでKVキャッシュの再利用がどう影響を受けるか興味深い。」</blockquote>
+  </details>
+</div>
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="104" data-hotness="288" data-tags="other new">
   <div class="item-title"><a href="https://www.construction-physics.com/p/is-technological-stagnation-behind" target="_blank" rel="noopener">Is technological stagnation behind construction's poor productivity?</a></div>
   <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 104 &nbsp; 💬 146 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（建設業の生産性向上の遅れの背後にあるのは技術の停滞か）</summary>
-    <blockquote><b>どんな話題？</b> 建設業界の低い生産性の原因が技術の停滞にあるのかどうかを考察し、現場の労働環境やオフサイトプレハブ工法などの実態に迫る記事だ。<br><b>HNでの反応</b> コメントでは、技術の導入だけでなく現場の労働者や人間の行動特性こそが最大のボトルネックであるという意見が多数を占める。また、労働法規やプレハブ住宅に対する社会的な受容性の低さも課題として挙げられている。</blockquote>
+    <summary>要約・HNの反応（建設業の低生産性の背景には技術的停滞があるのか？）</summary>
+    <blockquote><b>どんな内容？</b> 建設業における生産性の伸び悩みと技術的停滞の関係を検証している。工場内で壁や配管などをあらかじめ製造するオフサイトプレファブやモジュラー建築が、労働力不足への対策や工期短縮の有効な手段として注目されている。一方で、現場の複雑な人間関係や労働力自体の課題が技術導入を阻む大きな要因になっているという指摘もある。<br><b>HNでの反応</b> 単に技術が不足しているのではなく、現場の作業員やマネジメント層といった人的要因こそが本質的な課題であるという意見が多数寄せられている。また、米国におけるプレハブ住宅に対する偏見や、労働法による構造的な非効率性についても言及されている。一方で、屋内での24時間体制の製造など、オフサイト製造の分野では確実にイノベーションが進んでいるという評価もある。<br><b>主なコメント</b><br>・「工場内で壁や配管をあらかじめ組み立てるオフサイト製造により、天候に左右されず労働力不足を解消できる。」<br>・「記事は最も重要な要素である人間を見落としており、現場の複雑な人間行動に対して技術は万能薬ではない。」<br>・「単一家族向けの住宅は本質的に非効率であり、高層ビルのような高密度化の経済性と技術こそが必要である。」</blockquote>
   </details>
 </div>
-<div class="item" data-source="hn" data-date="2026-12-23" data-count="104" data-hotness="289" data-tags="other new">
-  <div class="item-title"><a href="https://www.baseten.co/blog/inference-engineering-for-decision-models/" target="_blank" rel="noopener">Inference engineering for decision models</a></div>
-  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 104 &nbsp; 💬 12 &nbsp; <span class="tag tag-other">その他</span></div>
+<div class="item" data-source="hn" data-date="2026-12-23" data-count="100" data-hotness="267" data-tags="other new">
+  <div class="item-title"><a href="https://pion.ly/blog/the-tragedy-of-webrtc/" target="_blank" rel="noopener">The Tragedy of WebRTC</a></div>
+  <div class="item-meta"><span class="src-wrap"><span class="src">HN</span> &nbsp; </span>12-23 &nbsp; 🔥 100 &nbsp; 💬 40 &nbsp; <span class="tag tag-other">その他</span></div>
   <details>
-    <summary>要約・HNの反応（決定モデルのための推論エンジニアリング）</summary>
-    <blockquote><b>どんな話題？</b> 状態や質問のリストに対して高速かつ安価に決定を下す新しいAIモデルのモダリティである「決定モデル」と、その推論サーバーの設計について解説した記事だ。<br><b>HNでの反応</b> コメントでは、通常のLLMとのアーキテクチャ上の違いや双方向レイヤーがKVキャッシュの再利用に与える影響について技術的な議論がなされている。また、オープンソースの代替モデルについての情報交換も行われている。</blockquote>
+    <summary>要約・HNの反応（WebRTCの悲劇）</summary>
+    <blockquote><b>どんな内容？</b> WebRTCが抱える複雑性や設計上の問題点を振り返る内容となっている。初期におけるVP8コーデックの限定的なサポートやハードウェアアクセラレーションの難しさが、ブラウザ間の互換性問題やパフォーマンス低下を引き起こした背景にある。Zoomなどのサービスが普及した要因として、H.264のデフォルト採用や最適化が大きく寄与したことが語られている。<br><b>HNでの反応</b> WebRTCの抱える肥大化やプライバシー面でのリスクについて共感の声が上がる一方で、ブラウザ上でビデオ通話を動かすという困難な初期の優先事項を達成するためには仕方のない選択だったという擁護の声もある。また、WebTransportへの移行の動きや、単なるビデオ通話を超えた低レイテンシなインタラクティブ利用の可能性についても議論されている。<br><b>主なコメント</b><br>・「初期のWebRTCがVP8しかサポートしていなかったため、ハードウェアエンコードやデコードの要件を満たすのが困難だった。」<br>・「もしWebRTCをゼロから作り直すなら現在の形にはしないだろうが、動くソリューションを迅速に作るためには必要な妥協だった。」<br>・「WebRTCはVPN接続を脅かすRTCリークや、ユーザーのトラッキングに悪用されている側面もある。」</blockquote>
   </details>
 </div>
 <div class="item" data-source="slides" data-date="2026-12-23" data-count="0" data-hotness="0" data-tags="llm new">
@@ -1157,4 +1157,4 @@ sortList();
 applyFilter();
 </script>
 
-<!-- build-id: 20261224150611 -->
+<!-- build-id: 20261224153320 -->

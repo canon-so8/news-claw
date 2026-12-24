@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[TEST] 2026-12-24 : トレンド論文"
-date: 2026-12-24 15:06:00 +0900
+date: 2026-12-24 15:33:00 +0900
 permalink: /preview/arxiv/
 ---
 
@@ -172,6 +172,15 @@ details blockquote { font-size: 0.85rem; line-height: 1.7; margin: 8px 0 0 0; pa
 </details>
 </div>
 
+<div class="paper" data-tags="vision new" data-upvotes="61" data-stars="26" data-date="2026-12-22" data-github="1">
+<p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener">Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges</a></strong></p>
+<p><span class="tag tag-vision">Vision・3D</span> <span class="tag tag-hf">▲ 61 upvotes</span> <span class="tag tag-hf">★ 26 stars</span> · 12-22 · Shengqiong Wu · <a href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener">GitHub</a></p>
+<details>
+<summary>要約を読む</summary>
+<blockquote><b>どんな問題？</b> AIが複雑な環境を見て、考えて、実際に行動する「空間知能」は、人間のような汎用人工知能（AGI）を目指す上で重要だが、研究分野が多岐にわたり全体像を把握するのが難しかった。<br><b>どうやった？</b> コンピュータビジョン、自然言語処理、3Dモデリング、ロボット工学など、さまざまな分野にまたがる空間知能の仕組みや応用例を体系的に整理し、基礎から実践までの一連の流れをまとめた。<br><b>何がうれしい？</b> 研究者や開発者が空間知能の全体像をスムーズに理解できるようになり、現実世界で正しく認識して行動できるロボットやAIシステムの開発を加速させるための確かな道しるべとなる。</blockquote>
+</details>
+</div>
+
 <div class="paper" data-tags="vision" data-upvotes="61" data-stars="20" data-date="2026-12-21" data-github="1">
 <p><strong><a href="https://arxiv.org/abs/2612.19990" target="_blank" rel="noopener">Can Video Generation Models Really Learn to Reason?</a></strong></p>
 <p><span class="tag tag-vision">Vision・3D</span> <span class="tag tag-hf">▲ 61 upvotes</span> <span class="tag tag-hf">★ 20 stars</span> · 12-21 · Hongji Chen · <a href="https://github.com/VideoGym/VideoGym" target="_blank" rel="noopener">GitHub</a></p>
@@ -190,30 +199,21 @@ details blockquote { font-size: 0.85rem; line-height: 1.7; margin: 8px 0 0 0; pa
 </details>
 </div>
 
+<div class="paper" data-tags="agent new" data-upvotes="58" data-stars="0" data-date="2026-12-24" data-github="0">
+<p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.37536" target="_blank" rel="noopener">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</a></strong></p>
+<p><span class="tag tag-agent">Agent</span> <span class="tag tag-hf">▲ 58 upvotes</span> · 12-24 · Heng You</p>
+<details>
+<summary>要約を読む</summary>
+<blockquote><b>どんな問題？</b> AI（人工知能）が過去の会話を記憶して長期間のやり取りをするとき、普通のAIだけでは情報の整理やコストの調整が難しくうまく記憶を残せないという問題がある。そのため、重要な情報を上手に抜き出して整理する仕組みが必要とされていた。<br><b>どうやった？</b> Qwen3.5-9BというベースのAIを元にして、記憶の書き込み専用のモデルを作った。まずはしっかり記憶を作る学習を行い、次に答えの質を高める段階と、文字数を減らして効率を良くする段階の2つの強化学習を順番に行うことで、賢さと効率を両立させた。<br><b>何がうれしい？</b> 結果として、効率化モデルは従来のものと比べて記憶の文字数を52.1%減らしつつ、性能の低下をわずか3.13ポイントに抑えることに成功した。これにより、AIがより少ないコストで長期間の記憶を上手に管理できるようになる。</blockquote>
+</details>
+</div>
+
 <div class="paper" data-tags="agent new" data-upvotes="56" data-stars="0" data-date="2026-12-23" data-github="0">
 <p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.30173" target="_blank" rel="noopener">AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles</a></strong></p>
 <p><span class="tag tag-agent">Agent</span> <span class="tag tag-hf">▲ 56 upvotes</span> · 12-23 · Wei Wang</p>
 <details>
 <summary>要約を読む</summary>
 <blockquote><b>どんな問題？</b> 案内や接客を行うロボットは、人が出入りするような開かれた空間で長時間動き続ける必要がある。しかし、周囲の環境が刻々と変わり、人間から突然話しかけられたり要求を変えられたりすると、従来のAIは処理が追いつかなくなっていた。<br><b>どうやった？</b> 人間の言葉の聞き取りや安全停止を担当する速い仕組み（System 1）と、複雑な役割や判断を担当する非同期の仕組み（System 2）を組み合わせたAstraBrain-Agentを開発した。これにより、周りが変化しても立ち止まらずに行動を続けられる。<br><b>何がうれしい？</b> ロボットが長時間にわたって安定して動作し、人間と会話しながらでも反応速度が遅くなることはなかった。これにより、混雑した場所でも途切れることなく、自然で確実な案内のやり取りができるようになる。</blockquote>
-</details>
-</div>
-
-<div class="paper" data-tags="vision new" data-upvotes="56" data-stars="26" data-date="2026-12-22" data-github="1">
-<p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener">Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges</a></strong></p>
-<p><span class="tag tag-vision">Vision・3D</span> <span class="tag tag-hf">▲ 56 upvotes</span> <span class="tag tag-hf">★ 26 stars</span> · 12-22 · Shengqiong Wu · <a href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener">GitHub</a></p>
-<details>
-<summary>要約を読む</summary>
-<blockquote><b>どんな問題？</b> AIが複雑な環境を見て、考えて、実際に行動する「空間知能」は、人間のような汎用人工知能（AGI）を目指す上で重要だが、研究分野が多岐にわたり全体像を把握するのが難しかった。<br><b>どうやった？</b> コンピュータビジョン、自然言語処理、3Dモデリング、ロボット工学など、さまざまな分野にまたがる空間知能の仕組みや応用例を体系的に整理し、基礎から実践までの一連の流れをまとめた。<br><b>何がうれしい？</b> 研究者や開発者が空間知能の全体像をスムーズに理解できるようになり、現実世界で正しく認識して行動できるロボットやAIシステムの開発を加速させるための確かな道しるべとなる。</blockquote>
-</details>
-</div>
-
-<div class="paper" data-tags="agent new" data-upvotes="55" data-stars="0" data-date="2026-12-24" data-github="0">
-<p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.37536" target="_blank" rel="noopener">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</a></strong></p>
-<p><span class="tag tag-agent">Agent</span> <span class="tag tag-hf">▲ 55 upvotes</span> · 12-24 · Heng You</p>
-<details>
-<summary>要約を読む</summary>
-<blockquote><b>どんな問題？</b> AI（人工知能）が過去の会話を記憶して長期間のやり取りをするとき、普通のAIだけでは情報の整理やコストの調整が難しくうまく記憶を残せないという問題がある。そのため、重要な情報を上手に抜き出して整理する仕組みが必要とされていた。<br><b>どうやった？</b> Qwen3.5-9BというベースのAIを元にして、記憶の書き込み専用のモデルを作った。まずはしっかり記憶を作る学習を行い、次に答えの質を高める段階と、文字数を減らして効率を良くする段階の2つの強化学習を順番に行うことで、賢さと効率を両立させた。<br><b>何がうれしい？</b> 結果として、効率化モデルは従来のものと比べて記憶の文字数を52.1%減らしつつ、性能の低下をわずか3.13ポイントに抑えることに成功した。これにより、AIがより少ないコストで長期間の記憶を上手に管理できるようになる。</blockquote>
 </details>
 </div>
 
@@ -448,4 +448,4 @@ sortPapers();
 applyFilter();
 </script>
 
-<!-- build-id: 20261224150610 -->
+<!-- build-id: 20261224153320 -->
