@@ -139,6 +139,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OUTPUT_MODE: ${{ (inputs.slack_target || 'test') == 'test' && 'preview' || 'post' }}
           REPO_URL: https://github.com/${{ github.repository }}
           SITE_URL: ${{ steps.site.outputs.site_url }}
         run: python scripts/collect_hf_papers.py
@@ -150,21 +151,35 @@ jobs:
         env:
           DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
           DEEPL_ENABLED: ${{ vars.DEEPL_ENABLED }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OUTPUT_MODE: ${{ (inputs.slack_target || 'test') == 'test' && 'preview' || 'post' }}
           QIITA_TOKEN: ${{ secrets.QIITA_TOKEN }}
           REPO_URL: https://github.com/${{ github.repository }}
           SITE_URL: ${{ steps.site.outputs.site_url }}
         run: python scripts/collect_daily_news.py
 
+      - name: Archive old posts
+        if: steps.holiday.outputs.skip != 'true' && (inputs.slack_target || 'test') != 'test' && (steps.collect_hf.outcome == 'success' || steps.collect_daily.outcome == 'success')
+        run: python scripts/archive_old_posts.py
+
       - name: Commit and push
         if: steps.holiday.outputs.skip != 'true' && (steps.collect_hf.outcome == 'success' || steps.collect_daily.outcome == 'success')
+        env:
+          SLACK_TARGET: ${{ inputs.slack_target || 'test' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _posts/ cache/
+          if [ "$SLACK_TARGET" = "test" ]; then
+            git add preview/ cache/
+            MSG_PREFIX="preview"
+          else
+            git add _posts/ archive/ cache/
+            MSG_PREFIX="trend"
+          fi
           if git diff --cached --quiet; then
             echo "変更なし"
           else
-            git commit -m "trend: $(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M')"
+            git commit -m "${MSG_PREFIX}: $(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M')"
             git pull --rebase origin main
             git push
           fi
@@ -297,7 +312,8 @@ jobs:
           if slack_target == "prod":
               wait_until_notify_time()
           for label, meta in targets:
-              post(f"<{meta['url']}|{date_str} : {label}>")
+              prefix = "[TEST] " if slack_target == "test" else ""
+              post(f"<{meta['url']}|{prefix}{date_str} : {label}>")
           print(f"送信完了 {datetime.now(JST):%H:%M:%S}")
           EOF
 

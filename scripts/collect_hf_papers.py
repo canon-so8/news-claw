@@ -19,16 +19,16 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from gemini_client import GeminiBatchClient, discover_models
+
 JST = timezone(timedelta(hours=9))
 REPO_ROOT = Path(__file__).parent.parent
 OUTPUT_DIR = REPO_ROOT / "_posts" / "arxiv"
+PREVIEW_DIR = REPO_ROOT / "preview"
 CACHE_PATH = REPO_ROOT / "cache" / "eli5_cache.json"
 CACHE_RETENTION_DAYS = 60
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-# 普段は flash-lite、混雑時の予備は flash（いずれもモデル一覧APIから最新の安定版を選ぶ）
-GEMINI_BACKUP_MODEL = "gemini-3.8-flash"
-GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 # --- ジャンル判定（1論文1主分野 MECE。title → ai_keywords → summary の順で判定）---
 def _load_genre_config() -> tuple[list[tuple[str, str, list[str]]], set[str]]:
@@ -381,110 +381,6 @@ def save_eli5_cache(papers: list[dict], raw_items: dict[str, dict], today: str) 
     )
 
 
-# thinkingLevel に対応していなかったモデル
-_no_thinking_models: set[str] = set()
-# 1日の無料枠を使い切ったモデル（枠はモデルごとに別）
-_exhausted_models: set[str] = set()
-
-
-def _model_version_key(name: str) -> list[int]:
-    return [int(x) for x in re.findall(r"\d+", name)] or [0]
-
-
-def gemini_models() -> list[str]:
-    """flash-lite の最新安定版を先頭に、混雑・枠切れ時の予備として flash の最新安定版を後ろに並べる"""
-    primary = os.environ.get("GEMINI_MODEL", "")
-    backup = GEMINI_BACKUP_MODEL
-    if GEMINI_API_KEY:
-        try:
-            resp = _get_session().get(f"{GEMINI_API_BASE}/models", params={"pageSize": 1000},
-                                      headers={"x-goog-api-key": GEMINI_API_KEY}, timeout=30)
-            resp.raise_for_status()
-            names = [m["name"].removeprefix("models/") for m in resp.json().get("models", [])
-                     if "generateContent" in m.get("supportedGenerationMethods", [])]
-            if not primary:
-                lites = [n for n in names if "flash-lite" in n and not re.search(r"preview|exp|tts|image|live", n)]
-                if lites:
-                    primary = max(lites, key=_model_version_key)
-            flashes = [
-                n for n in names
-                if "flash" in n and "flash-lite" not in n
-                and not re.search(r"preview|exp|tts|image|live|thinking|audio|vision|8b", n)
-            ]
-            if flashes:
-                backup = max(flashes, key=_model_version_key)
-        except Exception as e:
-            print(f"  [WARN] Gemini モデル一覧の取得に失敗: {e}", file=sys.stderr)
-    models = ([primary] if primary and primary != backup else []) + [backup]
-    print(f"Gemini モデル: {models}")
-    return models
-
-
-def _request_gemini(model: str, items: list[dict], n: int) -> list[dict[str, str]] | None:
-    """1モデルに1回だけ送る。失敗理由はログに出して None"""
-    config = {
-        "temperature": 0.3,
-        "responseMimeType": "application/json",
-        "responseSchema": ELI5_SCHEMA,
-    }
-    if model not in _no_thinking_models:
-        config["thinkingConfig"] = {"thinkingLevel": "low"}
-    payload = {
-        "contents": [{"parts": [{"text": ELI5_PROMPT + json.dumps(items, ensure_ascii=False)}]}],
-        "generationConfig": config,
-    }
-    url = f"{GEMINI_API_BASE}/models/{model}:generateContent"
-    try:
-        resp = requests.post(url, json=payload, headers={"x-goog-api-key": GEMINI_API_KEY}, timeout=90)
-        if resp.status_code == 400 and "thinkingConfig" in config and "thinking" in resp.text.lower():
-            print(f"  [WARN] {model}: thinkingConfig 非対応のため外して再試行", file=sys.stderr)
-            _no_thinking_models.add(model)
-            return _request_gemini(model, items, n)
-        if resp.status_code == 200:
-            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            result = json.loads(text)
-            if (isinstance(result, list) and len(result) == n
-                    and all(all(str(r.get(k, "")).strip() for k, _ in ELI5_KEYS) for r in result)):
-                return [{k: " ".join(str(r[k]).split()) for k, _ in ELI5_KEYS} for r in result]
-            print(f"  [WARN] {model}: 応答の形式不一致: {text[:200]}", file=sys.stderr)
-        elif resp.status_code == 429 and "PerDay" in resp.text:
-            quota_ids = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', resp.text)))
-            print(f"  [WARN] {model}: 1日の無料枠を使い切ったので今回は使わない {quota_ids}", file=sys.stderr)
-            _exhausted_models.add(model)
-        else:
-            quota_ids = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', resp.text)))
-            print(f"  [WARN] {model}: HTTP {resp.status_code} {quota_ids or resp.text[:150]}", file=sys.stderr)
-    except Exception as e:
-        print(f"  [WARN] {model}: {e}", file=sys.stderr)
-    return None
-
-
-def summarize_gemini(papers: list[dict], models: list[str], deadline: float) -> list[dict[str, str]] | None:
-    """論文リストをELI5要約。混雑・タイムアウト時は待たずに次のモデルへ切り替え、全滅なら少し待ってもう1巡。
-    失敗したモデルは models の末尾に回すので、次の呼び出しは直前に成功したモデルから試す"""
-    if not GEMINI_API_KEY or not papers:
-        return None
-    items = [{"title": p["title"], "abstract": p["summary"]} for p in papers]
-    for round_ in range(2):
-        if round_:
-            if time.monotonic() + 15 > deadline:
-                print("  [WARN] Gemini の時間上限に達したため中断", file=sys.stderr)
-                return None
-            time.sleep(15)
-        for model in list(models):
-            if model in _exhausted_models:
-                continue
-            if time.monotonic() > deadline:
-                print("  [WARN] Gemini の時間上限に達したため中断", file=sys.stderr)
-                return None
-            result = _request_gemini(model, items, len(papers))
-            if result:
-                return result
-            models.remove(model)
-            models.append(model)
-    return None
-
-
 def summarize_papers(papers: list[dict], cache: dict[str, dict[str, str]]) -> None:
     """キャッシュにない論文だけ Gemini でELI5要約。失敗した論文は英語abstractのまま"""
     targets = []
@@ -494,17 +390,19 @@ def summarize_papers(papers: list[dict], cache: dict[str, dict[str, str]]) -> No
             targets.append(p)
     done = 0
     if targets and GEMINI_API_KEY:
-        models = gemini_models()
-        deadline = time.monotonic() + GEMINI_BUDGET_SEC
+        models = discover_models(GEMINI_API_KEY, os.environ.get("GEMINI_MODEL", ""))
+        client = GeminiBatchClient(GEMINI_API_KEY, models, budget_sec=GEMINI_BUDGET_SEC)
+        required_keys = [k for k, _ in ELI5_KEYS]
         for i in range(0, len(targets), ELI5_CHUNK):
-            if time.monotonic() > deadline or all(m in _exhausted_models for m in models):
+            if not client.is_available():
                 break
-            if i:
-                if time.monotonic() + 5 > deadline:
-                    break
-                time.sleep(5)  # 無料枠の1分あたり上限対策
+            if i and not client.sleep_within_budget(5):  # 無料枠の1分あたり上限対策
+                break
             part = targets[i:i + ELI5_CHUNK]
-            for p, r in zip(part, summarize_gemini(part, models, deadline) or []):
+            items = [{"title": p["title"], "abstract": p["summary"]} for p in part]
+            prompt_text = ELI5_PROMPT + json.dumps(items, ensure_ascii=False)
+            result = client.request_batch(prompt_text, ELI5_SCHEMA, required_keys, len(part))
+            for p, r in zip(part, result or []):
                 p["eli5"] = r
                 done += 1
     print(f"ELI5要約: {done}/{len(targets)} 件（キャッシュ {len(papers) - len(targets)} 件）")
@@ -573,14 +471,30 @@ def main():
     summarize_papers(filtered, summary_cache)
     save_eli5_cache(filtered, raw_cache_items, date_label)
 
+    preview_mode = os.environ.get("OUTPUT_MODE", "post").strip().lower() == "preview"
+
     # Markdown生成
+    if preview_mode:
+        front_matter = [
+            "---",
+            "layout: post",
+            f'title: "[TEST] {date_label} : トレンド論文"',
+            f"date: {date_label} {time_label}:00 +0900",
+            "permalink: /preview/arxiv/",
+            "---",
+        ]
+    else:
+        front_matter = [
+            "---",
+            "layout: post",
+            f'title: "{date_label} : トレンド論文"',
+            f"date: {date_label} {time_label}:00 +0900",
+            "categories: [arxiv]",
+            "---",
+        ]
+
     lines: list[str] = [
-        "---",
-        "layout: post",
-        f'title: "{date_label} : トレンド論文"',
-        f"date: {date_label} {time_label}:00 +0900",
-        "categories: [arxiv]",
-        "---",
+        *front_matter,
         "",
         CSS,
         "",
@@ -646,16 +560,20 @@ def main():
         "",
     ]
 
-    # ファイル保存（同日再実行は上書き）
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUTPUT_DIR / f"{date_label}-neta-trend-hf.md"
+    # ファイル保存（本番は同日上書き、テストはプレビュー固定パス）
+    if preview_mode:
+        PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = PREVIEW_DIR / "arxiv.md"
+    else:
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = OUTPUT_DIR / f"{date_label}-neta-trend-hf.md"
     out_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"保存: {out_path}")
 
     # Slack通知用メタ情報をファイルに書き出す
     date_path = now.strftime("%Y/%m/%d")
     site_url = os.environ.get("SITE_URL", "https://canon-so8.github.io/news-claw")
-    page_url = f"{site_url}/arxiv/{date_path}/neta-trend-hf/"
+    page_url = f"{site_url}/preview/arxiv/" if preview_mode else f"{site_url}/arxiv/{date_path}/neta-trend-hf/"
     try:
         Path("/tmp/hf_meta.json").write_text(
             json.dumps({"url": page_url, "build_id": build_id}),

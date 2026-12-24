@@ -5,8 +5,7 @@ baseurl: "/news-claw"
 
 theme: minima
 
-plugins:
-  - jekyll-feed
+header_pages: []
 
 permalink: /:categories/:year/:month/:day/:title/
 
@@ -18,6 +17,7 @@ exclude:
   - cache/
   - config/
   - tests/
+  - archive/
 
 minima:
   skin: dark

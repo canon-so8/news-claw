@@ -10,6 +10,9 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import collect_daily_news as dn  # noqa: E402
 import collect_hf_papers as hf  # noqa: E402
+import archive_old_posts as arch  # noqa: E402
+import gemini_client as gc  # noqa: E402
+from datetime import date
 
 
 @pytest.mark.parametrize("filename", ["daily_genres.json", "paper_genres.json"])
@@ -101,3 +104,169 @@ def test_paper_classify_regressions_and_fallback():
     # title 無一致 → ai_keywords → summary の順にフォールバック
     assert hf.classify_paper({"title": "Project Atlas", "ai_keywords": ["humanoid robotics"], "summary": "speech"}) == "robotics"
     assert hf.classify_paper({"title": "Project Atlas", "ai_keywords": [], "summary": "novel speech vocoder"}) == "audio"
+
+
+def test_archive_old_posts(tmp_path):
+    daily_dir = tmp_path / "_posts" / "daily_news"
+    arxiv_dir = tmp_path / "_posts" / "arxiv"
+    daily_dir.mkdir(parents=True)
+    arxiv_dir.mkdir(parents=True)
+
+    # daily: 2 old + 1 recent -> moves 2 old, keeps 1 recent
+    (daily_dir / "2026-09-01-neta-trend.md").write_text("old1", encoding="utf-8")
+    (daily_dir / "2026-10-24-neta-trend.md").write_text("old2", encoding="utf-8")
+    (daily_dir / "2026-10-25-neta-trend.md").write_text("keep", encoding="utf-8")
+
+    # arxiv: all old -> safety guard keeps latest 1 file in _posts
+    (arxiv_dir / "2026-08-01-neta-trend-hf.md").write_text("old1", encoding="utf-8")
+    (arxiv_dir / "2026-09-01-neta-trend-hf.md").write_text("keep-latest", encoding="utf-8")
+
+    moved = arch.archive_old_posts(repo_root=tmp_path, keep_days=60, today=date(2026, 12, 24))
+    assert len(moved) == 3
+    assert sorted(p.name for p in daily_dir.glob("*.md")) == ["2026-10-25-neta-trend.md"]
+    assert sorted(p.name for p in (tmp_path / "archive" / "daily_news").glob("*.md")) == [
+        "2026-09-01-neta-trend.md",
+        "2026-10-24-neta-trend.md",
+    ]
+    assert sorted(p.name for p in arxiv_dir.glob("*.md")) == ["2026-09-01-neta-trend-hf.md"]
+    assert sorted(p.name for p in (tmp_path / "archive" / "arxiv").glob("*.md")) == [
+        "2026-08-01-neta-trend-hf.md",
+    ]
+
+
+def test_extract_hn_comments():
+    item = {
+        "children": [
+            {"text": "short", "children": []},
+            {"text": "[deleted]", "children": []},
+            {"text": "<p>First substantial comment discussing performance &amp; safety tradeoffs in production systems.</p>", "children": []},
+            {"text": "<p>Replied comment that generated active discussion across many HN readers and engineers.</p>", "children": [{"id": 1}, {"id": 2}]},
+            {"text": "Medium length note here.", "children": []},
+            {"text": "<p>" + "x" * 500 + "</p>", "children": []},
+        ]
+    }
+    comments = dn.extract_hn_comments(item, max_comments=3, max_chars=120)
+    assert len(comments) == 3
+    # Comment with 2 replies is prioritized first
+    assert comments[0].startswith("Replied comment")
+    assert "&amp;" not in comments[1] and "&" in comments[1]
+    assert len(comments[2]) == 120 and comments[2].endswith("…")
+
+
+def test_gemini_discover_models():
+    class FakeResp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {
+                "models": [
+                    {"name": "models/gemini-2.5-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-4.0-flash-lite-preview", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-3.5-flash", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-3.8-flash", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-3.8-flash-tts", "supportedGenerationMethods": ["generateContent"]},
+                ]
+            }
+
+    class FakeSess:
+        def get(self, *a, **kw):
+            return FakeResp()
+
+    with patch.object(gc, "_get_session", return_value=FakeSess()):
+        assert gc.discover_models("dummy-key") == ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+        assert gc.discover_models("dummy-key", override_model="custom-model") == ["custom-model", "gemini-3.8-flash"]
+
+
+def test_daily_preview_mode_and_hn_cache(tmp_path, monkeypatch):
+    posts_dir = tmp_path / "_posts" / "daily_news"
+    preview_dir = tmp_path / "preview"
+    cache_path = tmp_path / "cache" / "hn_cache.json"
+    meta_file = tmp_path / "daily_meta.json"
+    monkeypatch.setattr(dn, "OUTPUT_DIR", posts_dir)
+    monkeypatch.setattr(dn, "PREVIEW_DIR", preview_dir)
+    monkeypatch.setattr(dn, "HN_CACHE_PATH", cache_path)
+    monkeypatch.setattr(dn, "GEMINI_API_KEY", "dummy-key")
+    monkeypatch.setenv("OUTPUT_MODE", "preview")
+
+    hn_article = {
+        "title": "Show HN: Fast Local DB",
+        "url": "https://example.com/fast-db",
+        "date": "2026-12-24",
+        "desc": "",
+        "tags": ["web"],
+        "meta": {"object_id": "12345", "points": 200, "comments": 40, "hn_url": "https://news.ycombinator.com/item?id=12345", "title_ja": "", "hn_summary": None},
+    }
+    fake_summary = [{"title_ja": "高速ローカルDB", "topic": "新しい軽量DBの公開だ。", "discussion": "設計を評価する声が多い。"}]
+    orig_path = dn.Path
+
+    with (
+        patch.object(dn, "collect_zenn", return_value=[]),
+        patch.object(dn, "collect_qiita", return_value=[]),
+        patch.object(dn, "collect_hatena", return_value=[]),
+        patch.object(dn, "collect_hatena_blog", return_value=[]),
+        patch.object(dn, "collect_hn", return_value=[hn_article]),
+        patch.object(dn, "collect_slides", return_value=[]),
+        patch.object(dn, "fetch_hn_comments", return_value=["Great project!"]),
+        patch.object(dn, "discover_models", return_value=["gemini-3.5-flash-lite"]),
+        patch.object(dn.GeminiBatchClient, "request_batch", return_value=fake_summary),
+        patch.object(dn, "Path", side_effect=lambda p: meta_file if p == "/tmp/daily_meta.json" else orig_path(p)),
+    ):
+        out_path = Path(dn.main())
+
+    assert out_path == preview_dir / "daily.md"
+    assert not posts_dir.exists()
+    content = out_path.read_text(encoding="utf-8")
+    assert "permalink: /preview/daily/" in content
+    assert "categories:" not in content
+    assert "<!-- build-id: " in content
+    assert "要約・HNの反応（高速ローカルDB）" in content
+    assert "<b>どんな話題？</b> 新しい軽量DBの公開だ。<br><b>HNでの反応</b> 設計を評価する声が多い。" in content
+    assert json.loads(meta_file.read_text(encoding="utf-8"))["url"].endswith("/preview/daily/")
+
+    # Cache saved and reused; old entry pruned
+    cdata = json.loads(cache_path.read_text(encoding="utf-8"))
+    assert cdata["version"] == dn.HN_SUMMARY_VERSION
+    assert "12345" in cdata["items"]
+    dn.save_hn_cache([], {"old": {"summary": fake_summary[0], "updated_at": "2026-01-01"}, "new": {"summary": fake_summary[0], "updated_at": "2026-12-20"}}, "2026-12-24")
+    reloaded, _ = dn.load_hn_cache()
+    assert "old" not in reloaded and "new" in reloaded
+
+
+def test_hf_preview_mode(tmp_path, monkeypatch):
+    posts_dir = tmp_path / "_posts" / "arxiv"
+    preview_dir = tmp_path / "preview"
+    cache_path = tmp_path / "cache" / "eli5_cache.json"
+    meta_file = tmp_path / "hf_meta.json"
+    monkeypatch.setattr(hf, "OUTPUT_DIR", posts_dir)
+    monkeypatch.setattr(hf, "PREVIEW_DIR", preview_dir)
+    monkeypatch.setattr(hf, "CACHE_PATH", cache_path)
+    monkeypatch.setattr(hf, "GEMINI_API_KEY", "")
+    monkeypatch.setenv("OUTPUT_MODE", "preview")
+
+    paper = {
+        "id": "2612.00001",
+        "title": "Sample Agent Paper",
+        "summary": "Abstract text.",
+        "upvotes": 50,
+        "githubStars": 10,
+        "githubRepo": None,
+        "authors": [{"name": "Alice"}],
+        "ai_keywords": [],
+    }
+    orig_path = hf.Path
+
+    with (
+        patch.object(hf, "fetch_papers", return_value=[{"paper": paper}]),
+        patch.object(hf, "Path", side_effect=lambda p: meta_file if p == "/tmp/hf_meta.json" else orig_path(p)),
+    ):
+        out_path = Path(hf.main())
+
+    assert out_path == preview_dir / "arxiv.md"
+    assert not posts_dir.exists()
+    content = out_path.read_text(encoding="utf-8")
+    assert "permalink: /preview/arxiv/" in content
+    assert "categories:" not in content
+    assert "<!-- build-id: " in content
+    assert json.loads(meta_file.read_text(encoding="utf-8"))["url"].endswith("/preview/arxiv/")

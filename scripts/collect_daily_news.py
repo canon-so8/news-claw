@@ -31,9 +31,41 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from gemini_client import GeminiBatchClient, discover_models
+
 JST = timezone(timedelta(hours=9))
 REPO_ROOT = Path(__file__).parent.parent
 OUTPUT_DIR = REPO_ROOT / "_posts" / "daily_news"
+PREVIEW_DIR = REPO_ROOT / "preview"
+HN_CACHE_PATH = REPO_ROOT / "cache" / "hn_cache.json"
+HN_CACHE_RETENTION_DAYS = 30
+HN_SUMMARY_VERSION = 1
+HN_SUMMARY_CHUNK = 8
+HN_GEMINI_BUDGET_SEC = 180
+HN_SUMMARY_KEYS = ["title_ja", "topic", "discussion"]
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+
+HN_SUMMARY_PROMPT = """あなたは海外の技術ニュースコミュニティ Hacker News（HN）の話題を、日本のエンジニア向けに簡潔に紹介する解説者です。
+下のJSON配列の各要素（title, url_host, comments）について、次の3項目を日本語で書いてください。
+
+- title_ja: 英語タイトルの自然な日本語訳（固有名詞・技術用語は英語のまま可）
+- topic: どんな話題か。タイトルとコメントから読み取れる概要を1〜2文、80〜120字。「〜する」「〜だ」の常体で書く
+- discussion: HNでの反応。トップコメントの主な評価・論点・賛否・補足を2文前後、100〜140字。「〜する」「〜だ」の常体で書く。コメントが空または乏しい場合は「コメントが少なく、議論はこれから。」のように事実のみ書く
+
+ルール:
+- タイトルと提供されたコメントに書かれていないことは推測で書かない
+- 入力と同じ順番・同じ件数で返すこと
+
+"""
+
+HN_SUMMARY_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {k: {"type": "STRING"} for k in HN_SUMMARY_KEYS},
+        "required": list(HN_SUMMARY_KEYS),
+    },
+}
 
 KINDLE_DAILY_URL = (
     "https://www.amazon.co.jp/kindle-dbs/browse/"
@@ -496,7 +528,8 @@ def collect_hn() -> list[dict]:
         story_url = h.get("url", "")
         if not title or not story_url:
             continue
-        hn_url = f"https://news.ycombinator.com/item?id={h.get('objectID', '')}"
+        hn_id = str(h.get("objectID", ""))
+        hn_url = f"https://news.ycombinator.com/item?id={hn_id}"
         articles.append({
             "title": title,
             "url": story_url,
@@ -504,10 +537,12 @@ def collect_hn() -> list[dict]:
             "desc": "",
             "tags": classify_tags(title),
             "meta": {
+                "object_id": hn_id,
                 "points": h.get("points", 0),
                 "comments": h.get("num_comments", 0),
                 "hn_url": hn_url,
                 "title_ja": "",
+                "hn_summary": None,
             },
         })
 
@@ -856,8 +891,142 @@ def standard_item(a: dict, count_icon: str, count_key: str, source_id: str, sour
     ]
 
 
+def _strip_html(raw: str) -> str:
+    text = re.sub(r"</?p[^>]*>|<br\s*/?>", " ", raw or "", flags=re.I)
+    text = re.sub(r"<[^>]+>", "", text)
+    return " ".join(html.unescape(text).split())
+
+
+def extract_hn_comments(item_json: dict, max_comments: int = 5, max_chars: int = 380) -> list[str]:
+    """Algolia HN item JSON から実質的なトップレベルコメントを抽出する"""
+    children = item_json.get("children") or []
+    substantial: list[tuple[int, int, str]] = []
+    short_fallback: list[tuple[int, str]] = []
+    for idx, c in enumerate(children):
+        if not isinstance(c, dict):
+            continue
+        cleaned = _strip_html(c.get("text") or "")
+        if not cleaned or cleaned in ("[deleted]", "[dead]"):
+            continue
+        replies = len(c.get("children") or [])
+        if len(cleaned) >= 60:
+            substantial.append((replies, idx, cleaned))
+        elif len(cleaned) >= 20:
+            short_fallback.append((idx, cleaned))
+    substantial.sort(key=lambda x: (-x[0], x[1]))
+    picked = [t for _, _, t in substantial[:max_comments]]
+    if len(picked) < max_comments:
+        for _, t in short_fallback:
+            picked.append(t)
+            if len(picked) >= max_comments:
+                break
+    return [t[: max_chars - 1] + "…" if len(t) > max_chars else t for t in picked]
+
+
+def fetch_hn_comments(object_id: str) -> list[str]:
+    if not object_id or not re.fullmatch(r"\d+", object_id):
+        return []
+    r = get(f"https://hn.algolia.com/api/v1/items/{object_id}", timeout=15)
+    if not r:
+        return []
+    try:
+        return extract_hn_comments(r.json())
+    except Exception as e:
+        print(f"  HN comments parse error [{object_id}]: {e}", file=sys.stderr)
+        return []
+
+
+def load_hn_cache() -> tuple[dict[str, dict[str, str]], dict[str, dict]]:
+    raw_items: dict[str, dict] = {}
+    if HN_CACHE_PATH.exists():
+        try:
+            data = json.loads(HN_CACHE_PATH.read_text(encoding="utf-8"))
+            if data.get("version") == HN_SUMMARY_VERSION and isinstance(data.get("items"), dict):
+                raw_items = {
+                    oid: entry for oid, entry in data["items"].items()
+                    if isinstance(entry, dict) and isinstance(entry.get("summary"), dict)
+                }
+        except Exception as e:
+            print(f"  [WARN] HN キャッシュ読み込み失敗: {e}", file=sys.stderr)
+    cache = {oid: entry["summary"] for oid, entry in raw_items.items()}
+    return cache, raw_items
+
+
+def save_hn_cache(articles: list[dict], raw_items: dict[str, dict], today: str) -> None:
+    cutoff = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=HN_CACHE_RETENTION_DAYS)).strftime("%Y-%m-%d")
+    pruned = {
+        oid: entry for oid, entry in raw_items.items()
+        if str(entry.get("updated_at", "")) >= cutoff
+    }
+    for a in articles:
+        oid = str(a["meta"].get("object_id", ""))
+        summary = a["meta"].get("hn_summary")
+        if oid and summary:
+            pruned[oid] = {"summary": summary, "updated_at": today}
+    HN_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    HN_CACHE_PATH.write_text(
+        json.dumps({"version": HN_SUMMARY_VERSION, "items": pruned}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
+def summarize_hn_articles(articles: list[dict], today: str) -> None:
+    """キャッシュにないHN記事だけトップコメントを取得してGeminiで要約する"""
+    if not articles:
+        return
+    cache, raw_items = load_hn_cache()
+    targets: list[dict] = []
+    cached = 0
+    for a in articles:
+        oid = str(a["meta"].get("object_id", ""))
+        if oid and oid in cache:
+            a["meta"]["hn_summary"] = cache[oid]
+            cached += 1
+        elif oid:
+            targets.append(a)
+
+    done = 0
+    if targets and GEMINI_API_KEY:
+        comments_map: dict[str, list[str]] = {}
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            futures = {
+                ex.submit(fetch_hn_comments, str(a["meta"]["object_id"])): str(a["meta"]["object_id"])
+                for a in targets
+            }
+            for fut in as_completed(futures):
+                oid = futures[fut]
+                comments_map[oid] = fut.result()
+
+        models = discover_models(GEMINI_API_KEY, os.environ.get("GEMINI_MODEL", ""))
+        client = GeminiBatchClient(GEMINI_API_KEY, models, budget_sec=HN_GEMINI_BUDGET_SEC)
+        for i in range(0, len(targets), HN_SUMMARY_CHUNK):
+            if not client.is_available():
+                break
+            if i and not client.sleep_within_budget(5):
+                break
+            part = targets[i:i + HN_SUMMARY_CHUNK]
+            items = [
+                {
+                    "title": a["title"],
+                    "url_host": urlparse(a["url"]).hostname or "",
+                    "comments": comments_map.get(str(a["meta"]["object_id"]), []),
+                }
+                for a in part
+            ]
+            prompt_text = HN_SUMMARY_PROMPT + json.dumps(items, ensure_ascii=False)
+            result = client.request_batch(prompt_text, HN_SUMMARY_SCHEMA, HN_SUMMARY_KEYS, len(part))
+            for a, r in zip(part, result or []):
+                a["meta"]["hn_summary"] = r
+                done += 1
+
+    if done or not HN_CACHE_PATH.exists():
+        save_hn_cache(articles, raw_items, today)
+    print(f"  HN Gemini要約: {done}/{len(targets)} 件（キャッシュ {cached} 件）")
+
+
 def hn_item(a: dict, source_id: str, source_label: str) -> list[str]:
     title    = esc(a["title"])
+    hn_sum   = a["meta"].get("hn_summary")
     title_ja = esc(a["meta"].get("title_ja", ""))
     url      = safe_href(a["url"])
     pts      = a["meta"].get("points", 0)
@@ -871,7 +1040,17 @@ def hn_item(a: dict, source_id: str, source_label: str) -> list[str]:
         f'  <div class="item-title"><a href="{url}" target="_blank" rel="noopener">{title}</a></div>',
         f'  <div class="item-meta">{src_wrap}{" &nbsp; ".join(meta_parts)}</div>',
     ]
-    if title_ja:
+    if hn_sum:
+        sum_title = esc(hn_sum.get("title_ja", ""))
+        topic = esc(hn_sum.get("topic", ""))
+        discussion = esc(hn_sum.get("discussion", ""))
+        lines += [
+            "  <details>",
+            f'    <summary>要約・HNの反応（{sum_title}）</summary>',
+            f'    <blockquote><b>どんな話題？</b> {topic}<br><b>HNでの反応</b> {discussion}</blockquote>',
+            "  </details>",
+        ]
+    elif title_ja:
         lines += [
             "  <details>",
             f'    <summary>タイトルの日本語訳</summary>',
@@ -965,13 +1144,30 @@ def main():
         a["is_new"] = canonical_url(a["url"]) not in prev_urls
     print(f"  NEW: {sum(a['is_new'] for a in all_articles)} / {len(all_articles)}")
 
+    summarize_hn_articles(hn_articles, date_label)
+
+    preview_mode = os.environ.get("OUTPUT_MODE", "post").strip().lower() == "preview"
+    if preview_mode:
+        front_matter = [
+            "---",
+            "layout: post",
+            f'title: "[TEST] {date_label} : ニュース"',
+            f"date: {date_label} {time_label}:00 +0900",
+            "permalink: /preview/daily/",
+            "---",
+        ]
+    else:
+        front_matter = [
+            "---",
+            "layout: post",
+            f'title: "{date_label} : ニュース"',
+            f"date: {date_label} {time_label}:00 +0900",
+            "categories: [daily]",
+            "---",
+        ]
+
     lines: list[str] = [
-        "---",
-        "layout: post",
-        f'title: "{date_label} : ニュース"',
-        f"date: {date_label} {time_label}:00 +0900",
-        "categories: [daily]",
-        "---",
+        *front_matter,
         "",
         CSS,
         "",
@@ -1009,8 +1205,12 @@ def main():
         "",
     ]
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUTPUT_DIR / f"{date_label}-neta-trend.md"
+    if preview_mode:
+        PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = PREVIEW_DIR / "daily.md"
+    else:
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = OUTPUT_DIR / f"{date_label}-neta-trend.md"
     out_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"保存: {out_path}")
     if deepl_chars_used:
@@ -1019,7 +1219,7 @@ def main():
     # Slack通知用メタ情報をファイルに書き出す
     date_path = now.strftime("%Y/%m/%d")
     site_url = os.environ.get("SITE_URL", "https://canon-so8.github.io/news-claw")
-    page_url = f"{site_url}/daily/{date_path}/neta-trend/"
+    page_url = f"{site_url}/preview/daily/" if preview_mode else f"{site_url}/daily/{date_path}/neta-trend/"
     try:
         Path("/tmp/daily_meta.json").write_text(
             json.dumps({"url": page_url, "build_id": build_id}),
