@@ -31,76 +31,18 @@ GEMINI_BACKUP_MODEL = "gemini-3.8-flash"
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 # --- ジャンル判定（1論文1主分野 MECE。title → ai_keywords → summary の順で判定）---
-PAPER_GENRES: list[tuple[str, str, list[str]]] = [
-    ("safety", "Safety", [
-        "security", "vulnerability", "exploit", "jailbreak", "red-team", "red team",
-        "guardrail", "safety", "alignment", "privacy", "deepfake", "watermark",
-        "adversarial", "poisoning", "backdoor", "attack", "defense", "runtime protection",
-        "emergent risk", "cyber", "harmful", "unlearning", "trustworthy", "hallucination",
-        "deception", "bias", "fairness",
-    ]),
-    ("robotics", "Robotics", [
-        "robot", "robotics", "robotic", "humanoid", "embodied", "embodiment",
-        "manipulation", "locomotion", "navigation", "autonomous driving", "self-driving",
-        "driving", "world-action", "world action", "vision-language-action", "vla",
-        "sim-to-real", "real-to-sim", "dexterous", "grasp", "physical intelligence",
-        "egocentric", "drone", "uav", "kitchen task", "kinematic", "robot-use",
-    ]),
-    ("audio", "Audio", [
-        "audio", "speech", "voice", "music", "acoustic", "tts", "asr",
-        "text-to-speech", "speech-to-text", "spoken", "sound",
-        "diarization", "vocoder", "singing", "lip-sync",
-    ]),
-    ("vision", "Vision・3D", [
-        "computer vision", "vision-language", "vision encoder", "vlm", "mllm", "multimodal",
-        "image", "video", "3d", "4d", "spatial", "world model", "world modeling",
-        "world generation", "diffusion", "rendering", "renderer", "segmentation",
-        "object detection", "point cloud", "gaussian splatting", "nerf",
-        "pixel-space", "pixel space", "visual", "camera", "optical", "scene",
-        "motion synthesis", "previsualization", "depth estimation", "ocr",
-        "gui grounding", "game generation", "gamebench", "aaa games", "multi-view",
-        "geometric perception", "simulation", "worldrender", "mesh", "voxel",
-        "geometry", "vit", "world",
-    ]),
-    ("agent", "Agent", [
-        "agent", "agentic", "multi-agent", "subagent", "sub-agent",
-        "computer use", "browser use", "tool use", "tool-using", "tool calling",
-        "function calling", "harness", "coding agent", "terminal agent",
-        "software agent", "ai assistant", "personal assistant", "deep research",
-        "mcp", "workflow", "task delegation", "skill search", "memory agent",
-        "coworker", "agent-oriented", "environment optimization", "self-managing",
-        "self-evolving", "gui agent", "web agent", "swe-bench", "open-ended", "ai research",
-    ]),
-    ("train", "Train・Arch", [
-        "mixture-of-experts", "moe", "sparse attention", "attention mechanism",
-        "transformer", "speculative decoding", "quantization", "pruning",
-        "distillation", "self-distillation", "post-training", "pretraining", "pre-training",
-        "reinforcement learning", "rlhf", "grpo", "dpo", "fine-tuning", "finetuning",
-        "lora", "long-context", "kv cache", "memory budget", "inference efficiency",
-        "hardware-efficient", "optimizer", "optimization", "scaling law",
-        "recursive self-improvement", "self-improvement", "nested loop", "looped",
-        "test-time compute", "test-time training", "test-time", "training engine",
-        "latent", "gradient", "neural architecture", "diffusion distillation",
-        "on-policy", "off-policy", "policy learning", "superposition",
-        "parameter revisit", "representation", "data-efficient", "sample-efficient",
-        "attention",
-    ]),
-    ("llm", "LLM・NLP", [
-        "llm", "llms", "large language model", "language model", "foundation model",
-        "frontier model", "reasoning", "chain-of-thought", "cot", "rag", "retrieval",
-        "code retrieval", "coding", "code generation", "self-assessment", "prompt",
-        "embedding", "tokenizer", "tokenization", "translation", "summarization",
-        "nlp", "natural language", "evaluator", "instruction", "in-context learning",
-        "dialog", "dialogue", "chatbot", "knowledge", "context", "code", "multi-turn",
-    ]),
-]
+def _load_genre_config() -> tuple[list[tuple[str, str, list[str]]], set[str]]:
+    cfg_path = REPO_ROOT / "config" / "paper_genres.json"
+    data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    genres = [(g["key"], g["label"], list(g["keywords"])) for g in data["genres"]]
+    weak = set(data.get("weak_keywords", []))
+    return genres, weak
+
+
+PAPER_GENRES, WEAK_KEYWORDS = _load_genre_config()
 PAPER_GENRE_LABELS = {k: label for k, label, _ in PAPER_GENRES} | {"other": "Other"}
 _GENRE_ORDER = {key: i for i, (key, _, _) in enumerate(PAPER_GENRES)}
 
-WEAK_KEYWORDS = {
-    "multimodal", "visual", "optimization", "foundation model", "frontier model",
-    "reasoning", "context", "simulation", "code", "knowledge", "attention", "world",
-}
 
 
 def _kw_pattern(kw: str) -> re.Pattern:

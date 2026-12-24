@@ -6,281 +6,597 @@ layout: null
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NewsClaw</title>
+  <title>NewsClaw — 技術トレンドニュース &amp; AI論文アーカイブ</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #fff;
-      color: #222;
-      padding: 1.5rem 2rem;
-      max-width: 860px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: #f4f6fa;
+      color: #1e293b;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
       margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
     }
-    header {
-      margin-bottom: 1.25rem;
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2rem 2rem 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+      margin-bottom: 1.75rem;
     }
-    header h1 {
-      font-size: 1.5rem;
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+    .hero-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: 1.75rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
-    header p {
-      font-size: 0.85rem;
-      color: #666;
-      margin-top: 0.25rem;
+    .hero-sub {
+      font-size: 0.88rem;
+      color: rgba(226, 232, 240, 0.88);
+      margin-top: 0.3rem;
     }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 0.5rem 0.85rem;
+      min-width: 82px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .stat-val {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .stat-label {
+      display: block;
+      font-size: 0.68rem;
+      color: rgba(226, 232, 240, 0.8);
+      margin-top: 0.12rem;
+    }
+
+    /* Section Heading */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      padding: 0 0.15rem;
+    }
+    .section-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #4f46e5;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Latest cards */
     .latest-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-    @media (max-width: 600px) {
-      body { padding: 1rem; }
-      .latest-grid { grid-template-columns: 1fr; }
+      gap: 1rem;
+      margin-bottom: 2rem;
     }
     .latest-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid #e6e6e6;
-      border-radius: 8px;
+      gap: 0.6rem;
+      padding: 1.25rem 1.35rem 1.15rem;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
       text-decoration: none;
-      color: #222;
-      transition: border-color 0.15s, background 0.15s;
+      color: #0f172a;
+      overflow: hidden;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
+    .latest-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+    }
+    .latest-card.daily::before { background: #10b981; }
+    .latest-card.arxiv::before { background: #3b82f6; }
     .latest-card:hover {
-      border-color: #1a6bbf;
-      background: #fafcff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.16);
+      border-color: #cbd5e1;
     }
-    .latest-card .card-top {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      font-size: 0.75rem;
-      color: #666;
     }
-    .latest-card .card-title {
-      font-size: 0.95rem;
+    .card-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-badge.daily { color: #047857; background: #d1fae5; }
+    .card-badge.arxiv { color: #1d4ed8; background: #dbeafe; }
+    .card-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    .card-cta {
+      margin-top: auto;
+      padding-top: 0.35rem;
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: #1a6bbf;
+    }
+    .latest-card.daily .card-cta { color: #059669; }
+    .latest-card.arxiv .card-cta { color: #2563eb; }
+
+    /* Archive Panel */
+    .archive-panel {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.08);
     }
     .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 0.5rem;
     }
     .cat-filters {
-      display: flex;
-      gap: 6px;
+      display: inline-flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 999px;
       flex-wrap: wrap;
     }
     .filter-btn {
       padding: 5px 13px;
       border: none;
-      border-radius: 20px;
+      border-radius: 999px;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      background: #e8e8e8;
-      color: #444;
-      transition: background 0.15s;
+      background: transparent;
+      color: #475569;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
     }
+    .filter-btn:hover { color: #0f172a; }
     .filter-btn.active {
-      background: #333;
-      color: #fff;
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 260px;
+      justify-content: flex-end;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 0 1 250px;
+      min-width: 170px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+      display: flex;
     }
     .search-input {
-      padding: 6px 12px;
-      border: 1px solid #ccc;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      min-width: 200px;
-      flex: 0 1 260px;
+      width: 100%;
+      padding: 6px 12px 6px 32px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: #f8fafc;
+      color: #0f172a;
       outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
     .search-input:focus {
-      border-color: #1a6bbf;
+      border-color: #3b82f6;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
     }
+    .toggle-months-btn {
+      padding: 6px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #fff;
+      color: #475569;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .toggle-months-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Month Groups */
     .month-group {
-      border-top: 1px solid #eee;
-      padding: 0.35rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 0.25rem 0;
     }
-    .month-group:last-of-type {
-      border-bottom: 1px solid #eee;
-    }
+    .month-group:last-of-type { border-bottom: none; }
     .month-group summary {
       cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0.5rem 0.25rem;
+      gap: 0.5rem;
+      padding: 0.7rem 0.35rem;
       font-weight: 700;
       font-size: 0.92rem;
-      color: #333;
+      color: #1e293b;
       list-style: none;
+      border-radius: 8px;
+      transition: background 0.12s;
     }
+    .month-group summary:hover { background: #f8fafc; }
     .month-group summary::-webkit-details-marker { display: none; }
-    .month-group summary::before {
-      content: "▸";
-      display: inline-block;
-      margin-right: 0.45rem;
-      color: #888;
-      transition: transform 0.15s;
+    .chevron {
+      width: 16px;
+      height: 16px;
+      color: #64748b;
+      transition: transform 0.16s ease;
+      flex-shrink: 0;
     }
-    .month-group[open] summary::before {
-      transform: rotate(90deg);
-    }
-    .month-label {
-      flex: 1;
-    }
+    .month-group[open] .chevron { transform: rotate(90deg); }
+    .month-label { flex: 1; }
     .month-count {
       font-size: 0.72rem;
       font-weight: 700;
-      color: #666;
-      background: #f2f2f2;
-      padding: 2px 8px;
-      border-radius: 12px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
     }
+
+    /* Post Rows */
     .post-list {
       list-style: none;
-      padding-left: 0.4rem;
+      padding: 0 0 0.45rem 0.25rem;
     }
-    .post-list li {
+    .post-list li a {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.45rem 0;
-      border-top: 1px solid #f5f5f5;
+      gap: 0.7rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #1e293b;
+      font-size: 0.9rem;
+      transition: background 0.12s, color 0.12s;
+    }
+    .post-list li a:hover {
+      background: #f1f5f9;
+      color: #1d4ed8;
+    }
+    .post-date-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 1px 6px;
+      flex-shrink: 0;
     }
     .cat {
       font-size: 0.68rem;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 3px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .cat-arxiv  { color: #1a6bbf; background: #e8f0fb; }
-    .cat-daily  { color: #2a8a4a; background: #e6f4ea; }
-    .cat-other  { color: #888;    background: #f2f2f2; }
-    .post-list a {
-      color: #222;
-      text-decoration: none;
-      font-size: 0.92rem;
-      line-height: 1.4;
+    .cat-arxiv { color: #1d4ed8; background: #dbeafe; }
+    .cat-daily { color: #047857; background: #d1fae5; }
+    .cat-other { color: #475569; background: #e2e8f0; }
+    .post-title-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .post-list a:hover { color: #1a6bbf; text-decoration: underline; }
+    .row-arrow {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      transition: transform 0.12s, color 0.12s;
+    }
+    .post-list li a:hover .row-arrow {
+      color: #2563eb;
+      transform: translateX(2px);
+    }
     .empty-msg {
       display: none;
-      padding: 1.5rem 0;
+      padding: 2rem 0;
       text-align: center;
       font-size: 0.88rem;
-      color: #888;
+      color: #64748b;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    footer a {
+      color: #475569;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { color: #1d4ed8; text-decoration: underline; }
+
+    @media (max-width: 680px) {
+      .container { padding: 1.25rem 0.9rem 2.25rem; }
+      .hero { padding: 1.4rem 1.25rem; }
+      .hero h1 { font-size: 1.45rem; }
+      .latest-grid { grid-template-columns: 1fr; }
+      .archive-panel { padding: 1rem 0.95rem; }
+      .controls-right { width: 100%; justify-content: space-between; }
+      .search-wrap { flex: 1 1 auto; }
+      .post-list li a { gap: 0.5rem; padding: 0.5rem 0.45rem; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>NewsClaw</h1>
-    <p>技術トレンドニュース・注目論文アーカイブ</p>
-  </header>
-
-  {% assign latest_daily = site.categories.daily | first %}
-  {% assign latest_arxiv = site.categories.arxiv | first %}
-  {% if latest_daily or latest_arxiv %}
-  <section class="latest-grid">
-    {% if latest_daily %}
-    <a class="latest-card" href="{{ latest_daily.url | prepend: site.baseurl }}">
-      <div class="card-top">
-        <span class="cat cat-daily">最新ニュース</span>
-        <span>{{ latest_daily.date | date: "%Y-%m-%d" }}</span>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-brand">
+        <div class="hero-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 11a9 9 0 0 1 9 9"/>
+            <path d="M4 4a16 16 0 0 1 16 16"/>
+            <circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1>NewsClaw</h1>
+          <p class="hero-sub">毎日自動収集する技術トレンドニュース &amp; 注目AI論文アーカイブ</p>
+        </div>
       </div>
-      <div class="card-title">{{ latest_daily.title }}</div>
-    </a>
-    {% endif %}
-    {% if latest_arxiv %}
-    <a class="latest-card" href="{{ latest_arxiv.url | prepend: site.baseurl }}">
-      <div class="card-top">
-        <span class="cat cat-arxiv">最新論文</span>
-        <span>{{ latest_arxiv.date | date: "%Y-%m-%d" }}</span>
-      </div>
-      <div class="card-title">{{ latest_arxiv.title }}</div>
-    </a>
-    {% endif %}
-  </section>
-  {% endif %}
-
-  <div class="controls">
-    <div class="cat-filters">
-      <button class="filter-btn active" data-cat="all" onclick="setCat('all', this)">すべて ({{ site.posts.size }})</button>
-      <button class="filter-btn" data-cat="daily" onclick="setCat('daily', this)">ニュース ({{ site.categories.daily.size }})</button>
-      <button class="filter-btn" data-cat="arxiv" onclick="setCat('arxiv', this)">論文 ({{ site.categories.arxiv.size }})</button>
-    </div>
-    <input id="search-input" class="search-input" type="search" placeholder="日付・タイトルで検索..." oninput="applyArchiveFilter()">
-  </div>
-
-  <main id="archive-list">
-    {% assign current_month = "" %}
-    {% assign first_month = true %}
-    {% assign month_open = false %}
-    {% for post in site.posts %}
-      {% assign post_month = post.date | date: "%Y-%m" %}
-      {% assign post_month_label = post.date | date: "%Y年%-m月" %}
-      {% assign post_date = post.date | date: "%Y-%m-%d" %}
-      {% if post_month != current_month %}
-        {% if month_open %}
-      </ul>
-    </details>
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <span class="stat-val">{{ site.posts.size }}</span>
+          <span class="stat-label">全アーカイブ</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-val">{{ site.categories.daily.size }}</span>
+          <span class="stat-label">ニュース</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-val">{{ site.categories.arxiv.size }}</span>
+          <span class="stat-label">論文</span>
+        </div>
+        {% if site.posts.first %}
+        <div class="stat-chip">
+          <span class="stat-val">{{ site.posts.first.date | date: "%m/%d" }}</span>
+          <span class="stat-label">最終更新 ({{ site.posts.first.date | date: "%Y" }})</span>
+        </div>
         {% endif %}
-        {% assign current_month = post_month %}
-        {% assign month_open = true %}
-    <details class="month-group" data-default-open="{% if first_month %}1{% else %}0{% endif %}"{% if first_month %} open{% endif %}>
-      <summary><span class="month-label">{{ post_month_label }}</span><span class="month-count"></span></summary>
-      <ul class="post-list">
-        {% assign first_month = false %}
+      </div>
+    </header>
+
+    {% assign latest_daily = site.categories.daily | first %}
+    {% assign latest_arxiv = site.categories.arxiv | first %}
+    {% if latest_daily or latest_arxiv %}
+    <div class="section-head">
+      <span class="section-kicker">Latest</span>
+      <span class="section-title">最新号</span>
+    </div>
+    <section class="latest-grid">
+      {% if latest_daily %}
+      <a class="latest-card daily" href="{{ latest_daily.url | prepend: site.baseurl }}">
+        <div class="card-top">
+          <span class="card-badge daily">DAILY NEWS</span>
+          <span class="card-date">{{ latest_daily.date | date: "%Y-%m-%d" }}</span>
+        </div>
+        <div class="card-title">{{ latest_daily.title }}</div>
+        <div class="card-meta">Zenn · Qiita · はてな · Blog · HN · Slides</div>
+        <div class="card-cta">記事を読む →</div>
+      </a>
       {% endif %}
-      {% if post.categories contains "arxiv" %}
-        {% assign pcat = "arxiv" %}
-      {% elsif post.categories contains "daily" %}
-        {% assign pcat = "daily" %}
-      {% else %}
-        {% assign pcat = "other" %}
+      {% if latest_arxiv %}
+      <a class="latest-card arxiv" href="{{ latest_arxiv.url | prepend: site.baseurl }}">
+        <div class="card-top">
+          <span class="card-badge arxiv">HF DAILY PAPERS</span>
+          <span class="card-date">{{ latest_arxiv.date | date: "%Y-%m-%d" }}</span>
+        </div>
+        <div class="card-title">{{ latest_arxiv.title }}</div>
+        <div class="card-meta">arXiv 注目論文 · ELI5 日本語要約</div>
+        <div class="card-cta">論文を読む →</div>
+      </a>
       {% endif %}
-        <li data-cat="{{ pcat }}" data-text="{{ post.title | append: ' ' | append: post_date | downcase | escape }}">
-          {% for cat in post.categories %}
-            {% if cat == "arxiv" %}
-              <span class="cat cat-arxiv">arxiv</span>
-            {% elsif cat == "daily" %}
-              <span class="cat cat-daily">daily</span>
-            {% else %}
-              <span class="cat cat-other">{{ cat }}</span>
-            {% endif %}
-          {% endfor %}
-          <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-        </li>
-    {% endfor %}
-    {% if month_open %}
-      </ul>
-    </details>
+    </section>
     {% endif %}
-    <p id="empty-msg" class="empty-msg">該当する記事はありません。</p>
-  </main>
+
+    <div class="section-head">
+      <span class="section-kicker">Archive</span>
+      <span class="section-title">過去の配信</span>
+    </div>
+    <main class="archive-panel" id="archive-list">
+      <div class="controls">
+        <div class="cat-filters">
+          <button class="filter-btn active" data-cat="all" onclick="setCat('all', this)">すべて ({{ site.posts.size }})</button>
+          <button class="filter-btn" data-cat="daily" onclick="setCat('daily', this)">ニュース ({{ site.categories.daily.size }})</button>
+          <button class="filter-btn" data-cat="arxiv" onclick="setCat('arxiv', this)">論文 ({{ site.categories.arxiv.size }})</button>
+        </div>
+        <div class="controls-right">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input id="search-input" class="search-input" type="search" placeholder="日付・タイトルで検索..." oninput="applyArchiveFilter()">
+          </div>
+          <button id="toggle-months-btn" class="toggle-months-btn" onclick="toggleAllMonths(this)">すべて開く</button>
+        </div>
+      </div>
+
+      {% assign current_month = "" %}
+      {% assign first_month = true %}
+      {% assign month_open = false %}
+      {% for post in site.posts %}
+        {% assign post_month = post.date | date: "%Y-%m" %}
+        {% assign post_month_label = post.date | date: "%Y年%-m月" %}
+        {% assign post_date = post.date | date: "%Y-%m-%d" %}
+        {% assign post_mmdd = post.date | date: "%m/%d" %}
+        {% if post_month != current_month %}
+          {% if month_open %}
+        </ul>
+      </details>
+          {% endif %}
+          {% assign current_month = post_month %}
+          {% assign month_open = true %}
+      <details class="month-group" data-default-open="{% if first_month %}1{% else %}0{% endif %}"{% if first_month %} open{% endif %}>
+        <summary>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="month-label">{{ post_month_label }}</span>
+          <span class="month-count"></span>
+        </summary>
+        <ul class="post-list">
+          {% assign first_month = false %}
+        {% endif %}
+        {% if post.categories contains "arxiv" %}
+          {% assign pcat = "arxiv" %}
+        {% elsif post.categories contains "daily" %}
+          {% assign pcat = "daily" %}
+        {% else %}
+          {% assign pcat = "other" %}
+        {% endif %}
+          <li data-cat="{{ pcat }}" data-text="{{ post.title | append: ' ' | append: post_date | downcase | escape }}">
+            <a href="{{ post.url | prepend: site.baseurl }}">
+              <span class="post-date-chip">{{ post_mmdd }}</span>
+              {% if pcat == "arxiv" %}
+                <span class="cat cat-arxiv">論文</span>
+              {% elsif pcat == "daily" %}
+                <span class="cat cat-daily">ニュース</span>
+              {% else %}
+                <span class="cat cat-other">{{ pcat }}</span>
+              {% endif %}
+              <span class="post-title-text">{{ post.title }}</span>
+              <span class="row-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+      {% endfor %}
+      {% if month_open %}
+        </ul>
+      </details>
+      {% endif %}
+      <p id="empty-msg" class="empty-msg">該当する記事はありません。</p>
+    </main>
+
+    <footer>
+      NewsClaw · Hosted on GitHub Pages · <a href="https://github.com/canon-so8/news-claw" target="_blank" rel="noopener">canon-so8/news-claw</a>
+    </footer>
+  </div>
 
   <script>
     let _cat = 'all';
+    let _allMonthsOpen = false;
 
     function setCat(cat, btn) {
       _cat = cat;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       applyArchiveFilter();
+    }
+
+    function syncToggleBtn() {
+      const visibleGroups = Array.from(document.querySelectorAll('.month-group'))
+        .filter(g => g.style.display !== 'none');
+      const allOpen = visibleGroups.length > 0 && visibleGroups.every(g => g.open);
+      _allMonthsOpen = allOpen;
+      document.getElementById('toggle-months-btn').textContent = allOpen ? 'すべて閉じる' : 'すべて開く';
+    }
+
+    function toggleAllMonths() {
+      const next = !_allMonthsOpen;
+      document.querySelectorAll('.month-group').forEach(g => {
+        if (g.style.display !== 'none') g.open = next;
+      });
+      syncToggleBtn();
     }
 
     function applyArchiveFilter() {
@@ -308,6 +624,7 @@ layout: null
       });
 
       document.getElementById('empty-msg').style.display = totalVisible === 0 ? 'block' : 'none';
+      syncToggleBtn();
     }
 
     applyArchiveFilter();

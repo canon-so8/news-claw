@@ -1,1 +1,52 @@
-daily_news/arxiv_paper 
+# NewsClaw
+
+技術トレンドニュースと注目 AI 論文を平日自動収集し、Jekyll（GitHub Pages）で配信する静的サイトです。
+
+- 公開サイト: https://canon-so8.github.io/news-claw/
+
+## ディレクトリ構成
+
+```text
+scripts/
+  collect_daily_news.py   # デイリーニュース収集（Zenn / Qiita / はてな / Blog / HN / Slides）
+  collect_hf_papers.py    # HF Daily Papers 収集・Gemini ELI5 要約
+config/
+  daily_genres.json       # ニュース分野分類キーワード辞書
+  paper_genres.json       # 論文ジャンル分類キーワード辞書
+cache/
+  eli5_cache.json         # ELI5 要約キャッシュ（60日保持・公開除外）
+tests/
+  test_classification.py  # 分類・URL正規化・セキュリティ回帰テスト
+_posts/
+  daily_news/             # デイリーニュース記事（YYYY-MM-DD-neta-trend.md）
+  arxiv/                  # トレンド論文記事（YYYY-MM-DD-neta-trend-hf.md）
+.github/workflows/
+  collect-trends.yml      # 収集・コミット・Slack通知（祝日スキップ付き）
+  retry-deploy.yml        # GitHub Pages デプロイ失敗時の自動リトライ（上限あり）
+index.html                # アーカイブ一覧ポータルページ
+```
+
+## データソース
+
+| タブ | ソース | 種別 / 形式 |
+|------|--------|-------------|
+| Zenn | zenn.dev | 非公式公開 Web 内部 API（`liked_count` 取得用） |
+| Qiita | qiita.com | 公式フィード + API v2 |
+| はてな / Blog | b.hatena.ne.jp | 公式 RSS/RDF |
+| HN | Hacker News | 公認 Algolia API（任意で DeepL 翻訳） |
+| Slides | YujiSoftware/tech_slideshare | 個人運営 JSON フィード |
+| HF Papers | Hugging Face Daily Papers | 公開 Web API + Gemini ELI5 要約 |
+| Kindle | Amazon Kindle 日替わりセール | 固定リンクのみ |
+
+## 運用・テスト実行
+
+### 手動実行（GitHub Actions）
+`Collect Trends` を手動実行する際、以下を指定できます。
+- `slack_target`: `prod`（本番・デフォルト）/ `test`（`SLACK_TEST_CHANNEL_ID` 宛・即時送信）/ `none`（通知なし）
+- `notify_at`: 本番通知の送信時刻（JST `HH:MM`、デフォルト `12:00`）
+- `skip_holiday_check`: `true` で祝日スキップを無効化
+
+### ローカルテスト
+```bash
+pytest -v
+```

@@ -52,110 +52,15 @@ RDF    = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 HATENA = "http://www.hatena.ne.jp/info/xmlns#"
 
 # --- 分野判定（1記事1分野。タイトルのキーワード一致数が最多の分野、同点は GENRES の順）---
-GENRES: list[tuple[str, str, list[str]]] = [
-    ("sec", "セキュリティ", [
-        "セキュリティ", "security", "脆弱性", "vulnerability", "cve", "サイバー", "cyber",
-        "攻撃", "attack", "不正アクセス", "不正ログイン", "乗っ取り", "情報漏洩", "漏洩", "流出",
-        "leak", "breach", "マルウェア", "malware", "ランサムウェア", "ransomware",
-        "フィッシング", "phishing", "ゼロデイ", "zero-day", "サプライチェーン攻撃",
-        "認証", "authentication", "認可", "oauth", "oidc", "sso", "パスワード", "password",
-        "パスキー", "passkey", "xss", "csrf", "インジェクション", "injection",
-        "ペネトレーション", "pentest", "ゼロトラスト", "zero trust", "暗号化", "encryption",
-        "証明書", "tls", "ssl", "権限", "active directory", "セキュア", "secure",
-        "プライバシー", "privacy", "ハッキング", "siem", "waf",
-        "情報漏えい", "ハッカー", "hacker", "hacked", "exploit", "pwned", "スパイ", "spy", "otp", "bypass", "credential", "脅威", "threat", "詐欺", "fraud", "scam", "スパム", "spam", "csp", "certificate authority", "不正利用", "不正送金", "不正侵入", "被害", "penetration",
-        "php2shell", "http2shell", "パッチ適用", "緊急リリース", "緊急パッチ", "security release",
-        "threat hunting", "adversary", "ログイン", "sign-in", "サインイン", "dependabot", "advisory",
-    ]),
-    ("agent", "AIエージェント", [
-        "aiエージェント", "ai agent", "エージェント", "agent", "agentic", "マルチエージェント",
-        "サブエージェント", "subagent", "コーディングエージェント", "coding agent",
-        "claude code", "codex", "cursor", "copilot", "devin", "cline", "windsurf", "kiro",
-        "aider", "gemini cli", "claude.md", "agents.md", "mcp", "a2a",
-        "langgraph", "langchain", "crewai", "autogen", "smolagents", "mastra",
-        "computer use", "browser use", "tool use", "tool calling", "function calling",
-        "バイブコーディング", "vibe coding", "ai駆動開発", "ハーネスエンジニアリング",
-        "コンテキストエンジニアリング", "context engineering",
-        "llmエージェント", "ハーネス", "harness", "skill", "skills", "tool-call", "kimi code",
-    ]),
-    ("llm", "LLM・生成AI", [
-        "llm", "llms", "大規模言語モデル", "言語モデル", "生成ai", "generative ai", "ai",
-        "人工知能", "chatgpt", "gpt", "openai", "anthropic", "claude", "gemini", "gemma",
-        "llama", "mistral", "qwen", "deepseek", "grok", "notebooklm", "perplexity",
-        "rag", "プロンプト", "prompt", "ファインチューニング", "fine-tun", "lora",
-        "embedding", "埋め込み", "ベクトル検索", "vector", "チャットボット", "chatbot",
-        "推論モデル", "reasoning model", "トークン",
-        "fable", "opus", "sonnet", "haiku", "vllm", "ollama", "litellm", "lfm", "kimi", "sarashina", "国産モデル", "model training", "報酬ハッキング", "reward hacking",
-    ]),
-    ("ml", "ML・データ", [
-        "機械学習", "深層学習", "強化学習", "ニューラル", "machine learning", "deep learning",
-        "reinforcement learning", "neural", "pytorch", "tensorflow", "jax", "kaggle",
-        "transformer", "diffusion", "画像認識", "画像生成", "動画生成", "物体検出",
-        "セグメンテーション", "ocr", "yolo", "コンピュータビジョン", "computer vision",
-        "音声認識", "音声合成", "tts", "asr", "データ分析", "データサイエンス", "data science",
-        "統計", "statistics", "pandas", "polars", "numpy", "scikit-learn", "xgboost", "lightgbm",
-        "特徴量", "回帰", "時系列", "レコメンド", "推薦", "論文", "arxiv", "paper", "研究",
-        "research", "量子", "quantum", "ロボット", "robot", "自動運転", "データ基盤", "etl",
-        "dbt", "bigquery", "snowflake", "databricks",
-        "visual", "vision", "数学", "mathematics", "spss", "判別モデル",
-        "メタデータ", "metadata", "データ管理", "データガバナンス", "data governance", "データカタログ",
-        "データ活用", "データ分析基盤", "dbms", "dwh", "データウェアハウス", "感情分析", "ネガポジ",
-    ]),
-    ("infra", "インフラ・運用", [
-        "aws", "gcp", "google cloud", "azure", "クラウド", "cloud", "kubernetes", "k8s",
-        "docker", "コンテナ", "container", "terraform", "ansible", "インフラ", "infrastructure",
-        "サーバーレス", "serverless", "lambda", "cloud run", "ecs", "eks", "fargate",
-        "cloudflare", "vercel", "netlify", "デプロイ", "deploy", "ci/cd", "github actions",
-        "監視", "monitoring", "オブザーバビリティ", "observability", "opentelemetry",
-        "datadog", "new relic", "sre", "障害", "incident", "インシデント", "運用", "オンコール",
-        "ログ設計", "ログ収集", "ログ基盤", "ロギング", "nginx", "linux", "サーバー", "ネットワーク", "network", "dns",
-        "cdn", "vps", "自宅サーバー", "homelab", "マイクロサービス", "microservice",
-        "re:invent", "jaws-ug", "24/365", "24時間365日", "s3", "ジョブ基盤", "定期実行", "valkey", "tailscale", "ci", "本番db", "nw",
-    ]),
-    ("web", "Web・アプリ", [
-        "react", "vue", "svelte", "next.js", "nuxt", "angular", "astro", "remix",
-        "フロントエンド", "frontend", "css", "html", "tailwind", "ブラウザ", "browser",
-        "chrome", "web", "ui", "ux", "デザインシステム", "figma", "アクセシビリティ",
-        "バックエンド", "backend", "api", "graphql", "grpc", "データベース", "database",
-        "sql", "postgres", "postgresql", "mysql", "sqlite", "redis", "mongodb", "dynamodb",
-        "orm", "django", "rails", "laravel", "fastapi", "express.js", "spring", "wordpress",
-        "flutter", "react native", "swiftui", "ios", "android", "モバイル", "mobile",
-        "アプリ開発", "スマホアプリ", "webassembly", "wasm",
-        "website", "websites", "ウェブ", "vite", "vuefes", "chromium", "v8", "canvas", "riverpod", "duckdb", "署名付きurl", "スクロール", "ゲーム", "game", "unity", "unreal", "godot", "ゲームエンジン",
-    ]),
-    ("tools", "言語・開発ツール", [
-        "python", "javascript", "typescript", "rust", "go", "golang", "java", "kotlin",
-        "swift", "c++", "c#", "ruby", "elixir", "zig", "haskell", "scala", "dart", "lua",
-        "php", "perl", "ocaml", "r言語", "プログラミング言語",
-        "git", "github", "gitlab", "プルリクエスト", "pull request", "vscode", "vim", "neovim",
-        "emacs", "jetbrains", "intellij", "cli", "ターミナル", "terminal", "シェル", "shell",
-        "bash", "zsh", "makefile", "npm", "pnpm", "yarn", "bun", "deno", "node.js", "pip",
-        "uv", "poetry", "cargo", "homebrew", "パッケージ", "ライブラリ", "library",
-        "フレームワーク", "テスト", "testing", "tdd", "リファクタリング", "refactor",
-        "コードレビュー", "code review", "設計", "アーキテクチャ", "architecture",
-        "ドメイン駆動", "ddd", "デザインパターン", "プログラミング", "programming",
-        "コーディング", "コンパイラ", "compiler", "アルゴリズム", "algorithm", "正規表現",
-        "regex", "wsl", "dotfiles", "開発環境", "エディタ", "oss", "オープンソース",
-        "open source", "個人開発", "自作",
-        "型安全", "ユーティリティ", "パターン", "ドメインモデル", "コアドメイン", "要件定義", "qa", "品質保証", "e2e", "スタックトレース", "ヒープ", "debugger", "デバッグ", "obsidian", "ghostty", "fzf", "ノーコード", "power automate", "sharepoint", "スプレッドシート", "excel", "ソフトウェアエンジニアリング", "software", "マージ", "merge", "office",
-    ]),
-    ("career", "キャリア・組織", [
-        "キャリア", "career", "転職", "働き方", "エンジニアとして", "新人", "新卒", "未経験",
-        "マネジメント", "マネージャー", "manager", "組織", "チーム", "リーダー", "採用",
-        "hiring", "評価制度", "1on1", "育成", "学習法", "勉強法", "勉強会", "資格", "試験",
-        "マインドセット", "生き方", "ポエム", "振り返り", "属人化", "仕事術", "生産性",
-        "コミュニケーションコスト", "burnout", "燃え尽き",
-        "lt会", "登壇", "参加記", "参加レポート", "レポ", "インターン", "入社", "報連相", "読書", "アジャイル", "agile", "スクラム", "バックログ", "エンジニア歴", "シニア", "中堅", "ライティング", "advice", "pm", "退職", "労基", "技能",
-    ]),
-    ("biz", "業界・製品", [
-        "株価", "決算", "買収", "acquisition", "資金調達", "ipo", "スタートアップ", "startup",
-        "半導体", "nvidia", "tsmc", "規制", "政策", "法案", "訴訟", "lawsuit", "裁判",
-        "政府", "government", "doj", "fcc", "市場", "業界動向", "it業界", "経済", "economy", "値上げ",
-        "料金", "価格", "提供開始", "サービス開始", "サービス終了", "macbook", "iphone",
-        "ipad", "imac", "censorship", "検閲",
-        "gpu", "tpu", "raspberry pi", "ハードウェア", "hardware", "ガジェット", "gadget", "buyout", "buyouts", "layoff", "laid off", "レイオフ", "撤退", "上場", "経営", "penalty", "court", "shutting down",
-    ]),
-]
+def _load_genre_config() -> tuple[list[tuple[str, str, list[str]]], set[str]]:
+    cfg_path = REPO_ROOT / "config" / "daily_genres.json"
+    data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    genres = [(g["key"], g["label"], list(g["keywords"])) for g in data["genres"]]
+    weak = set(data.get("weak_keywords", []))
+    return genres, weak
+
+
+GENRES, WEAK_KEYWORDS = _load_genre_config()
 GENRE_LABELS = {key: label for key, label, _ in GENRES} | {"other": "その他"}
 _GENRE_ORDER = {key: i for i, (key, _, _) in enumerate(GENRES)}
 
@@ -171,7 +76,6 @@ def _kw_pattern(kw: str) -> re.Pattern:
 
 # 長いキーワードから順に照合して一致部分を消す。"claude code" が先に当たれば "claude" は数えない
 # どの分野の話にも出てくる語。単独なら LLM・生成AI にするが、他の分野の語があればそちらを優先する
-WEAK_KEYWORDS = {"ai", "人工知能"}
 
 _KEYWORDS = [
     (_kw_pattern(kw), key, 1 if kw in WEAK_KEYWORDS else 3)
@@ -847,6 +751,38 @@ def _strip_utm(url: str) -> str:
     return f"{base}?{'&'.join(params)}" if params else base
 
 
+_TRACKING_PARAMS = {"fbclid", "gclid"}
+
+
+def canonical_url(url: str) -> str:
+    """重複排除・NEW判定用のURL正規化（リンク表示URLは書き換えない）"""
+    raw = url.strip()
+    if not raw:
+        return ""
+    try:
+        parts = urllib.parse.urlsplit(raw)
+        orig_scheme = parts.scheme.lower()
+        scheme = "https" if orig_scheme == "http" else orig_scheme
+        host = (parts.hostname or "").lower()
+        if ":" in host:
+            host = f"[{host}]"
+        port = parts.port
+        if port is not None and not (orig_scheme in ("http", "https") and port in (80, 443)):
+            netloc = f"{host}:{port}"
+        else:
+            netloc = host
+        path = parts.path.rstrip("/")
+        q_pairs = [
+            (k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+            if not k.lower().startswith("utm_") and k.lower() not in _TRACKING_PARAMS
+        ]
+        q_pairs.sort()
+        query = urllib.parse.urlencode(q_pairs)
+        return urllib.parse.urlunsplit((scheme, netloc, path, query, ""))
+    except Exception:
+        return _strip_utm(raw).split("#", 1)[0].rstrip("/")
+
+
 def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -869,7 +805,7 @@ def load_previous_urls(today: str) -> set[str]:
         if f.name[:10] < today:
             hrefs = re.findall(r'<div class="item-title">(?:<span[^>]*>NEW</span> )?<a href="([^"]+)"',
                                f.read_text(encoding="utf-8"))
-            return {_strip_utm(html.unescape(h)) for h in hrefs}
+            return {canonical_url(html.unescape(h)) for h in hrefs}
     return set()
 
 
@@ -996,7 +932,7 @@ def main():
     def dedup(arts: list[dict]) -> list[dict]:
         result = []
         for a in arts:
-            canonical = _strip_utm(a["url"])
+            canonical = canonical_url(a["url"])
             if canonical not in global_seen:
                 global_seen.add(canonical)
                 result.append(a)
@@ -1026,7 +962,7 @@ def main():
 
     prev_urls = load_previous_urls(date_label)
     for a in all_articles:
-        a["is_new"] = _strip_utm(a["url"]) not in prev_urls
+        a["is_new"] = canonical_url(a["url"]) not in prev_urls
     print(f"  NEW: {sum(a['is_new'] for a in all_articles)} / {len(all_articles)}")
 
     lines: list[str] = [
