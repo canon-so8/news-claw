@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "[TEST] 2026-12-24 : トレンド論文"
-date: 2026-12-24 15:33:00 +0900
+date: 2026-12-24 15:48:00 +0900
 permalink: /preview/arxiv/
 ---
 
@@ -172,12 +172,21 @@ details blockquote { font-size: 0.85rem; line-height: 1.7; margin: 8px 0 0 0; pa
 </details>
 </div>
 
-<div class="paper" data-tags="vision new" data-upvotes="61" data-stars="26" data-date="2026-12-22" data-github="1">
+<div class="paper" data-tags="vision new" data-upvotes="63" data-stars="26" data-date="2026-12-22" data-github="1">
 <p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener">Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges</a></strong></p>
-<p><span class="tag tag-vision">Vision・3D</span> <span class="tag tag-hf">▲ 61 upvotes</span> <span class="tag tag-hf">★ 26 stars</span> · 12-22 · Shengqiong Wu · <a href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener">GitHub</a></p>
+<p><span class="tag tag-vision">Vision・3D</span> <span class="tag tag-hf">▲ 63 upvotes</span> <span class="tag tag-hf">★ 26 stars</span> · 12-22 · Shengqiong Wu · <a href="https://github.com/spatial-agi/awesome-spatial-intelligence" target="_blank" rel="noopener">GitHub</a></p>
 <details>
 <summary>要約を読む</summary>
 <blockquote><b>どんな問題？</b> AIが複雑な環境を見て、考えて、実際に行動する「空間知能」は、人間のような汎用人工知能（AGI）を目指す上で重要だが、研究分野が多岐にわたり全体像を把握するのが難しかった。<br><b>どうやった？</b> コンピュータビジョン、自然言語処理、3Dモデリング、ロボット工学など、さまざまな分野にまたがる空間知能の仕組みや応用例を体系的に整理し、基礎から実践までの一連の流れをまとめた。<br><b>何がうれしい？</b> 研究者や開発者が空間知能の全体像をスムーズに理解できるようになり、現実世界で正しく認識して行動できるロボットやAIシステムの開発を加速させるための確かな道しるべとなる。</blockquote>
+</details>
+</div>
+
+<div class="paper" data-tags="agent new" data-upvotes="61" data-stars="0" data-date="2026-12-24" data-github="0">
+<p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.37536" target="_blank" rel="noopener">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</a></strong></p>
+<p><span class="tag tag-agent">Agent</span> <span class="tag tag-hf">▲ 61 upvotes</span> · 12-24 · Heng You</p>
+<details>
+<summary>要約を読む</summary>
+<blockquote><b>どんな問題？</b> AI（人工知能）が過去の会話を記憶して長期間のやり取りをするとき、普通のAIだけでは情報の整理やコストの調整が難しくうまく記憶を残せないという問題がある。そのため、重要な情報を上手に抜き出して整理する仕組みが必要とされていた。<br><b>どうやった？</b> Qwen3.5-9BというベースのAIを元にして、記憶の書き込み専用のモデルを作った。まずはしっかり記憶を作る学習を行い、次に答えの質を高める段階と、文字数を減らして効率を良くする段階の2つの強化学習を順番に行うことで、賢さと効率を両立させた。<br><b>何がうれしい？</b> 結果として、効率化モデルは従来のものと比べて記憶の文字数を52.1%減らしつつ、性能の低下をわずか3.13ポイントに抑えることに成功した。これにより、AIがより少ないコストで長期間の記憶を上手に管理できるようになる。</blockquote>
 </details>
 </div>
 
@@ -196,15 +205,6 @@ details blockquote { font-size: 0.85rem; line-height: 1.7; margin: 8px 0 0 0; pa
 <details>
 <summary>要約を読む</summary>
 <blockquote><b>どんな問題？</b> 世界生成AIの分野では、動画合成や3D生成など多様なアプローチがバラバラのタスクや指標で評価されており、視覚的な品質が一貫した世界を正しく反映しているかが分かりにくい。<br><b>どうやった？</b> 5000の画像条件付き世界仕様や参照用動画などを統合したベンチマークWorldAtlasを構築し、共通のプロトコルですべての出力を動画として評価できるようにした。<br><b>何がうれしい？</b> 44のモデルと113のリーダーボードの実行結果から、視覚的品質が高いモデルでもカメラ制御や物理的ダイナミクスが弱くなるというトレードオフが明らかになり、世界生成の進歩を測る基準を提供する。</blockquote>
-</details>
-</div>
-
-<div class="paper" data-tags="agent new" data-upvotes="58" data-stars="0" data-date="2026-12-24" data-github="0">
-<p><span class="tag tag-new">NEW</span> <strong><a href="https://arxiv.org/abs/2612.37536" target="_blank" rel="noopener">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</a></strong></p>
-<p><span class="tag tag-agent">Agent</span> <span class="tag tag-hf">▲ 58 upvotes</span> · 12-24 · Heng You</p>
-<details>
-<summary>要約を読む</summary>
-<blockquote><b>どんな問題？</b> AI（人工知能）が過去の会話を記憶して長期間のやり取りをするとき、普通のAIだけでは情報の整理やコストの調整が難しくうまく記憶を残せないという問題がある。そのため、重要な情報を上手に抜き出して整理する仕組みが必要とされていた。<br><b>どうやった？</b> Qwen3.5-9BというベースのAIを元にして、記憶の書き込み専用のモデルを作った。まずはしっかり記憶を作る学習を行い、次に答えの質を高める段階と、文字数を減らして効率を良くする段階の2つの強化学習を順番に行うことで、賢さと効率を両立させた。<br><b>何がうれしい？</b> 結果として、効率化モデルは従来のものと比べて記憶の文字数を52.1%減らしつつ、性能の低下をわずか3.13ポイントに抑えることに成功した。これにより、AIがより少ないコストで長期間の記憶を上手に管理できるようになる。</blockquote>
 </details>
 </div>
 
@@ -448,4 +448,4 @@ sortPapers();
 applyFilter();
 </script>
 
-<!-- build-id: 20261224153320 -->
+<!-- build-id: 20261224154821 -->
