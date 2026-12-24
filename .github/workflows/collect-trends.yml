@@ -1,20 +1,20 @@
 name: Collect Trends
 
 on:
-  workflow_dispatch:  # 外部cron（cron-job.org）からAPI経由で発火（JST 11:55）
+  workflow_dispatch:  # 外部cron（cron-job.org）から inputs: {"slack_target": "prod"} 付きで発火（JST 11:55）
     inputs:
       notify_at:
         description: "Slack送信時刻(JST HH:MM)。この10分前以内に準備できたら時刻ちょうどまで待つ"
         required: false
         default: "12:00"
       slack_target:
-        description: "Slack通知先 (prod: 本番 / test: テスト / none: 通知なし)"
+        description: "Slack通知先 (test: テスト / prod: 本番 / none: 通知なし)"
         required: false
         type: choice
-        default: "prod"
+        default: "test"
         options:
-          - prod
           - test
+          - prod
           - none
       skip_holiday_check:
         description: "祝日チェックをスキップして強制実行"
@@ -175,7 +175,7 @@ jobs:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
           SLACK_TEST_CHANNEL_ID: ${{ secrets.SLACK_TEST_CHANNEL_ID }}
-          SLACK_TARGET: ${{ inputs.slack_target || 'prod' }}
+          SLACK_TARGET: ${{ inputs.slack_target || 'test' }}
           NOTIFY_AT_JST: ${{ inputs.notify_at || '12:00' }}
           COLLECT_HF_OUTCOME: ${{ steps.collect_hf.outcome }}
           COLLECT_DAILY_OUTCOME: ${{ steps.collect_daily.outcome }}
@@ -185,7 +185,7 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
-          slack_target = os.environ.get("SLACK_TARGET", "prod").strip().lower()
+          slack_target = os.environ.get("SLACK_TARGET", "test").strip().lower()
           if slack_target == "none":
               print("SLACK_TARGET=none のため通知をスキップ。")
               raise SystemExit(0)

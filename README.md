@@ -42,7 +42,7 @@ index.html                # アーカイブ一覧ポータルページ
 
 ### 手動実行（GitHub Actions）
 `Collect Trends` を手動実行する際、以下を指定できます。
-- `slack_target`: `prod`（本番・デフォルト）/ `test`（`SLACK_TEST_CHANNEL_ID` 宛・即時送信）/ `none`（通知なし）
+- `slack_target`: `test`（`SLACK_TEST_CHANNEL_ID` 宛・即時送信・デフォルト）/ `prod`（本番・cron-job.org から明示指定）/ `none`（通知なし）
 - `notify_at`: 本番通知の送信時刻（JST `HH:MM`、デフォルト `12:00`）
 - `skip_holiday_check`: `true` で祝日スキップを無効化
 
