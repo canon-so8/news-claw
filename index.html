@@ -6,7 +6,7 @@ layout: null
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title></title>
+  <title>NewsClaw</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -15,14 +15,149 @@ layout: null
       color: #222;
       padding: 1.5rem 2rem;
       max-width: 860px;
+      margin: 0 auto;
     }
-    ul { list-style: none; }
-    li {
+    header {
+      margin-bottom: 1.25rem;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 0.25rem;
+    }
+    .latest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .latest-grid { grid-template-columns: 1fr; }
+    }
+    .latest-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #222;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .latest-card:hover {
+      border-color: #1a6bbf;
+      background: #fafcff;
+    }
+    .latest-card .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #666;
+    }
+    .latest-card .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1a6bbf;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .cat-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 5px 13px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e8e8e8;
+      color: #444;
+      transition: background 0.15s;
+    }
+    .filter-btn.active {
+      background: #333;
+      color: #fff;
+    }
+    .search-input {
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      min-width: 200px;
+      flex: 0 1 260px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #1a6bbf;
+    }
+    .month-group {
+      border-top: 1px solid #eee;
+      padding: 0.35rem 0;
+    }
+    .month-group:last-of-type {
+      border-bottom: 1px solid #eee;
+    }
+    .month-group summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.25rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #333;
+      list-style: none;
+    }
+    .month-group summary::-webkit-details-marker { display: none; }
+    .month-group summary::before {
+      content: "▸";
+      display: inline-block;
+      margin-right: 0.45rem;
+      color: #888;
+      transition: transform 0.15s;
+    }
+    .month-group[open] summary::before {
+      transform: rotate(90deg);
+    }
+    .month-label {
+      flex: 1;
+    }
+    .month-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #666;
+      background: #f2f2f2;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .post-list {
+      list-style: none;
+      padding-left: 0.4rem;
+    }
+    .post-list li {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid #f0f0f0;
+      padding: 0.45rem 0;
+      border-top: 1px solid #f5f5f5;
     }
     .cat {
       font-size: 0.68rem;
@@ -35,31 +170,147 @@ layout: null
     .cat-arxiv  { color: #1a6bbf; background: #e8f0fb; }
     .cat-daily  { color: #2a8a4a; background: #e6f4ea; }
     .cat-other  { color: #888;    background: #f2f2f2; }
-    a {
+    .post-list a {
       color: #222;
       text-decoration: none;
       font-size: 0.92rem;
       line-height: 1.4;
     }
-    a:hover { color: #1a6bbf; text-decoration: underline; }
+    .post-list a:hover { color: #1a6bbf; text-decoration: underline; }
+    .empty-msg {
+      display: none;
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #888;
+    }
   </style>
 </head>
 <body>
-  <ul>
+  <header>
+    <h1>NewsClaw</h1>
+    <p>技術トレンドニュース・注目論文アーカイブ</p>
+  </header>
+
+  {% assign latest_daily = site.categories.daily | first %}
+  {% assign latest_arxiv = site.categories.arxiv | first %}
+  {% if latest_daily or latest_arxiv %}
+  <section class="latest-grid">
+    {% if latest_daily %}
+    <a class="latest-card" href="{{ latest_daily.url | prepend: site.baseurl }}">
+      <div class="card-top">
+        <span class="cat cat-daily">最新ニュース</span>
+        <span>{{ latest_daily.date | date: "%Y-%m-%d" }}</span>
+      </div>
+      <div class="card-title">{{ latest_daily.title }}</div>
+    </a>
+    {% endif %}
+    {% if latest_arxiv %}
+    <a class="latest-card" href="{{ latest_arxiv.url | prepend: site.baseurl }}">
+      <div class="card-top">
+        <span class="cat cat-arxiv">最新論文</span>
+        <span>{{ latest_arxiv.date | date: "%Y-%m-%d" }}</span>
+      </div>
+      <div class="card-title">{{ latest_arxiv.title }}</div>
+    </a>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <div class="controls">
+    <div class="cat-filters">
+      <button class="filter-btn active" data-cat="all" onclick="setCat('all', this)">すべて ({{ site.posts.size }})</button>
+      <button class="filter-btn" data-cat="daily" onclick="setCat('daily', this)">ニュース ({{ site.categories.daily.size }})</button>
+      <button class="filter-btn" data-cat="arxiv" onclick="setCat('arxiv', this)">論文 ({{ site.categories.arxiv.size }})</button>
+    </div>
+    <input id="search-input" class="search-input" type="search" placeholder="日付・タイトルで検索..." oninput="applyArchiveFilter()">
+  </div>
+
+  <main id="archive-list">
+    {% assign current_month = "" %}
+    {% assign first_month = true %}
+    {% assign month_open = false %}
     {% for post in site.posts %}
-    <li>
-      {% for cat in post.categories %}
-        {% if cat == "arxiv" %}
-          <span class="cat cat-arxiv">arxiv</span>
-        {% elsif cat == "daily" %}
-          <span class="cat cat-daily">daily</span>
-        {% else %}
-          <span class="cat cat-other">{{ cat }}</span>
+      {% assign post_month = post.date | date: "%Y-%m" %}
+      {% assign post_month_label = post.date | date: "%Y年%-m月" %}
+      {% assign post_date = post.date | date: "%Y-%m-%d" %}
+      {% if post_month != current_month %}
+        {% if month_open %}
+      </ul>
+    </details>
         {% endif %}
-      {% endfor %}
-      <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-    </li>
+        {% assign current_month = post_month %}
+        {% assign month_open = true %}
+    <details class="month-group" data-default-open="{% if first_month %}1{% else %}0{% endif %}"{% if first_month %} open{% endif %}>
+      <summary><span class="month-label">{{ post_month_label }}</span><span class="month-count"></span></summary>
+      <ul class="post-list">
+        {% assign first_month = false %}
+      {% endif %}
+      {% if post.categories contains "arxiv" %}
+        {% assign pcat = "arxiv" %}
+      {% elsif post.categories contains "daily" %}
+        {% assign pcat = "daily" %}
+      {% else %}
+        {% assign pcat = "other" %}
+      {% endif %}
+        <li data-cat="{{ pcat }}" data-text="{{ post.title | append: ' ' | append: post_date | downcase | escape }}">
+          {% for cat in post.categories %}
+            {% if cat == "arxiv" %}
+              <span class="cat cat-arxiv">arxiv</span>
+            {% elsif cat == "daily" %}
+              <span class="cat cat-daily">daily</span>
+            {% else %}
+              <span class="cat cat-other">{{ cat }}</span>
+            {% endif %}
+          {% endfor %}
+          <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+        </li>
     {% endfor %}
-  </ul>
+    {% if month_open %}
+      </ul>
+    </details>
+    {% endif %}
+    <p id="empty-msg" class="empty-msg">該当する記事はありません。</p>
+  </main>
+
+  <script>
+    let _cat = 'all';
+
+    function setCat(cat, btn) {
+      _cat = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyArchiveFilter();
+    }
+
+    function applyArchiveFilter() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const filtering = _cat !== 'all' || q !== '';
+      let totalVisible = 0;
+
+      document.querySelectorAll('.month-group').forEach(group => {
+        let count = 0;
+        group.querySelectorAll('.post-list li').forEach(li => {
+          const catOk = _cat === 'all' || li.dataset.cat === _cat;
+          const qOk = q === '' || (li.dataset.text || '').includes(q);
+          const show = catOk && qOk;
+          li.style.display = show ? '' : 'none';
+          if (show) count++;
+        });
+        group.querySelector('.month-count').textContent = count + '件';
+        group.style.display = count > 0 ? '' : 'none';
+        if (filtering) {
+          group.open = count > 0;
+        } else {
+          group.open = group.dataset.defaultOpen === '1';
+        }
+        totalVisible += count;
+      });
+
+      document.getElementById('empty-msg').style.display = totalVisible === 0 ? 'block' : 'none';
+    }
+
+    applyArchiveFilter();
+  </script>
 </body>
 </html>

@@ -13,9 +13,11 @@ Claude Code 不要 - RSS/API から直接データ取得してJekyll Markdownを
 """
 import html
 import json
+import math
 import os
 import re
 import sys
+import threading
 import time
 import urllib.parse
 from defusedxml import ElementTree as ET
@@ -206,7 +208,6 @@ ALLOWED_DOMAINS = {
     "hn.algolia.com", "news.ycombinator.com",
     "api-free.deepl.com", "api.deepl.com",
     "yuji.software",
-    "yashikota.github.io",
 }
 
 
@@ -219,28 +220,40 @@ def is_allowed_url(url: str) -> bool:
         return False
 
 
-def _session() -> requests.Session:
-    s = requests.Session()
-    retry = Retry(total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504])
-    s.mount("https://", HTTPAdapter(max_retries=retry))
-    repo_url = os.environ.get("REPO_URL", "https://github.com/news-claw")
-    headers = {"User-Agent": f"news-claw/1.0 (+{repo_url})"}
-    if QIITA_TOKEN:
-        headers["Authorization"] = f"Bearer {QIITA_TOKEN}"
-    s.headers.update(headers)
-    return s
+_thread_local = threading.local()
 
-SESSION = _session()
+
+def _get_session() -> requests.Session:
+    """スレッドローカルな HTTP セッション（認証ヘッダは絶対にデフォルト設定しない）"""
+    s = getattr(_thread_local, "session", None)
+    if s is None:
+        s = requests.Session()
+        retry = Retry(total=3, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504])
+        s.mount("https://", HTTPAdapter(max_retries=retry))
+        repo_url = os.environ.get("REPO_URL", "https://github.com/news-claw")
+        s.headers.update({"User-Agent": f"news-claw/1.0 (+{repo_url})"})
+        _thread_local.session = s
+    return s
 
 
 def get(url: str, timeout: int = 20, **kwargs) -> Optional[requests.Response]:
     try:
-        r = SESSION.get(url, timeout=timeout, **kwargs)
+        r = _get_session().get(url, timeout=timeout, **kwargs)
         r.raise_for_status()
         return r
     except Exception as e:
         print(f"  fetch error [{url[:70]}]: {e}", file=sys.stderr)
         return None
+
+
+def get_qiita_api(url: str, timeout: int = 20) -> Optional[requests.Response]:
+    """Qiita API 専用 GET。qiita.com (https) 宛の場合のみ QIITA_TOKEN を付与する"""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or (parsed.hostname or "") != "qiita.com":
+        print(f"  blocked non-qiita URL for token request: {url[:70]}", file=sys.stderr)
+        return None
+    headers = {"Authorization": f"Bearer {QIITA_TOKEN}"} if QIITA_TOKEN else None
+    return get(url, timeout=timeout, headers=headers)
 
 
 # --- RSS パーサー ---
@@ -343,7 +356,7 @@ def translate_deepl(text: str) -> str:
         return ""
     truncated = text[:500]
     try:
-        resp = SESSION.post(
+        resp = _get_session().post(
             f"{DEEPL_API_BASE}/v2/translate",
             headers={"Authorization": f"DeepL-Auth-Key {DEEPL_AUTH_KEY}"},
             data={"text": truncated, "target_lang": "JA"},
@@ -403,19 +416,18 @@ def collect_zenn() -> list[dict]:
             return []
         return [p for a in r.json().get("articles", []) if (p := _parse(a))]
 
-    # Techs + Ideas（デイリートレンド）
-    for atype in ("tech", "idea"):
+    def fetch_type(atype: str) -> list[dict]:
         r = get(f"https://zenn.dev/api/articles?order=weekly&count=50&article_type={atype}")
-        if r:
-            for a in r.json().get("articles", []):
-                p = _parse(a)
-                if p and p["url"] not in seen:
-                    seen.add(p["url"])
-                    articles.append(p)
+        if not r:
+            return []
+        return [p for a in r.json().get("articles", []) if (p := _parse(a))]
 
+    # Techs + Ideas + トピック別を並列取得（重複排除はメインスレッドで順序維持）
     with ThreadPoolExecutor(max_workers=6) as ex:
-        for items in ex.map(fetch_topic, ZENN_TOPICS):
-            for item in items:
+        type_futures = [ex.submit(fetch_type, atype) for atype in ("tech", "idea")]
+        topic_futures = [ex.submit(fetch_topic, topic) for topic in ZENN_TOPICS]
+        for fut in type_futures + topic_futures:
+            for item in fut.result():
                 if item["url"] not in seen:
                     seen.add(item["url"])
                     articles.append(item)
@@ -445,22 +457,25 @@ def collect_qiita() -> list[dict]:
                 item["meta"].setdefault("author", "")
                 trend_articles.append(item)
 
-    # トレンド記事のlikes_countをAPI経由で補完
-    for a in trend_articles:
-        if not is_allowed_url(a["url"]):
-            continue
+    # トレンド記事のlikes_countをAPI経由で並列補完
+    def enrich_trend(a: dict) -> None:
+        if (urlparse(a["url"]).hostname or "") != "qiita.com":
+            return
         # URLからitem_idを抽出: https://qiita.com/user/items/XXXXX → XXXXX
         parts = a["url"].rstrip("/").split("/")
         if len(parts) >= 2 and parts[-2] == "items":
             item_id = parts[-1]
             if not re.fullmatch(r'[a-zA-Z0-9_-]+', item_id):
-                continue
-            r2 = get(f"https://qiita.com/api/v2/items/{item_id}")
+                return
+            r2 = get_qiita_api(f"https://qiita.com/api/v2/items/{item_id}")
             if r2:
                 data = r2.json()
                 a["meta"]["likes"] = data.get("likes_count", 0) or 0
                 a["meta"]["author"] = (data.get("user") or {}).get("id", "")
                 a["date"] = (data.get("created_at") or "")[:10]
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(enrich_trend, trend_articles))
 
     # タグ別でトレンドに載らない専門記事も補完
     since = (datetime.now(JST) - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -468,7 +483,7 @@ def collect_qiita() -> list[dict]:
     def fetch_tag(tag: str) -> list[dict]:
         encoded = urllib.parse.quote(tag)
         url = f"https://qiita.com/api/v2/items?per_page=15&query=tag:{encoded}+created:>={since}+stocks:>3"
-        r = get(url)
+        r = get_qiita_api(url)
         if not r:
             return []
         result = []
@@ -665,8 +680,7 @@ CSS = """<style>
 .sort-btn { padding: 3px 11px; border: 1px solid #ccc; border-radius: 20px; cursor: pointer;
   font-size: 0.75rem; font-weight: 700; background: #fff; color: #666; transition: all 0.15s; }
 .sort-btn.active { background: #333; color: #fff; border-color: #333; }
-.tab-pane { display: none; }
-.tab-pane.active { display: block; }
+.mode-single .src-wrap { display: none; }
 .item { padding: 8px 0; border-bottom: 1px solid #eee; }
 .item-title { font-size: 0.95rem; font-weight: 600; }
 .item-title a, .item-title a:visited { color: #2a7ae2 !important; text-decoration: none; }
@@ -708,10 +722,12 @@ def build_filter_bar(articles: list[dict]) -> str:
 
 
 SWITCH_JS = """<script>
+let _tab = 'zenn';
 let _sort = 'latest';
 let _onlyNew = false;
 const _genres = new Set();
 const isNew = it => (it.dataset.tags || '').split(' ').includes('new');
+const matchesTab = it => _tab === 'all' || it.dataset.source === _tab;
 
 function toggleNew(btn) {
   _onlyNew = !_onlyNew;
@@ -728,58 +744,80 @@ function toggleGenre(btn) {
 
 // NEW と分野は AND、分野同士は OR。分野の絞り込みは ALL タブだけに効かせる
 function applyFilter() {
-  document.querySelectorAll('.item').forEach(it => {
+  const list = document.getElementById('item-list');
+  const allItems = Array.from(list.querySelectorAll('.item'));
+  let newInTab = 0;
+  allItems.forEach(it => {
     const tags = (it.dataset.tags || '').split(' ');
-    const inAll = it.parentElement.id === 'tab-all';
-    const ok = (!_onlyNew || tags.includes('new'))
-      && (!inAll || _genres.size === 0 || [..._genres].some(g => tags.includes(g)));
+    const inTab = matchesTab(it);
+    if (inTab && tags.includes('new')) newInTab++;
+    const ok = inTab
+      && (!_onlyNew || tags.includes('new'))
+      && (_tab !== 'all' || _genres.size === 0 || [..._genres].some(g => tags.includes(g)));
     it.style.display = ok ? '' : 'none';
   });
-  const pane = document.querySelector('.tab-pane.active');
-  document.querySelector('#toggle-new .cnt').textContent = pane.querySelectorAll('.item[data-tags~="new"]').length;
-  const all = document.getElementById('tab-all');
+  document.querySelector('#toggle-new .cnt').textContent = newInTab;
   document.querySelectorAll('.filter-btn').forEach(b => {
     const sel = '.item[data-tags~="' + b.dataset.tag + '"]' + (_onlyNew ? '[data-tags~="new"]' : '');
-    const n = all.querySelectorAll(sel).length;
+    const n = list.querySelectorAll(sel).length;
     b.querySelector('.cnt').textContent = n;
     b.classList.toggle('empty', n === 0);
   });
   const div = document.getElementById('new-divider');
-  div.style.display = (!_onlyNew && div.dataset.boundary === '1') ? '' : 'none';
+  if (_tab === 'all' && !_onlyNew) {
+    const visible = allItems.filter(it => it.style.display !== 'none');
+    const firstOld = visible.find(it => !isNew(it));
+    if (firstOld && visible.some(isNew)) {
+      list.insertBefore(div, firstOld);
+      div.style.display = '';
+    } else {
+      div.style.display = 'none';
+    }
+  } else {
+    div.style.display = 'none';
+  }
 }
 
-// ALL は NEW を先頭に並べ、NEW とそれ以外の境目に区切り線を置く
-function sortPane(pane, mode) {
-  const all = pane.id === 'tab-all';
-  const items = Array.from(pane.querySelectorAll('.item'));
+// ALL は NEW を先頭に並べ、Hotness はソース横断の正規化スコア(data-hotness)で比較する
+function sortList() {
+  const list = document.getElementById('item-list');
+  const all = _tab === 'all';
+  const items = Array.from(list.querySelectorAll('.item'));
   items.sort((a, b) => {
     if (all && isNew(a) !== isNew(b)) return isNew(a) ? -1 : 1;
-    return mode === 'latest'
-      ? (b.dataset.date || '').localeCompare(a.dataset.date || '')
-      : parseInt(b.dataset.count || '0') - parseInt(a.dataset.count || '0');
+    if (_sort === 'latest') {
+      const dc = (b.dataset.date || '').localeCompare(a.dataset.date || '');
+      if (dc !== 0) return dc;
+      return all
+        ? parseInt(b.dataset.hotness || '0') - parseInt(a.dataset.hotness || '0')
+        : parseInt(b.dataset.count || '0') - parseInt(a.dataset.count || '0');
+    }
+    if (all) {
+      const hc = parseInt(b.dataset.hotness || '0') - parseInt(a.dataset.hotness || '0');
+      if (hc !== 0) return hc;
+      const cc = parseInt(b.dataset.count || '0') - parseInt(a.dataset.count || '0');
+      if (cc !== 0) return cc;
+      return (b.dataset.date || '').localeCompare(a.dataset.date || '');
+    }
+    const cc = parseInt(b.dataset.count || '0') - parseInt(a.dataset.count || '0');
+    if (cc !== 0) return cc;
+    return (b.dataset.date || '').localeCompare(a.dataset.date || '');
   });
-  items.forEach(item => pane.appendChild(item));
-  if (all) {
-    const div = document.getElementById('new-divider');
-    const first = items.find(it => !isNew(it));
-    div.dataset.boundary = (first && items.some(isNew)) ? '1' : '0';
-    if (first) pane.insertBefore(div, first);
-  }
+  items.forEach(item => list.appendChild(item));
 }
 
 function setSort(mode, btn) {
   _sort = mode;
   document.querySelectorAll('.sort-btn[data-sort]').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const active = document.querySelector('.tab-pane.active');
-  if (active) sortPane(active, mode);
+  sortList();
+  applyFilter();
 }
 
 function switchTab(id, btn) {
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  _tab = id;
+  document.getElementById('item-list').classList.toggle('mode-single', id !== 'all');
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  const pane = document.getElementById('tab-' + id);
-  pane.classList.add('active');
   btn.classList.add('active');
   const btnL = document.getElementById('sort-latest');
   const btnH = document.getElementById('sort-hotness');
@@ -790,12 +828,12 @@ function switchTab(id, btn) {
     setSort('latest', btnL);
   } else {
     btnH.style.display = '';
-    sortPane(pane, _sort);
+    sortList();
+    applyFilter();
   }
-  applyFilter();
 }
 
-sortPane(document.getElementById('tab-all'), _sort);
+sortList();
 applyFilter();
 </script>"""
 
@@ -835,18 +873,35 @@ def load_previous_urls(today: str) -> set[str]:
     return set()
 
 
-def render_pane(tab_id: str, items: list[list[str]]) -> list[str]:
-    active = " active" if tab_id == "zenn" else ""
-    lines = [f'<div id="tab-{tab_id}" class="tab-pane{active}">']
-    for item in items:
-        lines += item
-    if tab_id == "all":
-        lines.append('<div id="new-divider" class="new-divider">ここから前回までの記事</div>')
-    lines.append("</div>")
-    return lines
+def assign_hotness(articles: list[dict], count_key: str) -> None:
+    """ソース内の順位と対数相対値から 0〜1000 の正規化スコアを付与する"""
+    if not count_key:
+        for a in articles:
+            a["hotness"] = 0
+        return
+    positive = [a for a in articles if (a["meta"].get(count_key, 0) or 0) > 0]
+    for a in articles:
+        a["hotness"] = 0
+    if not positive:
+        return
+    positive.sort(key=lambda a: a["meta"].get(count_key, 0) or 0, reverse=True)
+    n = len(positive)
+    max_c = positive[0]["meta"].get(count_key, 0) or 0
+    i = 0
+    while i < n:
+        c = positive[i]["meta"].get(count_key, 0) or 0
+        j = i
+        while j < n and (positive[j]["meta"].get(count_key, 0) or 0) == c:
+            j += 1
+        rank_score = (n - 1 - i) / (n - 1) if n > 1 else 1.0
+        rel_score = math.log1p(c) / math.log1p(max_c) if max_c > 0 else 0.0
+        score = max(1, round((0.6 * rank_score + 0.4 * rel_score) * 1000))
+        for k in range(i, j):
+            positive[k]["hotness"] = score
+        i = j
 
 
-def standard_item(a: dict, count_icon: str, count_key: str, source: str = "") -> list[str]:
+def standard_item(a: dict, count_icon: str, count_key: str, source_id: str, source_label: str) -> list[str]:
     title  = esc(a["title"])
     url    = safe_href(a["url"])
     date   = a.get("date", "")[5:10]
@@ -855,17 +910,17 @@ def standard_item(a: dict, count_icon: str, count_key: str, source: str = "") ->
     ts     = tag_spans(a.get("tags", ["other"]))
     count_str  = f"{count_icon} {count}" if (count_icon and count) else ""
     author_str = f"@{author}" if author else ""
-    src_str    = f'<span class="src">{source}</span>' if source else ""
-    meta_parts = [p for p in [src_str, date, count_str, author_str] if p] + [ts]
+    src_wrap   = f'<span class="src-wrap"><span class="src">{source_label}</span> &nbsp; </span>'
+    meta_parts = [p for p in [date, count_str, author_str] if p] + [ts]
     return [
-        f'<div class="item" data-date="{a.get("date","")}" data-count="{count}" data-tags="{data_tags(a)}">',
+        f'<div class="item" data-source="{source_id}" data-date="{a.get("date","")}" data-count="{count}" data-hotness="{a.get("hotness", 0)}" data-tags="{data_tags(a)}">',
         f'  <div class="item-title"><a href="{url}" target="_blank" rel="noopener">{title}</a></div>',
-        f'  <div class="item-meta">{" &nbsp; ".join(meta_parts)}</div>',
+        f'  <div class="item-meta">{src_wrap}{" &nbsp; ".join(meta_parts)}</div>',
         "</div>",
     ]
 
 
-def hn_item(a: dict, source: str = "") -> list[str]:
+def hn_item(a: dict, source_id: str, source_label: str) -> list[str]:
     title    = esc(a["title"])
     title_ja = esc(a["meta"].get("title_ja", ""))
     url      = safe_href(a["url"])
@@ -873,12 +928,12 @@ def hn_item(a: dict, source: str = "") -> list[str]:
     cmts     = a["meta"].get("comments", 0)
     date     = a.get("date", "")[5:10]
     ts       = tag_spans(a.get("tags", ["other"]))
-    src_str  = f'<span class="src">{source}</span>' if source else ""
-    meta_parts = [p for p in [src_str, date, f"🔥 {pts}" if pts else "", f"💬 {cmts}" if cmts else ""] if p] + [ts]
+    src_wrap = f'<span class="src-wrap"><span class="src">{source_label}</span> &nbsp; </span>'
+    meta_parts = [p for p in [date, f"🔥 {pts}" if pts else "", f"💬 {cmts}" if cmts else ""] if p] + [ts]
     lines = [
-        f'<div class="item" data-date="{a.get("date","")}" data-count="{pts}" data-tags="{data_tags(a)}">',
+        f'<div class="item" data-source="{source_id}" data-date="{a.get("date","")}" data-count="{pts}" data-hotness="{a.get("hotness", 0)}" data-tags="{data_tags(a)}">',
         f'  <div class="item-title"><a href="{url}" target="_blank" rel="noopener">{title}</a></div>',
-        f'  <div class="item-meta">{" &nbsp; ".join(meta_parts)}</div>',
+        f'  <div class="item-meta">{src_wrap}{" &nbsp; ".join(meta_parts)}</div>',
     ]
     if title_ja:
         lines += [
@@ -899,7 +954,7 @@ def main():
     now = datetime.now(JST)
     date_label = now.strftime("%Y-%m-%d")
     time_label = now.strftime("%H:%M")
-    timestamp  = now.strftime("%Y-%m-%d-%H-%M")
+    build_id   = now.strftime("%Y%m%d%H%M%S")
 
     print("収集開始...")
 
@@ -958,6 +1013,17 @@ def main():
 
     all_articles = (zenn_articles + qiita_articles + hatena_articles
                     + blog_articles + hn_articles + slides_articles)
+    if not all_articles:
+        print("エラー: 取得できた記事が 0 件のため保存を中止します", file=sys.stderr)
+        sys.exit(1)
+
+    assign_hotness(zenn_articles, "likes")
+    assign_hotness(qiita_articles, "likes")
+    assign_hotness(hatena_articles, "bookmarks")
+    assign_hotness(blog_articles, "bookmarks")
+    assign_hotness(hn_articles, "points")
+    assign_hotness(slides_articles, "")
+
     prev_urls = load_previous_urls(date_label)
     for a in all_articles:
         a["is_new"] = _strip_utm(a["url"]) not in prev_urls
@@ -979,17 +1045,19 @@ def main():
     ]
 
     sources = [
-        ("zenn",   "Zenn",   zenn_articles,   lambda a, src="": standard_item(a, "❤️", "likes", src)),
-        ("qiita",  "Qiita",  qiita_articles,  lambda a, src="": standard_item(a, "👍", "likes", src)),
-        ("hatena", "はてな", hatena_articles, lambda a, src="": standard_item(a, "🔖", "bookmarks", src)),
-        ("blog",   "Blog",   blog_articles,   lambda a, src="": standard_item(a, "🔖", "bookmarks", src)),
+        ("zenn",   "Zenn",   zenn_articles,   lambda a, sid, sl: standard_item(a, "❤️", "likes", sid, sl)),
+        ("qiita",  "Qiita",  qiita_articles,  lambda a, sid, sl: standard_item(a, "👍", "likes", sid, sl)),
+        ("hatena", "はてな", hatena_articles, lambda a, sid, sl: standard_item(a, "🔖", "bookmarks", sid, sl)),
+        ("blog",   "Blog",   blog_articles,   lambda a, sid, sl: standard_item(a, "🔖", "bookmarks", sid, sl)),
         ("hn",     "HN",     hn_articles,     hn_item),
-        ("slides", "Slides", slides_articles, lambda a, src="": standard_item(a, "", "", src)),
+        ("slides", "Slides", slides_articles, lambda a, sid, sl: standard_item(a, "", "", sid, sl)),
     ]
-    for tab_id, _, arts, item_fn in sources:
-        lines += render_pane(tab_id, [item_fn(a) for a in by_latest(arts)])
-        lines += [""]
-    lines += render_pane("all", [item_fn(a, label) for _, label, arts, item_fn in sources for a in by_latest(arts)])
+    lines.append('<div id="item-list" class="mode-single">')
+    for tab_id, label, arts, item_fn in sources:
+        for a in by_latest(arts):
+            lines += item_fn(a, tab_id, label)
+    lines.append('<div id="new-divider" class="new-divider" style="display:none;">ここから前回までの記事</div>')
+    lines.append("</div>")
     lines += [
         "",
         '<div id="credit-slides" class="item-meta" style="margin-top:12px;display:none;">',
@@ -1001,22 +1069,26 @@ def main():
         "",
         SWITCH_JS,
         "",
+        f"<!-- build-id: {build_id} -->",
+        "",
     ]
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUTPUT_DIR / f"{timestamp}-neta-trend.md"
+    out_path = OUTPUT_DIR / f"{date_label}-neta-trend.md"
     out_path.write_text("\n".join(lines), encoding="utf-8")
     print(f"保存: {out_path}")
     if deepl_chars_used:
         print(f"  DeepL消費文字数: {deepl_chars_used:,} 文字")
 
-    # Slack通知用URLをファイルに書き出す
+    # Slack通知用メタ情報をファイルに書き出す
     date_path = now.strftime("%Y/%m/%d")
-    time_slug = now.strftime("%H-%M")
     site_url = os.environ.get("SITE_URL", "https://canon-so8.github.io/news-claw")
-    page_url = f"{site_url}/daily/{date_path}/{time_slug}-neta-trend/"
+    page_url = f"{site_url}/daily/{date_path}/neta-trend/"
     try:
-        Path("/tmp/daily_url.txt").write_text(page_url)
+        Path("/tmp/daily_meta.json").write_text(
+            json.dumps({"url": page_url, "build_id": build_id}),
+            encoding="utf-8",
+        )
     except Exception:
         pass
     return str(out_path)

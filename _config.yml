@@ -15,6 +15,7 @@ timezone: Asia/Tokyo
 
 exclude:
   - docs/
+  - cache/
 
 minima:
   skin: dark

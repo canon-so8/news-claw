@@ -7,9 +7,27 @@ on:
         description: "Slack送信時刻(JST HH:MM)。この10分前以内に準備できたら時刻ちょうどまで待つ"
         required: false
         default: "12:00"
+      slack_target:
+        description: "Slack通知先 (prod: 本番 / test: テスト / none: 通知なし)"
+        required: false
+        type: choice
+        default: "prod"
+        options:
+          - prod
+          - test
+          - none
+      skip_holiday_check:
+        description: "祝日チェックをスキップして強制実行"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: collect-trends
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -17,17 +35,81 @@ jobs:
     steps:
       - name: Check if today is a Japanese holiday
         id: holiday
+        env:
+          SKIP_HOLIDAY_CHECK: ${{ inputs.skip_holiday_check }}
         run: |
+          if [ "$SKIP_HOLIDAY_CHECK" = "true" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "祝日チェックをスキップして実行します"
+            exit 0
+          fi
           TODAY=$(TZ=Asia/Tokyo date +'%Y-%m-%d')
-          HOLIDAYS=$(curl -sf https://holidays-jp.github.io/api/v1/date.json || echo "")
-          if [ -z "$HOLIDAYS" ]; then
-            echo "skip=true" >> $GITHUB_OUTPUT
-            echo "⚠ 祝日API取得失敗 → 安全のためスキップ: $TODAY"
-          elif echo "$HOLIDAYS" | TODAY="$TODAY" python3 -c "import sys,json,os; d=json.load(sys.stdin); h=d.get(os.environ['TODAY'],''); print(h); exit(0 if not h else 1)"; then
-            echo "skip=false" >> $GITHUB_OUTPUT
+          HOLIDAYS=$(curl -sf --max-time 15 --retry 2 --retry-delay 3 https://holidays-jp.github.io/api/v1/date.json || echo "")
+          if [ -n "$HOLIDAYS" ]; then
+            if echo "$HOLIDAYS" | TODAY="$TODAY" python3 -c "import sys,json,os; d=json.load(sys.stdin); h=d.get(os.environ['TODAY'],''); print(h); exit(0 if not h else 1)"; then
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "祝日のためスキップ: $TODAY"
+            fi
           else
-            echo "skip=true" >> $GITHUB_OUTPUT
-            echo "祝日のためスキップ: $TODAY"
+            echo "::warning::祝日API取得失敗のためローカル判定にフォールバックします: $TODAY"
+            if TODAY="$TODAY" python3 - <<'EOF'
+          import os
+          from datetime import date, timedelta
+
+          def nth_monday(year: int, month: int, n: int) -> date:
+              d = date(year, month, 1)
+              offset = (0 - d.weekday()) % 7
+              return d + timedelta(days=offset + 7 * (n - 1))
+
+          def jp_holidays(year: int) -> set[date]:
+              base = {
+                  date(year, 1, 1),   # 元日
+                  nth_monday(year, 1, 2),   # 成人の日
+                  date(year, 2, 11),  # 建国記念の日
+                  date(year, 2, 23),  # 天皇誕生日
+                  date(year, 3, int(20.8431 + 0.242194 * (year - 1980)) - int((year - 1980) / 4)),  # 春分の日
+                  date(year, 4, 29),  # 昭和の日
+                  date(year, 5, 3),   # 憲法記念日
+                  date(year, 5, 4),   # みどりの日
+                  date(year, 5, 5),   # こどもの日
+                  nth_monday(year, 7, 3),   # 海の日
+                  date(year, 8, 11),  # 山の日
+                  nth_monday(year, 9, 3),   # 敬老の日
+                  date(year, 9, int(23.2488 + 0.242194 * (year - 1980)) - int((year - 1980) / 4)),  # 秋分の日
+                  nth_monday(year, 10, 2),  # スポーツの日
+                  date(year, 11, 3),  # 文化の日
+                  date(year, 11, 23), # 勤労感謝の日
+              }
+              # 国民の休日（祝日に挟まれた平日）
+              holidays = set(base)
+              d = date(year, 1, 2)
+              end = date(year, 12, 30)
+              while d <= end:
+                  if d not in base and (d - timedelta(days=1)) in base and (d + timedelta(days=1)) in base:
+                      holidays.add(d)
+                  d += timedelta(days=1)
+              # 振替休日（祝日が日曜の場合、以降の最初の非祝日）
+              for h in sorted(base):
+                  if h.weekday() == 6:
+                      sub = h + timedelta(days=1)
+                      while sub in holidays:
+                          sub += timedelta(days=1)
+                      holidays.add(sub)
+              return holidays
+
+          today = date.fromisoformat(os.environ["TODAY"])
+          is_holiday = today in jp_holidays(today.year)
+          print(f"ローカル祝日判定: {today} -> {'祝日' if is_holiday else '平日'}")
+          raise SystemExit(1 if is_holiday else 0)
+          EOF
+            then
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "祝日のためスキップ: $TODAY"
+            fi
           fi
 
       - uses: actions/checkout@v4
@@ -49,10 +131,12 @@ jobs:
         run: |
           url=$(grep '^url:' _config.yml | sed 's/url: *"\(.*\)"/\1/')
           baseurl=$(grep '^baseurl:' _config.yml | sed 's/baseurl: *"\(.*\)"/\1/')
-          echo "site_url=${url}${baseurl}" >> $GITHUB_OUTPUT
+          echo "site_url=${url}${baseurl}" >> "$GITHUB_OUTPUT"
 
       - name: Collect HF Papers
+        id: collect_hf
         if: steps.holiday.outputs.skip != 'true'
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REPO_URL: https://github.com/${{ github.repository }}
@@ -60,7 +144,9 @@ jobs:
         run: python scripts/collect_hf_papers.py
 
       - name: Collect Daily News
+        id: collect_daily
         if: steps.holiday.outputs.skip != 'true'
+        continue-on-error: true
         env:
           DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
           DEEPL_ENABLED: ${{ vars.DEEPL_ENABLED }}
@@ -70,61 +156,116 @@ jobs:
         run: python scripts/collect_daily_news.py
 
       - name: Commit and push
-        if: steps.holiday.outputs.skip != 'true'
+        if: steps.holiday.outputs.skip != 'true' && (steps.collect_hf.outcome == 'success' || steps.collect_daily.outcome == 'success')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add _posts/
-          git diff --cached --quiet && echo "変更なし" || git commit -m "trend: $(date +'%Y-%m-%d %H:%M' -d '+9 hours')"
-          git push
+          git add _posts/ cache/
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "trend: $(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M')"
+            git pull --rebase origin main
+            git push
+          fi
 
       - name: Notify Slack
-        if: success() && steps.holiday.outputs.skip != 'true'
+        if: steps.holiday.outputs.skip != 'true' && (steps.collect_hf.outcome == 'success' || steps.collect_daily.outcome == 'success')
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
-          # この時刻(JST)の10分前以内に準備できたら、時刻ちょうどまで待ってから送る
+          SLACK_TEST_CHANNEL_ID: ${{ secrets.SLACK_TEST_CHANNEL_ID }}
+          SLACK_TARGET: ${{ inputs.slack_target || 'prod' }}
           NOTIFY_AT_JST: ${{ inputs.notify_at || '12:00' }}
+          COLLECT_HF_OUTCOME: ${{ steps.collect_hf.outcome }}
+          COLLECT_DAILY_OUTCOME: ${{ steps.collect_daily.outcome }}
         run: |
           python -u - <<'EOF'
-          import json, urllib.request, os, time
+          import json, os, time, urllib.request
+          from datetime import datetime, timedelta, timezone
           from pathlib import Path
-          from datetime import datetime, timezone, timedelta
+
+          slack_target = os.environ.get("SLACK_TARGET", "prod").strip().lower()
+          if slack_target == "none":
+              print("SLACK_TARGET=none のため通知をスキップ。")
+              raise SystemExit(0)
 
           token = os.environ.get("SLACK_BOT_TOKEN", "")
           if not token:
               print("SLACK_BOT_TOKEN未設定。スキップ。")
-              exit(0)
+              raise SystemExit(0)
 
-          def post(text):
-              channel = os.environ.get("SLACK_CHANNEL_ID", "")
+          if slack_target == "test":
+              channel = os.environ.get("SLACK_TEST_CHANNEL_ID", "").strip()
+              if not channel:
+                  print("::warning::SLACK_TEST_CHANNEL_ID未設定のためテスト通知をスキップします（本番チャンネルへは送信しません）。")
+                  raise SystemExit(0)
+          else:
+              channel = os.environ.get("SLACK_CHANNEL_ID", "").strip()
               if not channel:
                   print("SLACK_CHANNEL_ID未設定。スキップ。")
-                  return
+                  raise SystemExit(0)
+
+          def post(text: str) -> None:
               data = json.dumps({"channel": channel, "text": text}).encode("utf-8")
               req = urllib.request.Request(
                   "https://slack.com/api/chat.postMessage",
                   data=data,
-                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=utf-8"}
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Content-Type": "application/json; charset=utf-8",
+                  },
               )
-              print(json.loads(urllib.request.urlopen(req).read()).get("ok"))
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  res = json.loads(resp.read().decode("utf-8"))
+              if not res.get("ok"):
+                  raise RuntimeError(f"Slack API error: {res}")
+              print(f"Slack送信成功 ({slack_target})")
 
-          def wait_for_url(url, label):
+          def load_meta(path_str: str) -> dict | None:
+              p = Path(path_str)
+              if not p.exists():
+                  return None
+              try:
+                  meta = json.loads(p.read_text(encoding="utf-8"))
+                  return meta if meta.get("url") else None
+              except Exception as e:
+                  print(f"メタ情報読み込み失敗 ({path_str}): {e}")
+                  return None
+
+          def wait_for_targets(targets: list[tuple[str, dict]]) -> None:
+              pending = list(targets)
               for i in range(30):
-                  try:
-                      if urllib.request.urlopen(url).getcode() == 200:
-                          print(f'{label} ビルド完了確認（{(i+1)*10}秒）')
-                          return True
-                  except:
-                      pass
-                  print(f'{label} ビルド待機中... ({(i+1)*10}秒経過)')
-                  time.sleep(10)
-              print(f'{label} タイムアウト。そのまま送信します。')
-              return False
+                  still_pending = []
+                  for label, meta in pending:
+                      url = meta["url"]
+                      build_id = meta.get("build_id", "")
+                      sep = "&" if "?" in url else "?"
+                      check_url = f"{url}{sep}_={int(time.time())}"
+                      req = urllib.request.Request(check_url, headers={"Cache-Control": "no-cache"})
+                      try:
+                          with urllib.request.urlopen(req, timeout=15) as resp:
+                              if resp.getcode() == 200:
+                                  body = resp.read().decode("utf-8", errors="ignore")
+                                  if not build_id or build_id in body:
+                                      print(f"{label} 反映確認完了（{(i+1)*10}秒）")
+                                      continue
+                      except Exception:
+                          pass
+                      still_pending.append((label, meta))
+                  if not still_pending:
+                      return
+                  pending = still_pending
+                  labels = ", ".join(lb for lb, _ in pending)
+                  print(f"{labels} ビルド待機中... ({(i+1)*10}秒経過)")
+                  if i < 29:
+                      time.sleep(10)
+              labels = ", ".join(lb for lb, _ in pending)
+              print(f"{labels} タイムアウト。そのまま送信します。")
 
           JST = timezone(timedelta(hours=9))
 
-          def wait_until_notify_time():
+          def wait_until_notify_time() -> None:
               hh, mm = map(int, os.environ.get("NOTIFY_AT_JST", "12:00").split(":"))
               now = datetime.now(JST)
               target = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
@@ -138,17 +279,30 @@ jobs:
 
           date_str = datetime.now(JST).strftime("%Y-%m-%d")
 
-          daily_url = Path("/tmp/daily_url.txt").read_text().strip() if Path("/tmp/daily_url.txt").exists() else ""
-          hf_url    = Path("/tmp/hf_url.txt").read_text().strip()    if Path("/tmp/hf_url.txt").exists()    else ""
+          targets: list[tuple[str, dict]] = []
+          if os.environ.get("COLLECT_DAILY_OUTCOME") == "success":
+              daily_meta = load_meta("/tmp/daily_meta.json")
+              if daily_meta:
+                  targets.append(("ニュース", daily_meta))
+          if os.environ.get("COLLECT_HF_OUTCOME") == "success":
+              hf_meta = load_meta("/tmp/hf_meta.json")
+              if hf_meta:
+                  targets.append(("トレンド論文", hf_meta))
 
-          if daily_url:
-              wait_for_url(daily_url, "ニュース")
-          if hf_url:
-              wait_for_url(hf_url, "トレンド論文")
-          wait_until_notify_time()
-          if daily_url:
-              post(f"<{daily_url}|{date_str} : ニュース>")
-          if hf_url:
-              post(f"<{hf_url}|{date_str} : トレンド論文>")
+          if not targets:
+              print("送信対象なし。スキップ。")
+              raise SystemExit(0)
+
+          wait_for_targets(targets)
+          if slack_target == "prod":
+              wait_until_notify_time()
+          for label, meta in targets:
+              post(f"<{meta['url']}|{date_str} : {label}>")
           print(f"送信完了 {datetime.now(JST):%H:%M:%S}")
           EOF
+
+      - name: Report partial collection failure
+        if: steps.holiday.outputs.skip != 'true' && (steps.collect_hf.outcome == 'failure' || steps.collect_daily.outcome == 'failure')
+        run: |
+          echo "::error::収集ステップの一部または全部が失敗しました (hf=${{ steps.collect_hf.outcome }}, daily=${{ steps.collect_daily.outcome }})"
+          exit 1
