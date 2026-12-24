@@ -102,7 +102,8 @@ class GeminiBatchClient:
         schema: dict,
         required_keys: list[str],
         expected_len: int,
-    ) -> list[dict[str, str]] | None:
+        list_keys: list[str] | None = None,
+    ) -> list[dict] | None:
         config = {
             "temperature": 0.3,
             "responseMimeType": "application/json",
@@ -125,19 +126,30 @@ class GeminiBatchClient:
             if resp.status_code == 400 and "thinkingConfig" in config and "thinking" in resp.text.lower():
                 print(f"  [WARN] {model}: thinkingConfig 非対応のため外して再試行", file=sys.stderr)
                 self.no_thinking_models.add(model)
-                return self._request_once(model, prompt_text, schema, required_keys, expected_len)
+                return self._request_once(
+                    model, prompt_text, schema, required_keys, expected_len, list_keys=list_keys
+                )
             if resp.status_code == 200:
                 text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
                 result = json.loads(text)
+                lkeys = list_keys or []
                 if (
                     isinstance(result, list)
                     and len(result) == expected_len
                     and all(
-                        isinstance(r, dict) and all(str(r.get(k, "")).strip() for k in required_keys)
+                        isinstance(r, dict)
+                        and all(str(r.get(k, "")).strip() for k in required_keys)
+                        and all(isinstance(r.get(k), list) for k in lkeys)
                         for r in result
                     )
                 ):
-                    return [{k: " ".join(str(r[k]).split()) for k in required_keys} for r in result]
+                    normalized: list[dict] = []
+                    for r in result:
+                        item: dict = {k: " ".join(str(r[k]).split()) for k in required_keys}
+                        for k in lkeys:
+                            item[k] = [s for x in r[k] if (s := " ".join(str(x).split()))]
+                        normalized.append(item)
+                    return normalized
                 print(f"  [WARN] {model}: 応答の形式不一致: {text[:200]}", file=sys.stderr)
             elif resp.status_code == 429 and "PerDay" in resp.text:
                 quota_ids = sorted(set(re.findall(r'"quotaId":\s*"([^"]+)"', resp.text)))
@@ -156,7 +168,8 @@ class GeminiBatchClient:
         schema: dict,
         required_keys: list[str],
         expected_len: int,
-    ) -> list[dict[str, str]] | None:
+        list_keys: list[str] | None = None,
+    ) -> list[dict] | None:
         if not self.api_key or expected_len <= 0:
             return None
         for round_ in range(2):
@@ -168,7 +181,9 @@ class GeminiBatchClient:
                 if time.monotonic() > self.deadline:
                     print("  [WARN] Gemini の時間上限に達したため中断", file=sys.stderr)
                     return None
-                result = self._request_once(model, prompt_text, schema, required_keys, expected_len)
+                result = self._request_once(
+                    model, prompt_text, schema, required_keys, expected_len, list_keys=list_keys
+                )
                 if result:
                     return result
                 self.models.remove(model)

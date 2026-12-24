@@ -179,6 +179,38 @@ def test_gemini_discover_models():
         assert gc.discover_models("dummy-key", override_model="custom-model") == ["custom-model", "gemini-3.8-flash"]
 
 
+def test_gemini_request_batch_list_keys():
+    class FakeResp:
+        status_code = 200
+
+        def json(self):
+            payload = [
+                {
+                    "title_ja": "テスト",
+                    "overview": " 概要の  文章 ",
+                    "discussion": "反応の文章",
+                    "voices": ["  1つ目の意見 ", "", "2つ目の  意見"],
+                }
+            ]
+            return {"candidates": [{"content": {"parts": [{"text": __import__("json").dumps(payload, ensure_ascii=False)}]}}]}
+
+    class FakeSess:
+        def post(self, *a, **kw):
+            return FakeResp()
+
+    client = gc.GeminiBatchClient("dummy-key", ["gemini-3.5-flash-lite"], budget_sec=30)
+    with patch.object(gc, "_get_session", return_value=FakeSess()):
+        res = client.request_batch("prompt", {}, ["title_ja", "overview", "discussion"], 1, list_keys=["voices"])
+    assert res == [
+        {
+            "title_ja": "テスト",
+            "overview": "概要の 文章",
+            "discussion": "反応の文章",
+            "voices": ["1つ目の意見", "2つ目の 意見"],
+        }
+    ]
+
+
 def test_daily_preview_mode_and_hn_cache(tmp_path, monkeypatch):
     posts_dir = tmp_path / "_posts" / "daily_news"
     preview_dir = tmp_path / "preview"
@@ -198,7 +230,14 @@ def test_daily_preview_mode_and_hn_cache(tmp_path, monkeypatch):
         "tags": ["web"],
         "meta": {"object_id": "12345", "points": 200, "comments": 40, "hn_url": "https://news.ycombinator.com/item?id=12345", "title_ja": "", "hn_summary": None},
     }
-    fake_summary = [{"title_ja": "高速ローカルDB", "topic": "新しい軽量DBの公開だ。", "discussion": "設計を評価する声が多い。"}]
+    fake_summary = [
+        {
+            "title_ja": "高速ローカルDB",
+            "overview": "SQLite互換を目指した軽量ローカルDBを公開。単一バイナリで組み込みやすい。",
+            "discussion": "書き込み性能の高さを評価する声が多い一方、バックアップ手段やクラッシュ復旧の検証不足を指摘するコメントがある。",
+            "voices": ["「テスト環境ではSQLiteより2倍速いが、fsync周りを確認したい」", "単一ファイルで配布できるのは便利"],
+        }
+    ]
     orig_path = dn.Path
 
     with (
@@ -222,7 +261,8 @@ def test_daily_preview_mode_and_hn_cache(tmp_path, monkeypatch):
     assert "categories:" not in content
     assert "<!-- build-id: " in content
     assert "要約・HNの反応（高速ローカルDB）" in content
-    assert "<b>どんな話題？</b> 新しい軽量DBの公開だ。<br><b>HNでの反応</b> 設計を評価する声が多い。" in content
+    assert "<b>どんな内容？</b> SQLite互換を目指した軽量ローカルDBを公開。単一バイナリで組み込みやすい。" in content
+    assert "<b>主なコメント</b><br>・「テスト環境ではSQLiteより2倍速いが、fsync周りを確認したい」<br>・「単一ファイルで配布できるのは便利」" in content
     assert json.loads(meta_file.read_text(encoding="utf-8"))["url"].endswith("/preview/daily/")
 
     # Cache saved and reused; old entry pruned

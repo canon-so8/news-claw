@@ -39,21 +39,23 @@ OUTPUT_DIR = REPO_ROOT / "_posts" / "daily_news"
 PREVIEW_DIR = REPO_ROOT / "preview"
 HN_CACHE_PATH = REPO_ROOT / "cache" / "hn_cache.json"
 HN_CACHE_RETENTION_DAYS = 30
-HN_SUMMARY_VERSION = 1
-HN_SUMMARY_CHUNK = 8
+HN_SUMMARY_VERSION = 2
+HN_SUMMARY_CHUNK = 6
 HN_GEMINI_BUDGET_SEC = 180
-HN_SUMMARY_KEYS = ["title_ja", "topic", "discussion"]
+HN_SUMMARY_KEYS = ["title_ja", "overview", "discussion"]
+HN_SUMMARY_LIST_KEYS = ["voices"]
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
-HN_SUMMARY_PROMPT = """あなたは海外の技術ニュースコミュニティ Hacker News（HN）の話題を、日本のエンジニア向けに簡潔に紹介する解説者です。
-下のJSON配列の各要素（title, url_host, comments）について、次の3項目を日本語で書いてください。
+HN_SUMMARY_PROMPT = """あなたは海外の技術ニュースコミュニティ Hacker News（HN）の話題を、日本のエンジニアがリンクを開かなくても中身と議論の勘所をつかめるように紹介する解説者です。
+下のJSON配列の各要素（title, url_host, comments）について、次の4項目を日本語で書いてください。
 
 - title_ja: 英語タイトルの自然な日本語訳（固有名詞・技術用語は英語のまま可）
-- topic: どんな話題か。タイトルとコメントから読み取れる概要を1〜2文、80〜120字。「〜する」「〜だ」の常体で書く
-- discussion: HNでの反応。トップコメントの主な評価・論点・賛否・補足を2文前後、100〜140字。「〜する」「〜だ」の常体で書く。コメントが空または乏しい場合は「コメントが少なく、議論はこれから。」のように事実のみ書く
+- overview: どんな内容か。タイトルの単なる言い換えにせず、コメントから読み取れる背景・仕組み・具体的なポイントを含めて2〜3文（120〜180字）で書く。「〜の話題だ。」「〜の記事だ。」「〜のニュースだ。」「〜の紹介だ。」のような不自然な結びやメタ表現は禁止。自然な日本語の解説文（「〜した。」「〜している。」「〜を公開。」や体言止めなど）で書く
+- discussion: HNでの主な反応。「〜について議論されている」「〜という意見がある」のような抽象的なまとめで終わらせず、具体的にどんな評価・批判・技術的指摘・代替案が出ているかを2〜3文（150〜220字）で書く。コメントが少ない・空の場合のみ「コメントが少なく、議論はまだ始まったばかり。」のように簡潔に書く
+- voices: 提供されたHNコメントの中から、具体的で面白い・参考になる意見や技術的ツッコミを2〜3件選び、自然な日本語で要点を抜粋・意訳した文字列配列（各1〜2文、60〜110字。かぎ括弧は付けない。コメントが少ない場合は0〜1件でもよい）
 
 ルール:
-- タイトルと提供されたコメントに書かれていないことは推測で書かない
+- タイトルと提供されたコメントに書かれていない事実は推測で補わない
 - 入力と同じ順番・同じ件数で返すこと
 
 """
@@ -62,8 +64,13 @@ HN_SUMMARY_SCHEMA = {
     "type": "ARRAY",
     "items": {
         "type": "OBJECT",
-        "properties": {k: {"type": "STRING"} for k in HN_SUMMARY_KEYS},
-        "required": list(HN_SUMMARY_KEYS),
+        "properties": {
+            "title_ja": {"type": "STRING"},
+            "overview": {"type": "STRING"},
+            "discussion": {"type": "STRING"},
+            "voices": {"type": "ARRAY", "items": {"type": "STRING"}},
+        },
+        "required": HN_SUMMARY_KEYS + HN_SUMMARY_LIST_KEYS,
     },
 }
 
@@ -897,7 +904,7 @@ def _strip_html(raw: str) -> str:
     return " ".join(html.unescape(text).split())
 
 
-def extract_hn_comments(item_json: dict, max_comments: int = 5, max_chars: int = 380) -> list[str]:
+def extract_hn_comments(item_json: dict, max_comments: int = 6, max_chars: int = 600) -> list[str]:
     """Algolia HN item JSON から実質的なトップレベルコメントを抽出する"""
     children = item_json.get("children") or []
     substantial: list[tuple[int, int, str]] = []
@@ -1014,7 +1021,13 @@ def summarize_hn_articles(articles: list[dict], today: str) -> None:
                 for a in part
             ]
             prompt_text = HN_SUMMARY_PROMPT + json.dumps(items, ensure_ascii=False)
-            result = client.request_batch(prompt_text, HN_SUMMARY_SCHEMA, HN_SUMMARY_KEYS, len(part))
+            result = client.request_batch(
+                prompt_text,
+                HN_SUMMARY_SCHEMA,
+                HN_SUMMARY_KEYS,
+                len(part),
+                list_keys=HN_SUMMARY_LIST_KEYS,
+            )
             for a, r in zip(part, result or []):
                 a["meta"]["hn_summary"] = r
                 done += 1
@@ -1041,13 +1054,20 @@ def hn_item(a: dict, source_id: str, source_label: str) -> list[str]:
         f'  <div class="item-meta">{src_wrap}{" &nbsp; ".join(meta_parts)}</div>',
     ]
     if hn_sum:
-        sum_title = esc(hn_sum.get("title_ja", ""))
-        topic = esc(hn_sum.get("topic", ""))
-        discussion = esc(hn_sum.get("discussion", ""))
+        sum_title = esc(str(hn_sum.get("title_ja", "")))
+        overview = esc(str(hn_sum.get("overview", "")))
+        discussion = esc(str(hn_sum.get("discussion", "")))
+        voices = [
+            esc(s) for v in (hn_sum.get("voices") or [])
+            if (s := str(v).strip().strip("「」"))
+        ]
+        parts = [f"<b>どんな内容？</b> {overview}", f"<b>HNでの反応</b> {discussion}"]
+        if voices:
+            parts.append("<b>主なコメント</b><br>" + "<br>".join(f"・「{v}」" for v in voices))
         lines += [
             "  <details>",
             f'    <summary>要約・HNの反応（{sum_title}）</summary>',
-            f'    <blockquote><b>どんな話題？</b> {topic}<br><b>HNでの反応</b> {discussion}</blockquote>',
+            f'    <blockquote>{"<br>".join(parts)}</blockquote>',
             "  </details>",
         ]
     elif title_ja:
