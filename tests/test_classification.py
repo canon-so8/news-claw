@@ -260,18 +260,28 @@ def test_daily_preview_mode_and_hn_cache(tmp_path, monkeypatch):
     assert "permalink: /preview/daily/" in content
     assert "categories:" not in content
     assert "<!-- build-id: " in content
-    assert "要約・HNの反応（高速ローカルDB）" in content
+    assert '<div class="item-title-ja">高速ローカルDB</div>' in content
+    assert "<summary>要約・HNの反応</summary>" in content
     assert "<b>どんな内容？</b> SQLite互換を目指した軽量ローカルDBを公開。単一バイナリで組み込みやすい。" in content
     assert "<b>主なコメント</b><br>・「テスト環境ではSQLiteより2倍速いが、fsync周りを確認したい」<br>・「単一ファイルで配布できるのは便利」" in content
     assert json.loads(meta_file.read_text(encoding="utf-8"))["url"].endswith("/preview/daily/")
 
-    # Cache saved and reused; old entry pruned
+    # Cache saved and reused; old entry pruned; English-only title_ja rejected for regeneration
     cdata = json.loads(cache_path.read_text(encoding="utf-8"))
     assert cdata["version"] == dn.HN_SUMMARY_VERSION
     assert "12345" in cdata["items"]
-    dn.save_hn_cache([], {"old": {"summary": fake_summary[0], "updated_at": "2026-01-01"}, "new": {"summary": fake_summary[0], "updated_at": "2026-12-20"}}, "2026-12-24")
+    en_only = dict(fake_summary[0], title_ja="Fast Local DB")
+    dn.save_hn_cache(
+        [],
+        {
+            "old": {"summary": fake_summary[0], "updated_at": "2026-01-01"},
+            "new": {"summary": fake_summary[0], "updated_at": "2026-12-20"},
+            "en": {"summary": en_only, "updated_at": "2026-12-24"},
+        },
+        "2026-12-24",
+    )
     reloaded, _ = dn.load_hn_cache()
-    assert "old" not in reloaded and "new" in reloaded
+    assert "old" not in reloaded and "new" in reloaded and "en" not in reloaded
 
 
 def test_hf_preview_mode(tmp_path, monkeypatch):

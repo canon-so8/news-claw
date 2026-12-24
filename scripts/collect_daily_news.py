@@ -49,7 +49,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 HN_SUMMARY_PROMPT = """あなたは海外の技術ニュースコミュニティ Hacker News（HN）の話題を、日本のエンジニアがリンクを開かなくても中身と議論の勘所をつかめるように紹介する解説者です。
 下のJSON配列の各要素（title, url_host, comments）について、次の4項目を日本語で書いてください。
 
-- title_ja: 英語タイトルの自然な日本語訳（固有名詞・技術用語は英語のまま可）
+- title_ja: 英語タイトルを必ず自然な日本語に訳すこと（英語のままコピーするのは禁止）。技術用語・製品名などの固有名詞は英語のまま残してよいが、文全体は日本語にする。固有名詞だけの短いタイトル（例: Shellvetica）の場合は、コメント内容から分かる短い日本語補足を括弧で添える（例: Shellvetica（TrueTypeフォント上で動くシェル））
 - overview: どんな内容か。タイトルの単なる言い換えにせず、コメントから読み取れる背景・仕組み・具体的なポイントを含めて2〜3文（120〜180字）で書く。「〜の話題だ。」「〜の記事だ。」「〜のニュースだ。」「〜の紹介だ。」のような不自然な結びやメタ表現は禁止。自然な日本語の解説文（「〜した。」「〜している。」「〜を公開。」や体言止めなど）で書く
 - discussion: HNでの主な反応。「〜について議論されている」「〜という意見がある」のような抽象的なまとめで終わらせず、具体的にどんな評価・批判・技術的指摘・代替案が出ているかを2〜3文（150〜220字）で書く。コメントが少ない・空の場合のみ「コメントが少なく、議論はまだ始まったばかり。」のように簡潔に書く
 - voices: 提供されたHNコメントの中から、具体的で面白い・参考になる意見や技術的ツッコミを2〜3件選び、自然な日本語で要点を抜粋・意訳した文字列配列（各1〜2文、60〜110字。かぎ括弧は付けない。コメントが少ない場合は0〜1件でもよい）
@@ -629,6 +629,7 @@ CSS = """<style>
 .mode-single .src-wrap { display: none; }
 .item { padding: 8px 0; border-bottom: 1px solid #eee; }
 .item-title { font-size: 0.95rem; font-weight: 600; }
+.item-title-ja { font-size: 0.82rem; color: #555; margin-top: 2px; line-height: 1.4; }
 .item-title a, .item-title a:visited { color: #2a7ae2 !important; text-decoration: none; }
 .item-title a:hover { text-decoration: underline; }
 .item-meta { font-size: 0.78rem; color: #888; margin-top: 2px; }
@@ -943,6 +944,10 @@ def fetch_hn_comments(object_id: str) -> list[str]:
         return []
 
 
+def _has_japanese(text: str) -> bool:
+    return bool(re.search(r"[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff]", text or ""))
+
+
 def load_hn_cache() -> tuple[dict[str, dict[str, str]], dict[str, dict]]:
     raw_items: dict[str, dict] = {}
     if HN_CACHE_PATH.exists():
@@ -955,7 +960,11 @@ def load_hn_cache() -> tuple[dict[str, dict[str, str]], dict[str, dict]]:
                 }
         except Exception as e:
             print(f"  [WARN] HN キャッシュ読み込み失敗: {e}", file=sys.stderr)
-    cache = {oid: entry["summary"] for oid, entry in raw_items.items()}
+    # title_ja に日本語が含まれない古いキャッシュは再生成対象にする
+    cache = {
+        oid: entry["summary"] for oid, entry in raw_items.items()
+        if _has_japanese(str(entry["summary"].get("title_ja", "")))
+    }
     return cache, raw_items
 
 
@@ -1032,6 +1041,40 @@ def summarize_hn_articles(articles: list[dict], today: str) -> None:
                 a["meta"]["hn_summary"] = r
                 done += 1
 
+        # title_ja が英語のまま返ったものだけ1回だけ再要求
+        untranslated = [
+            a for a in targets
+            if a["meta"].get("hn_summary")
+            and not _has_japanese(str(a["meta"]["hn_summary"].get("title_ja", "")))
+        ]
+        if untranslated and client.is_available() and client.sleep_within_budget(5):
+            print(f"  HN title_ja 未翻訳 {len(untranslated)} 件を再翻訳中...")
+            retry_items = [
+                {
+                    "title": a["title"],
+                    "url_host": urlparse(a["url"]).hostname or "",
+                    "comments": comments_map.get(str(a["meta"]["object_id"]), []),
+                }
+                for a in untranslated
+            ]
+            retry_prompt = (
+                "【重要】title_ja が英語のまま残っている項目です。"
+                "すべての項目の title_ja を必ず日本語に翻訳してください"
+                "（固有名詞だけの短いタイトルは短い日本語補足を括弧で添えること）。\n\n"
+                + HN_SUMMARY_PROMPT
+                + json.dumps(retry_items, ensure_ascii=False)
+            )
+            retry_result = client.request_batch(
+                retry_prompt,
+                HN_SUMMARY_SCHEMA,
+                HN_SUMMARY_KEYS,
+                len(untranslated),
+                list_keys=HN_SUMMARY_LIST_KEYS,
+            )
+            for a, r in zip(untranslated, retry_result or []):
+                if _has_japanese(str(r.get("title_ja", ""))):
+                    a["meta"]["hn_summary"] = r
+
     if done or not HN_CACHE_PATH.exists():
         save_hn_cache(articles, raw_items, today)
     print(f"  HN Gemini要約: {done}/{len(targets)} 件（キャッシュ {cached} 件）")
@@ -1040,7 +1083,7 @@ def summarize_hn_articles(articles: list[dict], today: str) -> None:
 def hn_item(a: dict, source_id: str, source_label: str) -> list[str]:
     title    = esc(a["title"])
     hn_sum   = a["meta"].get("hn_summary")
-    title_ja = esc(a["meta"].get("title_ja", ""))
+    deepl_ja = str(a["meta"].get("title_ja", "")).strip()
     url      = safe_href(a["url"])
     pts      = a["meta"].get("points", 0)
     cmts     = a["meta"].get("comments", 0)
@@ -1048,13 +1091,20 @@ def hn_item(a: dict, source_id: str, source_label: str) -> list[str]:
     ts       = tag_spans(a.get("tags", ["other"]))
     src_wrap = f'<span class="src-wrap"><span class="src">{source_label}</span> &nbsp; </span>'
     meta_parts = [p for p in [date, f"🔥 {pts}" if pts else "", f"💬 {cmts}" if cmts else ""] if p] + [ts]
+    sum_title_raw = str(hn_sum.get("title_ja", "")).strip() if hn_sum else deepl_ja
+    title_ja_line = (
+        sum_title_raw
+        if sum_title_raw and sum_title_raw.lower() != a["title"].strip().lower()
+        else ""
+    )
     lines = [
         f'<div class="item" data-source="{source_id}" data-date="{a.get("date","")}" data-count="{pts}" data-hotness="{a.get("hotness", 0)}" data-tags="{data_tags(a)}">',
         f'  <div class="item-title"><a href="{url}" target="_blank" rel="noopener">{title}</a></div>',
-        f'  <div class="item-meta">{src_wrap}{" &nbsp; ".join(meta_parts)}</div>',
     ]
+    if title_ja_line:
+        lines.append(f'  <div class="item-title-ja">{esc(title_ja_line)}</div>')
+    lines.append(f'  <div class="item-meta">{src_wrap}{" &nbsp; ".join(meta_parts)}</div>')
     if hn_sum:
-        sum_title = esc(str(hn_sum.get("title_ja", "")))
         overview = esc(str(hn_sum.get("overview", "")))
         discussion = esc(str(hn_sum.get("discussion", "")))
         voices = [
@@ -1066,15 +1116,8 @@ def hn_item(a: dict, source_id: str, source_label: str) -> list[str]:
             parts.append("<b>主なコメント</b><br>" + "<br>".join(f"・「{v}」" for v in voices))
         lines += [
             "  <details>",
-            f'    <summary>要約・HNの反応（{sum_title}）</summary>',
+            '    <summary>要約・HNの反応</summary>',
             f'    <blockquote>{"<br>".join(parts)}</blockquote>',
-            "  </details>",
-        ]
-    elif title_ja:
-        lines += [
-            "  <details>",
-            f'    <summary>タイトルの日本語訳</summary>',
-            f'    <blockquote>{title_ja}</blockquote>',
             "  </details>",
         ]
     lines.append("</div>")
