@@ -26,7 +26,7 @@ _posts/
 archive/                  # 60日超の過去記事（Git保管のみ・Jekyllビルド除外）
 preview/                  # テスト実行専用プレビュー（/preview/daily/・/preview/arxiv/）
 .github/workflows/
-  collect-trends.yml      # 収集・アーカイブ・コミット・Slack通知（祝日スキップ付き）
+  collect-trends.yml      # 収集・アーカイブ・コミット・Slack通知（祝日・年末年始12/30〜1/3スキップ付き）
   retry-deploy.yml        # GitHub Pages デプロイ失敗時の自動リトライ（上限あり）
 index.html                # アーカイブ一覧ポータルページ
 ```

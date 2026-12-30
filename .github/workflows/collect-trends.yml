@@ -44,6 +44,14 @@ jobs:
             exit 0
           fi
           TODAY=$(TZ=Asia/Tokyo date +'%Y-%m-%d')
+          MMDD="${TODAY#*-}"
+          case "$MMDD" in
+            12-30|12-31|01-01|01-02|01-03)
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "年末年始休暇のためスキップ: $TODAY"
+              exit 0
+              ;;
+          esac
           HOLIDAYS=$(curl -sf --max-time 15 --retry 2 --retry-delay 3 https://holidays-jp.github.io/api/v1/date.json || echo "")
           if [ -n "$HOLIDAYS" ]; then
             if echo "$HOLIDAYS" | TODAY="$TODAY" python3 -c "import sys,json,os; d=json.load(sys.stdin); h=d.get(os.environ['TODAY'],''); print(h); exit(0 if not h else 1)"; then
